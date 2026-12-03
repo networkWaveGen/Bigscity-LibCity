@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "source_commit": "6dc5fd686b3e93239dd105832c1a82fdf77c5c68",
+  "source_commit": "ad20d7a7d53d0071a0b1581b7c13daed0af81ee1",
   "registered_factories": 89,
   "factory_types": {
     "STGNCDE": "type",
@@ -785,7 +785,7 @@
     }
   ],
   "full_tests": {
-    "tests": 2271,
+    "tests": 2305,
     "failures": 0,
     "errors": 0,
     "skipped": 0
@@ -797,9 +797,10 @@
     "metr-la": "final-metr-la-validation.json",
     "readonly": "final-readonly-validation.json",
     "search": "final-search-validation.json",
-    "minimal": "final-minimal-validation.json"
+    "minimal": "final-minimal-validation.json",
+    "split_log_metric": "split-log-metric-validation.json"
   },
-  "scope": "Actual factory/protocol/inventory checks and full2271 CPU/five-model GPU at commit86. Sections1-7 and three reported follow-ups accepted; section8 excluded. Commit87 docs/evidence only.",
+  "scope": "All89 factories and protocols rechecked at commit90; full2305 CPU, current log-GRU/unscaled-GAT CUDA,3 affected published road examples and core-only five tasks. Earlier five-model GPU/readonly/real-data/search reports retain actual execution versions. Commit91 docs/evidence only.",
   "sections_accepted": [
     "baseline_and_scoped_commits",
     "layered_JSON_and_paths",
@@ -821,5 +822,5 @@
   "current_markdown_local_links_checked": true,
   "published_example_external_cwd_no_strays": true,
   "both_root_readmes_aligned": true,
-  "checked_local_link_count": 298
+  "checked_local_link_count": 304
 }

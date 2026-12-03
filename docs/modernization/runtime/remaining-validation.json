@@ -1,5 +1,5 @@
 {
-  "scope": "Remaining-work commits1-87; code at commit86, commit87 docs/evidence only; sections1-7 and all three newly reported issues accepted",
+  "scope": "Remaining-work commits1-91; code at commit90, commit91 docs/evidence only; nondeferred sections1-7 and reported follow-ups accepted",
   "environment": {
     "python": "3.12.13",
     "torch": "2.15.0+cpu",
@@ -18,7 +18,7 @@
     "statsmodels": "0.15.0"
   },
   "full_tests": {
-    "tests": 2271,
+    "tests": 2305,
     "failures": 0,
     "errors": 0,
     "skipped": 0
@@ -1094,6 +1094,13 @@
     "test_seed_change_reassigns_seen_positive_edges_and_resume_is_rejected_before_update",
     "test_seed_change_is_also_rejected_for_independent_evaluation",
     "test_old_line_checkpoint_without_sampling_identity_is_rejected",
+    "test_tensor_log_and_exp_preserve_dtype_device_values_and_analytic_gradients[dtype0-0.999]",
+    "test_tensor_log_and_exp_preserve_dtype_device_values_and_analytic_gradients[dtype0-0.2]",
+    "test_tensor_log_and_exp_preserve_dtype_device_values_and_analytic_gradients[dtype1-0.999]",
+    "test_tensor_log_and_exp_preserve_dtype_device_values_and_analytic_gradients[dtype1-0.2]",
+    "test_numpy_path_retains_original_formula_and_missing_values[0.999]",
+    "test_numpy_path_retains_original_formula_and_missing_values[0.2]",
+    "test_log_gru_trains_independently_evaluates_and_resumes",
     "test_original_two_level_attention_dilated_recurrence_and_all_gradients",
     "test_causal_completed_sessions_centroids_and_preserved_cold_start_samples",
     "test_time_similarity_fits_atomic_training_points_only_including_empty_slots",
@@ -1557,6 +1564,15 @@
     "test_sparse_road_metadata_and_model_do_not_expand_dense_adjacency[ChebConv]",
     "test_sparse_road_metadata_and_model_do_not_expand_dense_adjacency[GAT]",
     "test_automatic_device_selection_respects_model_capabilities",
+    "test_changed_seed_moves_seen_nodes_into_test_and_checkpoint_is_rejected[evaluate-GAT]",
+    "test_changed_seed_moves_seen_nodes_into_test_and_checkpoint_is_rejected[evaluate-ChebConv]",
+    "test_changed_seed_moves_seen_nodes_into_test_and_checkpoint_is_rejected[evaluate-GeomGCN]",
+    "test_changed_seed_moves_seen_nodes_into_test_and_checkpoint_is_rejected[resume-GAT]",
+    "test_changed_seed_moves_seen_nodes_into_test_and_checkpoint_is_rejected[resume-ChebConv]",
+    "test_changed_seed_moves_seen_nodes_into_test_and_checkpoint_is_rejected[resume-GeomGCN]",
+    "test_same_seed_records_actual_nodes_and_preserves_complete_resume",
+    "test_missing_or_tampered_membership_with_same_seed_is_rejected[missing_identity]",
+    "test_missing_or_tampered_membership_with_same_seed_is_rejected[different_membership]",
     "test_raw_scale_additive_statistic_and_gradient_equal_direct_rmse[rmse-0]",
     "test_raw_scale_additive_statistic_and_gradient_equal_direct_rmse[rmse-None]",
     "test_raw_scale_additive_statistic_and_gradient_equal_direct_rmse[masked_rmse-0]",
@@ -2200,6 +2216,24 @@
     "test_invalid_graph_and_spectral_requests_fail_before_optional_backends[width]",
     "test_invalid_graph_and_spectral_requests_fail_before_optional_backends[asymmetric_dtw]",
     "test_cold_tensor_graph_and_exact_dtw_paths_need_no_wavelet_or_fastdtw_import",
+    "test_nontraffic_masked_aliases_are_rejected_at_configuration_entry[RNN-masked_Recall@2]",
+    "test_nontraffic_masked_aliases_are_rejected_at_configuration_entry[RNN-masked_MRR@2]",
+    "test_nontraffic_masked_aliases_are_rejected_at_configuration_entry[RNN-masked_NDCG@2]",
+    "test_nontraffic_masked_aliases_are_rejected_at_configuration_entry[DeepTTE-masked_MAE]",
+    "test_nontraffic_masked_aliases_are_rejected_at_configuration_entry[DeepTTE-masked_MSE]",
+    "test_nontraffic_masked_aliases_are_rejected_at_configuration_entry[DeepTTE-masked_RMSE]",
+    "test_nontraffic_masked_aliases_are_rejected_at_configuration_entry[DeepTTE-masked_MAPE]",
+    "test_nontraffic_masked_aliases_are_rejected_at_configuration_entry[LINE-masked_loss]",
+    "test_nontraffic_masked_aliases_are_rejected_at_configuration_entry[LINE-masked_accuracy]",
+    "test_nontraffic_masked_aliases_are_rejected_at_configuration_entry[GAT-masked_MAE]",
+    "test_nontraffic_masked_aliases_are_rejected_at_configuration_entry[ChebConv-masked_RMSE]",
+    "test_nontraffic_masked_aliases_are_rejected_at_configuration_entry[GeomGCN-masked_loss]",
+    "test_supported_traffic_masked_metrics_remain_available",
+    "test_rank_two_distinguishes_recall_mrr_and_ndcg",
+    "test_direct_evaluator_calls_also_reject_unsupported_names[masked_ranking]",
+    "test_direct_evaluator_calls_also_reject_unsupported_names[unknown_ranking]",
+    "test_direct_evaluator_calls_also_reject_unsupported_names[eta]",
+    "test_direct_evaluator_calls_also_reject_unsupported_names[road]",
     "test_atomic_task_train_independent_evaluate_and_label_free_forward[RNN]",
     "test_atomic_task_train_independent_evaluate_and_label_free_forward[DeepTTE]",
     "test_atomic_task_train_independent_evaluate_and_label_free_forward[LINE]",
@@ -3301,6 +3335,20 @@
       "scope": "commits1-83, before three reported fixes",
       "full_tests": {
         "tests": 2256,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "inventory": {
+        "total": 100,
+        "migrated": 91,
+        "pending": 9
+      }
+    },
+    {
+      "scope": "commits1-87, before split/log/metric corrections",
+      "full_tests": {
+        "tests": 2271,
         "failures": 0,
         "errors": 0,
         "skipped": 0
@@ -12193,7 +12241,7 @@
     "implicit_horizon_guards_epoch_extension": true,
     "scope": "Complete original three-branch network, six full output and all effective input/parameter gradient references including defaults, pre/post, stochastic depth/dropout, independent day/week switches. Independent scalar attention, empty neighborhoods, left-padded patterns and gradients, long and singleton histories, extra historical channels. Four independently invalidated caches, eight damaged structures/diagnostics, train-only multivariate DTW and actual nonempty KShape/SoftDTW, preserved fitting RNG and released raw observation view. Real ID/minute phase/ext features, raw zero/NaN labels, target-time disjointness and future fitting isolation; raw zero-distance links and road identity guard. Stateless microbatch curriculum, training-only explicit device sign draws, raw mask counts and zero unsupervised gradients. Exact full AdamW/scheduler/AMP/early stop/best/RNG/loader resume with two scalers; cold evaluation/cache-disabled resume and cached training block tslearn/Numba/FastDTW/eigh. Actual both clustering methods, exact DTW, CPU AMP true singleton tail and Windows spawn; 18 invalid config cases. Source scheduler classes directly matched at three warmups, two parameter groups and restart boundaries, implicit horizon guarded. Five external CLI commands, independent raw MAE/per-horizon metrics and exact three-epoch/twelve-update full state equality. Symmetric nontrivial spectrum/raw-distance/minute/curriculum corrections explicit; no accuracy or MPS certification."
   },
-  "full_tests_scope": "2271 complete tests on commit86; includes15 new regression cases for weighted DCRNN supports, LINE seed identity and multivariate STGCN rollout",
+  "full_tests_scope": "2305 complete tests on commit90, including34 new node-split/log-scaler/task-metric regression cases",
   "stgncde_spline_validation": {
     "report": "stgncde-spline-validation.json",
     "new_tests": 31,
@@ -12259,5 +12307,6 @@
     },
     "actual_cuda_exact_resume": true
   },
-  "reported_issues_validation": "reported-issues-validation.json"
+  "reported_issues_validation": "reported-issues-validation.json",
+  "split_log_metric_validation": "split-log-metric-validation.json"
 }

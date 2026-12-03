@@ -84,6 +84,7 @@ def prepare_reconstruction(data, training, evaluation, seed, logger=None):
     features = np.concatenate(arrays,axis=1)
     order = np.random.default_rng(seed).permutation(len(ids))
     partitions = [np.sort(part) for part in np.split(order,boundaries(len(ids),data['split']))]
+    node_indices = {name:indices.tolist() for name,indices in zip(('train','val','test'),partitions)}
     if any(not len(part) for part in partitions):
         raise ValueError('Road node splits must all be nonempty')
     observed = features[partitions[0]]
@@ -96,7 +97,8 @@ def prepare_reconstruction(data, training, evaluation, seed, logger=None):
     inputs = scaler.transform(inputs)
     metadata = DatasetMetadata(data['dataset'],len(ids),features.shape[1],features.shape[1],
         info=dict(node_ids=ids,feature_names=names,categories=categories,edge_index=edge_index),
-        input_layout=dict(kind='node_reconstruction',graph='transductive',scaler_fit='training_nodes'))
+        input_layout=dict(kind='node_reconstruction',graph='transductive',scaler_fit='training_nodes',
+            split_seed=seed,node_indices=node_indices))
     generator = torch.Generator().manual_seed(seed)
     loaders = []
     for index,indices in enumerate(partitions):
@@ -105,7 +107,7 @@ def prepare_reconstruction(data, training, evaluation, seed, logger=None):
             num_workers=cfg['num_workers'],collate_fn=single_graph,generator=generator if index==0 else None))
     summary = dict(semantics='transductive_node_reconstruction',full_graph_batch=True,
         train=len(partitions[0]),val=len(partitions[1]),test=len(partitions[2]),
-        node_indices={name:indices.tolist() for name,indices in zip(('train','val','test'),partitions)},
+        split_seed=seed,node_indices=node_indices,
         feature_names=names,scaler_fit='training_nodes')
     if logger:
         logger.info('Road reconstruction protocol: %s',summary)

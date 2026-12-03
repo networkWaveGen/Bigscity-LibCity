@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "source": "D:\\LibCity 2.0\\LibCity-modernization",
+  "source_commit": "ad20d7a7d53d0071a0b1581b7c13daed0af81ee1",
+  "directory": "D:\\LibCity 2.0\\.runtime-tests\\final-cuda-20_2m6v2",
+  "python": "3.11.1",
+  "torch": "2.10.0+cu128",
+  "numpy": "2.4.5",
+  "cuda_runtime": "12.8",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "models": {
+    "GRU": {
+      "passed": true,
+      "metrics": {
+        "MAE@1": 9.896469219967171,
+        "RMSE@1": 9.935755007302298,
+        "MAE@2": 9.904817035904637,
+        "RMSE@2": 9.941421789393663,
+        "loss": 9.900642395019531
+      },
+      "amp": "float16",
+      "resumed_epoch": 13,
+      "optimizer_steps": 21,
+      "initial_optimizer_steps": 19,
+      "scaler": "log",
+      "grad_scaler": {
+        "scale": 2048.0,
+        "growth_factor": 2.0,
+        "backoff_factor": 0.5,
+        "growth_interval": 2000,
+        "_growth_tracker": 21
+      },
+      "full_resume_state_identical": true,
+      "state_fields": [
+        "model",
+        "optimizer",
+        "scheduler",
+        "amp_scaler",
+        "train_state",
+        "early_stopper",
+        "best_model",
+        "rng",
+        "loader_rng",
+        "data_state"
+      ],
+      "observed_devices": {
+        "inputs": "cuda",
+        "parameters": "cuda",
+        "buffers": {}
+      }
+    },
+    "GAT": {
+      "passed": true,
+      "metrics": {
+        "MAE": 12.257459252363159,
+        "RMSE": 20.402682682190107,
+        "loss": 416.2695007324219
+      },
+      "amp": "float16",
+      "resumed_epoch": 25,
+      "optimizer_steps": 12,
+      "initial_optimizer_steps": 11,
+      "scaler": "none",
+      "grad_scaler": {
+        "scale": 8.0,
+        "growth_factor": 2.0,
+        "backoff_factor": 0.5,
+        "growth_interval": 2000,
+        "_growth_tracker": 11
+      },
+      "full_resume_state_identical": true,
+      "state_fields": [
+        "model",
+        "optimizer",
+        "scheduler",
+        "amp_scaler",
+        "train_state",
+        "early_stopper",
+        "best_model",
+        "rng",
+        "loader_rng",
+        "data_state"
+      ],
+      "observed_devices": {
+        "inputs": "cuda",
+        "parameters": "cuda",
+        "buffers": {
+          "edge_index": "cuda:0"
+        }
+      }
+    }
+  },
+  "content_hashing": false,
+  "scope": "Current-source representative CUDA Float16 AMP training/evaluation/resume; not all-model GPU accuracy/performance or MPS certification."
+}

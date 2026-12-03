@@ -690,7 +690,9 @@ def validate(config, preset):
         allowed_metrics={'loss','MAE','MSE','RMSE'} if spec.protocol=='road_reconstruction' else {'loss','accuracy'}
     elif spec.task=='eta':
         allowed_metrics={'MAE','MSE','RMSE','MAPE'}
-    if any(not isinstance(name, str) or name.removeprefix('masked_') not in allowed_metrics for name in evaluation['metrics']):
+    if any(not isinstance(name, str) or
+            (name.removeprefix('masked_') if spec.task=='traffic_state_pred' else name) not in allowed_metrics
+            for name in evaluation['metrics']):
         raise ValueError('Unknown evaluation metric')
     for key, names in {
         'optimizer': ('name', 'lr', 'weight_decay', 'betas', 'eps', 'momentum', 'alpha', 'groups'),

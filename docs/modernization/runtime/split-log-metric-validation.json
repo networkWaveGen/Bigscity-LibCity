@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "source_commit": "ad20d7a7d53d0071a0b1581b7c13daed0af81ee1",
+  "baseline_commit": "6798a61881811b28b46736e5827f910f8b6bc389",
+  "new_tests": 34,
+  "fixes": {
+    "road_split_identity": {
+      "commit": "cff1c57d41a69e0b61722c5fc34e28e668ca7f7b",
+      "new_tests": 9,
+      "models": [
+        "GAT",
+        "ChebConv",
+        "GeomGCN"
+      ],
+      "identity": [
+        "split_seed",
+        "node_indices"
+      ],
+      "old_missing_identity_rejected": true
+    },
+    "differentiable_log": {
+      "commit": "2e648852ab16a233b392e3b41f5aa55cc424f308",
+      "new_tests": 7,
+      "torch_log_exp_preserve_grad_dtype_device": true,
+      "numpy_formula_preserved": true
+    },
+    "metric_contract": {
+      "commit": "ad20d7a7d53d0071a0b1581b7c13daed0af81ee1",
+      "new_tests": 18,
+      "nontraffic_masked_prefix_rejected": true,
+      "direct_evaluators_validate_names": true,
+      "traffic_masked_metrics_retained": true
+    }
+  },
+  "before_fix": {
+    "counts": {
+      "tests": 34,
+      "failures": 30,
+      "errors": 0,
+      "skipped": 0
+    },
+    "results_file": "D:\\LibCity 2.0\\.runtime-tests\\split-log-metric-before.xml"
+  },
+  "targeted": {
+    "counts": {
+      "tests": 122,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "results_file": "D:\\LibCity 2.0\\.runtime-tests\\split-log-metric-targeted.xml"
+  },
+  "full_tests": {
+    "tests": 2305,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "results_file": "D:\\LibCity 2.0\\.runtime-tests\\split-log-metric-full-90.xml",
+  "cuda_report": "split-log-metric-cuda.json",
+  "published_examples_report": "split-log-metric-examples.json",
+  "minimal_report": "final-minimal-validation.json",
+  "documentation": "split-log-metric_zh.md",
+  "content_hashing": false
+}

@@ -1,4 +1,5 @@
 import numpy as np
+import torch
 
 
 def _nonzero_scale(value):
@@ -132,7 +133,11 @@ class LogScaler(Scaler):
         self.eps = eps
 
     def transform(self, data):
+        if isinstance(data, torch.Tensor):
+            return torch.log(data + self.eps)
         return np.log(data + self.eps)
 
     def inverse_transform(self, data):
+        if isinstance(data, torch.Tensor):
+            return torch.exp(data) - self.eps
         return np.exp(data) - self.eps

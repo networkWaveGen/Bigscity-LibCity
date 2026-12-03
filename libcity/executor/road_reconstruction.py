@@ -36,6 +36,10 @@ class ReconstructionLoss:
 
 
 def evaluate_reconstruction(model,loader,*,device,loss_fn,evaluation,directory=None,prefix=''):
+    names=evaluation['metrics']
+    if not isinstance(names,list) or not names or any(
+            not isinstance(name,str) or name not in ('loss','MAE','MSE','RMSE') for name in names):
+        raise ValueError('Unknown evaluation metric for road reconstruction')
     model.eval()
     total,count,absolute,squared = 0.,0,0.,0.
     outputs,truths,indices = [],[],[]

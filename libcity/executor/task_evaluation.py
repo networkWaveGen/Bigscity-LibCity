@@ -57,8 +57,20 @@ def eta_step(loss_fn):
 
 
 def evaluate_task(model,loader,*,device,loss_fn,evaluation,directory=None,prefix=''):
-    model.eval()
     task=loss_fn.bundle.metadata.input_layout['kind']
+    names=evaluation['metrics']
+    if not isinstance(names,list) or not names:
+        raise ValueError('Unknown evaluation metric: expected a nonempty list')
+    for name in names:
+        if task=='padded_trajectory' and isinstance(name,str):
+            metric,separator,k=name.partition('@')
+            valid=metric in ('Recall','MRR','NDCG') and separator and k.isdecimal() and int(k)>0
+        else:
+            allowed={'planned_route':{'MAE','MSE','RMSE','MAPE'},'edge_negative_sampling':{'loss','accuracy'}}
+            valid=isinstance(name,str) and name in allowed.get(task,set())
+        if not valid:
+            raise ValueError(f'Unknown evaluation metric for {task}: {name!r}')
+    model.eval()
     sums={name:0. for name in evaluation['metrics']}
     total,count=0.,0
     records=[]
