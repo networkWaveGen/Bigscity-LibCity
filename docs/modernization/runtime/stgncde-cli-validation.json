@@ -1,0 +1,137 @@
+{
+  "passed": true,
+  "source": "D:\\LibCity 2.0\\LibCity-modernization",
+  "directory": "D:\\LibCity 2.0\\.runtime-tests\\stgncde-cli-woheudj9",
+  "commands": [
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+        "--directory",
+        "D:\\LibCity 2.0\\.runtime-tests\\stgncde-cli-woheudj9\\example",
+        "--model",
+        "STGNCDE"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\stgncde-cli-woheudj9",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\stgncde-cli-woheudj9\\example\\stgncde.json",
+        "--set",
+        "runtime.exp_id=train"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\stgncde-cli-woheudj9",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "evaluate",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\stgncde-cli-woheudj9\\example\\stgncde.json",
+        "--checkpoint",
+        "D:\\LibCity 2.0\\.runtime-tests\\stgncde-cli-woheudj9\\example\\runs\\train\\checkpoints\\best.pt",
+        "--set",
+        "runtime.exp_id=evaluated"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\stgncde-cli-woheudj9",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\stgncde-cli-woheudj9\\example\\stgncde.json",
+        "--resume",
+        "D:\\LibCity 2.0\\.runtime-tests\\stgncde-cli-woheudj9\\example\\runs\\train\\checkpoints\\last.pt",
+        "--set",
+        "training.epochs=3",
+        "--set",
+        "runtime.exp_id=resumed"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\stgncde-cli-woheudj9",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\stgncde-cli-woheudj9\\example\\stgncde.json",
+        "--set",
+        "training.epochs=3",
+        "--set",
+        "runtime.exp_id=continuous"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\stgncde-cli-woheudj9",
+      "exit_code": 0
+    }
+  ],
+  "prediction_shape": [
+    22,
+    3,
+    4,
+    2
+  ],
+  "raw_mae_independent": 87.7949069521644,
+  "metrics": {
+    "MAE@1": 65.29644709825516,
+    "RMSE@1": 87.0141479478435,
+    "MAE@2": 120.65247129852122,
+    "RMSE@2": 132.4548989047273,
+    "MAE@3": 77.4358024597168,
+    "RMSE@3": 83.3383569825873,
+    "loss": 87.79490939053622
+  },
+  "train_evaluate_metrics_identical": true,
+  "train_evaluate_predictions_identical": true,
+  "resume_continuous_metrics_identical": true,
+  "full_resume_state_identical": true,
+  "state_fields": [
+    "model",
+    "optimizer",
+    "scheduler",
+    "amp_scaler",
+    "train_state",
+    "early_stopper",
+    "best_model",
+    "rng",
+    "loader_rng"
+  ],
+  "epoch": 3,
+  "optimizer_steps": 15,
+  "evaluation_without_training_artifacts": true,
+  "source_cache_status": "miss",
+  "checkpoint_owned_buffers": true,
+  "features": 3,
+  "outputs": 2,
+  "input_window": 5,
+  "output_window": 3,
+  "hidden_dim": 4,
+  "hid_hid_dim": 5,
+  "num_layers": 2,
+  "embed_dim": 3,
+  "cheb_k": 2,
+  "solver": "rk4",
+  "adjoint": true,
+  "torchdiffeq_version": "0.2.5",
+  "full_coupled_vector_fields": true,
+  "genuine_solver": true,
+  "source_and_query_time_float32": true,
+  "content_hashing": false,
+  "paper_accuracy_claimed": false
+}

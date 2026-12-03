@@ -8,7 +8,7 @@ import torch
 
 from libcity.config.runtime import load_config
 from libcity.data import traffic_bundle
-from runtime_fixtures import atomic_fixture
+from libcity.testing.fixtures import atomic_fixture
 from runtime_helpers import tiny_config
 
 pytestmark = pytest.mark.filterwarnings('ignore:Explicit benchmark protocol changes')

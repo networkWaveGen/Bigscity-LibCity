@@ -1,0 +1,235 @@
+{
+  "passed": true,
+  "source": "D:\\LibCity 2.0\\LibCity-modernization",
+  "directory": "D:\\LibCity 2.0\\.runtime-tests\\pdformer-cli-phrecncl",
+  "commands": [
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+        "--directory",
+        "D:\\LibCity 2.0\\.runtime-tests\\pdformer-cli-phrecncl\\example",
+        "--model",
+        "PDFormer"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\pdformer-cli-phrecncl",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\pdformer-cli-phrecncl\\example\\pdformer.json",
+        "--set",
+        "runtime.exp_id=train"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\pdformer-cli-phrecncl",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "evaluate",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\pdformer-cli-phrecncl\\example\\pdformer.json",
+        "--checkpoint",
+        "D:\\LibCity 2.0\\.runtime-tests\\pdformer-cli-phrecncl\\example\\runs\\train\\checkpoints\\best.pt",
+        "--set",
+        "runtime.exp_id=evaluated"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\pdformer-cli-phrecncl",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\pdformer-cli-phrecncl\\example\\pdformer.json",
+        "--resume",
+        "D:\\LibCity 2.0\\.runtime-tests\\pdformer-cli-phrecncl\\example\\runs\\train\\checkpoints\\last.pt",
+        "--set",
+        "training.epochs=3",
+        "--set",
+        "runtime.exp_id=resumed"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\pdformer-cli-phrecncl",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\pdformer-cli-phrecncl\\example\\pdformer.json",
+        "--set",
+        "training.epochs=3",
+        "--set",
+        "runtime.exp_id=continuous"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\pdformer-cli-phrecncl",
+      "exit_code": 0
+    }
+  ],
+  "prediction_shape": [
+    22,
+    3,
+    4,
+    2
+  ],
+  "raw_mae_independent": 8.08168062838641,
+  "metrics": {
+    "MAE@1": 8.035410463809967,
+    "RMSE@1": 8.562088208468793,
+    "MAE@2": 7.991815702481703,
+    "RMSE@2": 8.497513546411307,
+    "MAE@3": 8.217815718867563,
+    "RMSE@3": 8.696420691920428,
+    "loss": 8.08168014613065
+  },
+  "train_evaluate_metrics_identical": true,
+  "train_evaluate_predictions_identical": true,
+  "resume_continuous_metrics_identical": true,
+  "full_resume_state_identical": true,
+  "state_fields": [
+    "model",
+    "optimizer",
+    "scheduler",
+    "amp_scaler",
+    "train_state",
+    "early_stopper",
+    "best_model",
+    "rng",
+    "loader_rng"
+  ],
+  "epoch": 3,
+  "optimizer_steps": 12,
+  "evaluation_without_training_artifacts": true,
+  "static_preprocessing": {
+    "status": "prepared",
+    "fitting_performed": true,
+    "semantic_mask": {
+      "neighbors_per_query": 4,
+      "mask_policy": "true_is_blocked",
+      "tie_break": "distance_then_node_index",
+      "self_policy": "participates_in_distance_order"
+    },
+    "temporal": {
+      "cache": {
+        "status": "miss",
+        "path": "D:\\LibCity 2.0\\.runtime-tests\\pdformer-cli-phrecncl\\example\\cache\\traffic-raw-v1\\7dc206b5842c670824a3ab90.npz"
+      },
+      "fit_steps": 72,
+      "period_steps": 24,
+      "complete_periods": 3,
+      "selected_observations": 72,
+      "discarded_partial_or_missing_observations": 0,
+      "grid_offset_ns": 0,
+      "period_anchor": "UTC epoch plus fixed sampling-grid offset",
+      "min_phase_observations": 3,
+      "max_phase_observations": 3,
+      "policy": "complete_physical_training_periods_finite_phase_mean",
+      "backend": "fastdtw 0.3.4:fastdtw.fastdtw",
+      "metric": "multivariate_L1",
+      "observed_features": 3,
+      "nodes": 4,
+      "radius": 6
+    },
+    "patterns": {
+      "cache": {
+        "status": "miss",
+        "path": "D:\\LibCity 2.0\\.runtime-tests\\pdformer-cli-phrecncl\\example\\cache\\traffic-raw-v1\\c115fed3d4fb794682798155.npz"
+      },
+      "method": "kshape",
+      "backend": "tslearn",
+      "backend_version": "0.10.0",
+      "backend_module_version": "0.10.0",
+      "clusters": 2,
+      "max_iter": 3,
+      "seed": 0,
+      "barycenter_max_iter": 100,
+      "threads": 1,
+      "candidates": 96,
+      "pattern_size": 3,
+      "output_dim": 2,
+      "iterations": 3,
+      "inertia": 0.6984850100793971,
+      "cluster_sizes": [
+        59,
+        37
+      ],
+      "constant_candidate_channels": 0,
+      "algorithm": "real_KShape",
+      "extraction": {
+        "fit_steps": 72,
+        "candidate_days": 1,
+        "training_windows": 63,
+        "selected_windows": 24,
+        "candidates": 96,
+        "pattern_size": 3,
+        "output_dim": 2,
+        "first_input_time": "2024-01-01T00:00:00.000000000",
+        "last_input_time": "2024-01-01T23:00:00.000000000",
+        "candidate_cutoff_exclusive": "2024-01-02T00:00:00.000000000",
+        "missing_inputs_imputed_zero": 0,
+        "order": "training_window_then_node",
+        "source": "leading_normalized_historical_target_columns"
+      }
+    },
+    "laplacian": {
+      "cache": {
+        "status": "miss",
+        "path": "D:\\LibCity 2.0\\.runtime-tests\\pdformer-cli-phrecncl\\example\\cache\\traffic-raw-v1\\0baad0e4d21e7c3083cd956c.npz"
+      },
+      "algorithm": "nontrivial_symmetric_laplacian_canonical_subspaces_v1",
+      "spectral_view": "maximum_of_road_and_transpose",
+      "nodes": 4,
+      "dimensions": 8,
+      "active_nodes": 3,
+      "isolated_nodes": 1,
+      "trivial_active_modes": 1,
+      "components": 2,
+      "effective_dimensions": 2,
+      "max_eigen_residual": 4.440892098500626e-16,
+      "max_orthogonality_error": 2.220446049250313e-16
+    },
+    "geography": {
+      "cache": {
+        "status": "miss",
+        "path": "D:\\LibCity 2.0\\.runtime-tests\\pdformer-cli-phrecncl\\example\\cache\\traffic-raw-v1\\bc67e61e71bdeae797401d00.npz"
+      },
+      "kind": "hop",
+      "cutoff": 5.0,
+      "direction": "source_to_destination_then_transpose_for_incoming_queries",
+      "mask_policy": "true_is_blocked",
+      "missing_path_policy": "always_blocked",
+      "reachable_directed_pairs": 10
+    }
+  },
+  "checkpoint_owned_static_inputs": true,
+  "features": 3,
+  "outputs": 2,
+  "input_window": 7,
+  "output_window": 3,
+  "layers": 2,
+  "width": 8,
+  "clusters": 2,
+  "pattern_size": 3,
+  "actual_kshape": true,
+  "actual_fastdtw": true,
+  "stateless_microbatch_curriculum": true,
+  "random_flip": true,
+  "epoch_cosine_warmup_restart": true,
+  "content_hashing": false,
+  "paper_accuracy_claimed": false
+}

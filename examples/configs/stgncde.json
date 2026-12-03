@@ -1,0 +1,10 @@
+{
+  "data": {"dataset": "CDETiny", "data_dir": "data", "cache_dir": "cache", "cache": true,
+    "input_window": 5, "output_window": 3, "pad_training": false},
+  "model": {"name": "STGNCDE", "params": {"hidden_dim": 4, "hid_hid_dim": 5,
+    "num_layers": 2, "cheb_k": 2, "embed_dim": 3}},
+  "training": {"epochs": 2, "batch_size": 8, "accumulation_steps": 2,
+    "scheduler": {"name": "step", "interval": "epoch", "step_size": 1, "gamma": 0.7}},
+  "evaluation": {"batch_size": 5},
+  "runtime": {"device": "cpu", "seed": 17, "num_threads": 1, "output_dir": "runs"}
+}

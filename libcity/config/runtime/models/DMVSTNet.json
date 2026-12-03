@@ -1,0 +1,9 @@
+{
+  "model": {"params": {"local_image_size": 5, "cnn_hidden_dim_first": 32, "fc_oup_dim": 64, "lstm_oup_dim": 32, "semantic_dim": 6}},
+  "data": {"graph": {"name": "semantic_dtw", "period_steps": 0, "channel": 0, "backend": "fastdtw", "radius": 1, "threshold": 0.83,
+    "line": {"dimensions": 32, "order": 2, "negative_samples": 5, "batch_size": 5, "epochs": 2, "learning_rate": 0.025, "negative_power": 0.75}},
+    "scaler": {"name": "minmax01"}, "features": {"load_external": true, "time_in_day": true}},
+  "training": {"epochs": 100, "optimizer": {"name": "adam", "lr": 0.001, "weight_decay": 0.000001, "betas": [0.9, 0.999]},
+    "scheduler": {"name": "none", "interval": "epoch"}, "loss": {"name": "mse"}, "clip_grad_norm": null,
+    "early_stopping": {"patience": 50}}
+}

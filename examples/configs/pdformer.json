@@ -1,0 +1,13 @@
+{
+  "data": {"dataset": "PatternTiny", "data_dir": "data", "cache_dir": "cache", "cache": true,
+    "input_window": 7, "output_window": 3,
+    "graph": {"patterns": {"size": 3, "clusters": 2, "candidate_days": 1, "max_iter": 3}}},
+  "model": {"name": "PDFormer", "params": {"embed_dim": 8, "skip_dim": 8, "geo_num_heads": 2,
+    "sem_num_heads": 1, "t_num_heads": 1, "enc_depth": 2, "drop": 0.1, "attn_drop": 0.1, "drop_path": 0.2}},
+  "training": {"epochs": 2, "batch_size": 8, "accumulation_steps": 2,
+    "scheduler": {"name": "warmup_restart_cosine", "interval": "epoch", "T_max": 3,
+      "warmup_steps": 1, "warmup_lr_init": 0.00001, "eta_min": 0.0001, "cycle_decay": 0.1},
+    "strategy": {"step_size": 3}},
+  "evaluation": {"batch_size": 5},
+  "runtime": {"device": "cpu", "seed": 17, "num_threads": 1, "output_dir": "runs"}
+}

@@ -1,0 +1,8 @@
+{
+  "model": {"name": "STGODE", "params": {"channels": [3,2,3], "head_width": 3}},
+  "data": {"dataset": "OdeTiny", "data_dir": "data", "cache_dir": "cache",
+    "input_window": 5, "output_window": 3, "pad_training": false},
+  "training": {"epochs": 2, "batch_size": 5, "accumulation_steps": 2},
+  "evaluation": {"batch_size": 4},
+  "runtime": {"device": "cpu", "seed": 17, "output_dir": "runs", "exp_id": "stgode-demo"}
+}

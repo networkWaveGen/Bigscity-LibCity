@@ -1,0 +1,17 @@
+{
+  "model": {"params": {"embed_dim": 64, "skip_dim": 256, "geo_num_heads": 4, "sem_num_heads": 2,
+    "t_num_heads": 2, "mlp_ratio": 4.0, "qkv_bias": true, "drop": 0.0, "attn_drop": 0.0,
+    "drop_path": 0.3, "enc_depth": 6, "type_ln": "post", "add_time_in_day": true, "add_day_in_week": true}},
+  "data": {"scaler": {"name": "standard"}, "pad_training": false,
+    "graph": {"name": "binary", "symmetric": false, "self_loops": false, "laplacian_dim": 8,
+      "neighborhood": {"kind": "hop", "cutoff": 5.0, "weight_column": null},
+      "semantic": {"period_steps": 0, "backend": "fastdtw", "radius": 6, "neighbors": 5},
+      "patterns": {"size": 3, "clusters": 16, "candidate_days": 14, "method": "kshape",
+        "max_iter": 5, "barycenter_max_iter": 100, "seed": 0, "threads": 1}}},
+  "training": {"epochs": 300, "batch_size": 16, "optimizer": {"name": "adamw", "lr": 0.001, "weight_decay": 0.05},
+    "scheduler": {"name": "warmup_restart_cosine", "interval": "epoch", "T_max": 300, "eta_min": 0.0001,
+      "warmup_steps": 5, "warmup_lr_init": 0.000001, "cycle_decay": 0.1},
+    "clip_grad_norm": 5.0, "early_stopping": {"patience": 50},
+    "strategy": {"use_curriculum_learning": true, "step_size": 1562, "initial_level": 0, "random_flip": true}},
+  "evaluation": {"batch_size": 16}
+}

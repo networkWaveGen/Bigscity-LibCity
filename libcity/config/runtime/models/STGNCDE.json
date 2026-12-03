@@ -1,0 +1,9 @@
+{
+  "model": {"params": {"hidden_dim": 64, "hid_hid_dim": 64, "num_layers": 2, "cheb_k": 2, "embed_dim": 10,
+    "solver": {"method": "rk4", "adjoint": true, "step_size": null, "rtol": 0.0000001, "atol": 0.000000001}}},
+  "data": {"scaler": {"name": "standard"}, "graph": {"name": "none", "symmetric": false, "self_loops": false}},
+  "training": {"epochs": 200, "batch_size": 64, "optimizer": {"name": "adam", "lr": 0.001, "eps": 0.00000001, "weight_decay": 0.001},
+    "scheduler": {"name": "step", "interval": "epoch", "step_size": 50, "gamma": 0.3},
+    "clip_grad_norm": 5.0, "early_stopping": {"patience": 20}},
+  "evaluation": {"batch_size": 64}
+}

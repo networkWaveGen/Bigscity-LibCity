@@ -1,3 +1,16 @@
+# LibCity 当前现代化运行时
+
+- [源码用法与五类示例](runtime/README_zh.md)
+- [阶段五验收](runtime/phase5_acceptance_zh.md) 与 [执行/Commit 映射](runtime/phase5_execution_zh.md)
+- [100 条模型迁移清单](runtime/model-migration.csv)：68 个入口对应 70 条已迁移记录，30 条 pending；最新执行范围见 [主线剩余问题记录](runtime/remaining-work_execution_zh.md)
+- [旧测试迁移映射](runtime/phase5-test-migration.json) 与 [移除/参考配置清单](runtime/phase5-retirement.json)
+
+仅新入口提供实验执行。旧 ConfigParser、Batch、Executor、registry 工厂和检查点迁移工具已删除。reference 目录中的旧配置、经典基线数学代码以及保留的待迁移模型源码不是第二套受支持入口。
+
+以下内容为早期现代化基线的历史记录，描述当时保留的组件与检查，不适用于阶段五已经退役的接口。当前安装与运行以以上链接及根目录 README 为准。
+
+---
+
 # LibCity modernization
 
 Development branch: `refactor/libcity-modernization`.
@@ -6,6 +19,12 @@ Upstream baseline: `LibCity/Bigscity-LibCity`, master commit
 Existing model names continue to work in experiment configuration. Python
 callers should import components from their implementation modules.
 AgentCity is outside this change.
+
+Phases 3–4 add target-time splitting, five representative task pipelines and
+validation-only finite search. See the [implementation record](runtime/phases34_execution_zh.md)
+and [acceptance report](runtime/phases34_acceptance_zh.md). The full
+[100-entry migration inventory](runtime/model-migration.csv) distinguishes supported
+representatives from pending models; it does not certify the whole model catalog.
 
 The source CLI now uses `run_model.py train/evaluate --config ...` and layered
 JSON configuration. See the [new runtime guide](runtime/README_zh.md) and
@@ -64,8 +83,8 @@ Install a feature from this checkout with `pip install -e '.[graph]'`, replacing
 | tune | Ray Tune, Hyperopt, Bayesian search | Legacy Ray APIs remain; compatibility pending |
 | graph | DGL models such as GeomGCN and STMGAT | Compatibility pending |
 | dtw | FastDTW dataset preprocessing | Compatibility pending |
-| embeddings | Gensim word and graph embeddings | Compatibility pending |
-| geosan | GeoSAN's historical TorchText Field and NLTK | Legacy dependency; a compatible separate environment may be needed |
+| embeddings | Gensim word and graph embeddings | Node2Vec/DeepWalk use Gensim>=4.4 with NumPy 2; other pending consumers still need migration |
+| No extra for GeoSAN | Native quadkey vocabulary and geographic sampling | Uses the core installation; TorchText/NLTK and the obsolete geosan extra were removed |
 | ode | Neural differential equation models | Compatibility pending |
 | transformer | Models using einops | Compatibility pending |
 | multispans | MultiSPANS graph and community detection dependencies | Compatibility pending |

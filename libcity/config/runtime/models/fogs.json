@@ -1,0 +1,15 @@
+{
+  "model": {"params": {"hidden_dims": [[64,64,64],[64,64,64],[64,64,64]],
+    "first_layer_embedding_size": 64, "out_layer_dim": 128, "activation": "GLU",
+    "use_mask": true, "temporal_emb": true, "spatial_emb": true, "trend_embedding": false}},
+  "data": {"scaler": {"name": "standard"}, "pad_training": false,
+    "graph": {"name": "binary", "symmetric": true, "self_loops": false,
+      "channel": 0, "temporal_neighbours": 10, "learned_neighbours": 10,
+      "temporal_directed": false, "learned_directed": false, "temporal_retries": 20,
+      "embedding": {"dimensions": 128, "p": 1.0, "q": 1.0, "num_walks": 10,
+        "walk_length": 25, "window_size": 10, "epochs": 10, "workers": 1, "subsample": 0.001}}},
+  "training": {"epochs": 200, "batch_size": 32, "clip_grad_norm": 5.0,
+    "optimizer": {"name": "adam", "lr": 0.003, "weight_decay": 0.0},
+    "scheduler": {"name": "multistep", "interval": "epoch", "milestones": [15,40,70,105,145], "gamma": 0.3},
+    "early_stopping": {"patience": 50}}
+}

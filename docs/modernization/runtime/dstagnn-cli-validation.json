@@ -1,0 +1,190 @@
+{
+  "passed": true,
+  "source": "D:\\LibCity 2.0\\LibCity-modernization",
+  "directory": "D:\\LibCity 2.0\\.runtime-tests\\dstagnn-cli-iwoilo2s",
+  "commands": [
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+        "--directory",
+        "D:\\LibCity 2.0\\.runtime-tests\\dstagnn-cli-iwoilo2s\\example",
+        "--model",
+        "DSTAGNN"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\dstagnn-cli-iwoilo2s",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\dstagnn-cli-iwoilo2s\\example\\dstagnn.json",
+        "--set",
+        "runtime.exp_id=train"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\dstagnn-cli-iwoilo2s",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "evaluate",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\dstagnn-cli-iwoilo2s\\example\\dstagnn.json",
+        "--checkpoint",
+        "D:\\LibCity 2.0\\.runtime-tests\\dstagnn-cli-iwoilo2s\\example\\runs\\train\\checkpoints\\best.pt",
+        "--set",
+        "runtime.exp_id=evaluated"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\dstagnn-cli-iwoilo2s",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\dstagnn-cli-iwoilo2s\\example\\dstagnn.json",
+        "--resume",
+        "D:\\LibCity 2.0\\.runtime-tests\\dstagnn-cli-iwoilo2s\\example\\runs\\train\\checkpoints\\last.pt",
+        "--set",
+        "training.epochs=3",
+        "--set",
+        "runtime.exp_id=resumed"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\dstagnn-cli-iwoilo2s",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\dstagnn-cli-iwoilo2s\\example\\dstagnn.json",
+        "--set",
+        "training.epochs=3",
+        "--set",
+        "runtime.exp_id=continuous"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\dstagnn-cli-iwoilo2s",
+      "exit_code": 0
+    }
+  ],
+  "prediction_shape": [
+    22,
+    3,
+    4,
+    2
+  ],
+  "independent_predictions_equal": true,
+  "raw_smooth_l1": 12.49216079711914,
+  "raw_metrics": {
+    "MAE@1": 13.539457667957652,
+    "RMSE@1": 14.178853948715949,
+    "MAE@2": 17.991921587423846,
+    "RMSE@2": 21.15224088684201,
+    "MAE@3": 7.443689649755305,
+    "RMSE@3": 8.535653826045419,
+    "loss": 12.492160016840154
+  },
+  "evaluation_has_no_training_components": true,
+  "continuous_and_resumed_full_state_equal": true,
+  "full_state_compared": [
+    "model",
+    "optimizer",
+    "scheduler",
+    "amp_scaler",
+    "train_state",
+    "early_stopper",
+    "best_model",
+    "rng",
+    "loader_rng"
+  ],
+  "resume_epoch": 3,
+  "resume_optimizer_steps": 24,
+  "cache_statuses": {
+    "train": "miss",
+    "evaluated": "hit",
+    "resumed": "hit",
+    "continuous": "hit"
+  },
+  "fitting": {
+    "status": "miss",
+    "cache": {
+      "status": "miss",
+      "path": "D:\\LibCity 2.0\\.runtime-tests\\dstagnn-cli-iwoilo2s\\example\\cache\\traffic-raw-v1\\3128ae0595ec63c3b613589f.npz"
+    },
+    "fitting_performed": true,
+    "parameters": {
+      "period_steps": 0,
+      "channel": 0,
+      "sparsity": 0.5,
+      "constraint_budget": 1000000
+    },
+    "fit_steps": 72,
+    "period_steps": 24,
+    "complete_periods": 3,
+    "selected_observations": 72,
+    "discarded_partial_or_missing_observations": 0,
+    "grid_offset_ns": 0,
+    "period_anchor": "UTC epoch plus fixed sampling-grid offset",
+    "nodes": 4,
+    "selected_per_row": 2,
+    "adjacency_edges": 8,
+    "relevance_edges": 12,
+    "finite_periods": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "positive_mass_periods": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "zero_periods": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transport_pairs": 6,
+    "lp_solves": 6,
+    "constraint_builds": 1,
+    "constraint_cache_hits": 5,
+    "constraint_cache_peak_nnz": 15,
+    "relevance": "LibCity binary positive normalized relevance",
+    "backend": "exact cosine transport; scipy.optimize.linprog highs when nontrivial",
+    "fit_end_exclusive": "2024-01-04T00:00:00.000000000"
+  },
+  "features": 3,
+  "outputs": 2,
+  "input_window": 12,
+  "output_window": 3,
+  "blocks": 4,
+  "chebyshev_order": 3,
+  "temporal_kernels": [
+    3,
+    5,
+    7
+  ],
+  "basis_source": "AG",
+  "sparsity": 0.5,
+  "widths_are_explicit_small_example": true,
+  "matrix_recurrence_corrected": true,
+  "original_query_axis_temporal_softmax_preserved": true,
+  "paper_accuracy_claimed": false
+}

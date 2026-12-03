@@ -1,0 +1,191 @@
+{
+  "passed": true,
+  "source": "D:\\LibCity 2.0\\LibCity-modernization",
+  "directory": "D:\\LibCity 2.0\\.runtime-tests\\fogs-cli-tf2hdr1z",
+  "commands": [
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+        "--directory",
+        "D:\\LibCity 2.0\\.runtime-tests\\fogs-cli-tf2hdr1z\\example",
+        "--model",
+        "FOGS"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\fogs-cli-tf2hdr1z",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\fogs-cli-tf2hdr1z\\example\\fogs.json",
+        "--set",
+        "runtime.exp_id=train"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\fogs-cli-tf2hdr1z",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "evaluate",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\fogs-cli-tf2hdr1z\\example\\fogs.json",
+        "--checkpoint",
+        "D:\\LibCity 2.0\\.runtime-tests\\fogs-cli-tf2hdr1z\\example\\runs\\train\\checkpoints\\best.pt",
+        "--set",
+        "runtime.exp_id=evaluated"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\fogs-cli-tf2hdr1z",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\fogs-cli-tf2hdr1z\\example\\fogs.json",
+        "--resume",
+        "D:\\LibCity 2.0\\.runtime-tests\\fogs-cli-tf2hdr1z\\example\\runs\\train\\checkpoints\\last.pt",
+        "--set",
+        "training.epochs=3",
+        "--set",
+        "runtime.exp_id=resumed"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\fogs-cli-tf2hdr1z",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\fogs-cli-tf2hdr1z\\example\\fogs.json",
+        "--set",
+        "training.epochs=3",
+        "--set",
+        "runtime.exp_id=continuous"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\fogs-cli-tf2hdr1z",
+      "exit_code": 0
+    }
+  ],
+  "prediction_shape": [
+    10,
+    3,
+    4,
+    2
+  ],
+  "independent_predictions_equal": true,
+  "raw_mae": 9.42485523223877,
+  "raw_metrics": {
+    "MAE@1": 10.348443412780762,
+    "RMSE@1": 10.388772025759186,
+    "MAE@2": 4.554373621940613,
+    "RMSE@2": 6.137963639140004,
+    "MAE@3": 13.371748352050782,
+    "RMSE@3": 18.639236748193127,
+    "loss": 9.424855041503907
+  },
+  "evaluation_has_no_training_components": true,
+  "continuous_and_resumed_full_state_equal": true,
+  "full_state_compared": [
+    "model",
+    "optimizer",
+    "scheduler",
+    "amp_scaler",
+    "train_state",
+    "early_stopper",
+    "best_model",
+    "rng",
+    "loader_rng"
+  ],
+  "resume_epoch": 3,
+  "resume_optimizer_steps": 9,
+  "cache_statuses": {
+    "train": "miss",
+    "evaluated": "hit",
+    "resumed": "hit",
+    "continuous": "hit"
+  },
+  "fitting": {
+    "status": "miss",
+    "cache": {
+      "status": "miss",
+      "path": "D:\\LibCity 2.0\\.runtime-tests\\fogs-cli-tf2hdr1z\\example\\cache\\traffic-raw-v1\\bb79b2ab1e0efb03d82e1dc2.npz"
+    },
+    "backend": "gensim",
+    "backend_version": "4.4.0",
+    "fitting_performed": true,
+    "parameters": {
+      "name": "binary",
+      "symmetric": true,
+      "self_loops": false,
+      "channel": 0,
+      "temporal_neighbours": 1,
+      "learned_neighbours": 1,
+      "temporal_directed": false,
+      "learned_directed": false,
+      "temporal_retries": 20,
+      "embedding": {
+        "dimensions": 4,
+        "p": 1.0,
+        "q": 1.0,
+        "num_walks": 3,
+        "walk_length": 8,
+        "window_size": 3,
+        "epochs": 2,
+        "workers": 1,
+        "subsample": 0.0
+      }
+    },
+    "seed": 17,
+    "walks": 12,
+    "walk_tokens": 75,
+    "trained_words": 150,
+    "raw_training_words": 150,
+    "isolated_nodes": 1,
+    "dead_end_nodes": 1,
+    "temporal_edges": 6,
+    "learned_edges": 6,
+    "spatial_edges": 6,
+    "fused_edges": 92,
+    "weekly_profile_shape": [
+      4,
+      168,
+      2
+    ]
+  },
+  "graph_ready": true,
+  "profile_shape": [
+    4,
+    24,
+    2
+  ],
+  "single_owned_bias": true,
+  "features": 3,
+  "outputs": 2,
+  "input_window": 12,
+  "output_window": 3,
+  "blocks": 3,
+  "depths": [
+    3,
+    3,
+    3
+  ],
+  "widths_are_explicit_small_example": true,
+  "target_mode": "trend",
+  "trend_embedding": true,
+  "paper_accuracy_claimed": false
+}

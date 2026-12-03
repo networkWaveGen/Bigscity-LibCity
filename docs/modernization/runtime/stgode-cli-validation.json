@@ -1,0 +1,989 @@
+{
+  "passed": true,
+  "source": "D:\\LibCity 2.0\\LibCity-modernization",
+  "directory": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk",
+  "commands": [
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+        "--directory",
+        "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example",
+        "--model",
+        "STGODE"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\stgode.json",
+        "--set",
+        "runtime.exp_id=train"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "evaluate",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\stgode.json",
+        "--checkpoint",
+        "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\runs\\train\\checkpoints\\best.pt",
+        "--set",
+        "runtime.exp_id=evaluated"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\stgode.json",
+        "--resume",
+        "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\runs\\train\\checkpoints\\last.pt",
+        "--set",
+        "training.epochs=3",
+        "--set",
+        "runtime.exp_id=resumed"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\stgode.json",
+        "--set",
+        "data.graph.semantic.sigma=1.0",
+        "--set",
+        "runtime.exp_id=connected-train"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "evaluate",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\stgode.json",
+        "--set",
+        "data.graph.semantic.sigma=1.0",
+        "--checkpoint",
+        "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\runs\\connected-train\\checkpoints\\best.pt",
+        "--set",
+        "runtime.exp_id=connected-evaluated"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\stgode.json",
+        "--set",
+        "data.graph.semantic.sigma=1.0",
+        "--resume",
+        "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\runs\\connected-train\\checkpoints\\last.pt",
+        "--set",
+        "training.epochs=3",
+        "--set",
+        "runtime.exp_id=connected-resumed"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk",
+      "exit_code": 0
+    }
+  ],
+  "prediction_shape": [
+    10,
+    3,
+    4,
+    2
+  ],
+  "independent_predictions_equal": true,
+  "independent_metrics_equal": true,
+  "global_raw_huber": 3.415222406387329,
+  "evaluation_loss": 3.415222406387329,
+  "resumed_epoch": 3,
+  "optimizer_steps": 9,
+  "cache_statuses": [
+    "miss",
+    "hit",
+    "hit"
+  ],
+  "spatial_cache_statuses": [
+    "miss",
+    "hit",
+    "hit"
+  ],
+  "semantic_graph_shape": [
+    4,
+    4
+  ],
+  "semantic_graph_edges": 0,
+  "spatial_graph_edges": 3,
+  "graph_training": {
+    "status": "miss",
+    "cache": {
+      "status": "miss",
+      "path": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\cache\\traffic-raw-v1\\0aede67950bc083acaf76927.npz"
+    },
+    "backend": "fastdtw 0.3.4:fastdtw.fastdtw",
+    "parameters": {
+      "sigma": 0.1,
+      "threshold": 0.6,
+      "period_steps": 0,
+      "channel": 0,
+      "backend": "fastdtw",
+      "radius": 6
+    },
+    "fitting_performed": true,
+    "distance_mean": 30.350783663492702,
+    "distance_std": 24.059058613858316,
+    "observed_pairs": 16,
+    "fit_steps": 36,
+    "fit_end_exclusive": "2024-01-02T12:00:00.000000000",
+    "profile_shape": [
+      4,
+      24
+    ],
+    "min_phase_observations": 1,
+    "max_phase_observations": 2,
+    "edges": 0
+  },
+  "resume_graph_source": "checkpoint",
+  "evaluation_refits_graph": false,
+  "solver": {
+    "method": "euler",
+    "time": 6.0,
+    "step_size": null,
+    "rtol": 1e-07,
+    "atol": 1e-09
+  },
+  "torchdiffeq": "0.2.5",
+  "neural_paths": 6,
+  "blocks_per_path": 2,
+  "input_specification_saved": true,
+  "weights_only_safe_load": true,
+  "evaluate_has_no_training_artifacts": true,
+  "runtime_info": {
+    "train": {
+      "python": "3.12.13",
+      "pytorch": "2.15.0+cpu",
+      "numpy": "2.5.5",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "mode": "train",
+      "execution_kind": "neural",
+      "device": "cpu",
+      "seed": 17,
+      "benchmark_protocol": "task_default",
+      "split": {
+        "train": 29,
+        "val": 10,
+        "test": 10,
+        "train_padded": false,
+        "semantics": "target_time_v1",
+        "input_window": 5,
+        "requested_input_window": 5,
+        "adapter": "window",
+        "intervals": {
+          "train": {
+            "samples": 29,
+            "target_start": "2024-01-01T05:00:00.000000000",
+            "target_end": "2024-01-02T11:00:00.000000000",
+            "target_index_start": 5,
+            "target_index_end": 35
+          },
+          "val": {
+            "samples": 10,
+            "target_start": "2024-01-02T12:00:00.000000000",
+            "target_end": "2024-01-02T23:00:00.000000000",
+            "target_index_start": 36,
+            "target_index_end": 47
+          },
+          "test": {
+            "samples": 10,
+            "target_start": "2024-01-03T00:00:00.000000000",
+            "target_end": "2024-01-03T11:00:00.000000000",
+            "target_index_start": 48,
+            "target_index_end": 59
+          }
+        },
+        "train_end": "2024-01-02T12:00:00.000000000",
+        "val_end": "2024-01-03T00:00:00.000000000",
+        "scaler_fit_end_exclusive": "2024-01-02T12:00:00.000000000",
+        "discarded_boundary_windows": 4,
+        "history_span_points": 5,
+        "cache": {
+          "status": "miss",
+          "path": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\cache\\traffic-raw-v1\\db277c8506beb1004315d3c1.npz"
+        },
+        "sampling_gap_policy": "full_input_span_contiguous",
+        "input_missing_observations": "raw_zero_before_scaling",
+        "stgode_graphs": {
+          "spatial": {
+            "parameters": {
+              "sigma": 10.0,
+              "threshold": 0.5,
+              "weight_column": null
+            },
+            "node_ids": [
+              3,
+              71,
+              108,
+              400
+            ],
+            "edges": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                2,
+                0,
+                1
+              ]
+            ],
+            "weights": [
+              1.0,
+              0.9851119518280029,
+              0.9851119518280029
+            ]
+          },
+          "semantic": {
+            "sigma": 0.1,
+            "threshold": 0.6,
+            "period_steps": 0,
+            "channel": 0,
+            "backend": "fastdtw",
+            "radius": 6,
+            "period_kind": "daily",
+            "interval_seconds": 3600,
+            "phase_anchor": "UTC midnight"
+          }
+        },
+        "spatial_graph_preprocessing": {
+          "cache": {
+            "status": "miss",
+            "path": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\cache\\traffic-raw-v1\\d1226b6e9962f64248197524.npz"
+          },
+          "distance_mean": 2.0,
+          "distance_std": 0.816496580927726,
+          "observed_pairs": 3,
+          "weight_column": "distance"
+        },
+        "semantic_graph_preprocessing": {
+          "status": "miss",
+          "cache": {
+            "status": "miss",
+            "path": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\cache\\traffic-raw-v1\\0aede67950bc083acaf76927.npz"
+          },
+          "backend": "fastdtw 0.3.4:fastdtw.fastdtw",
+          "parameters": {
+            "sigma": 0.1,
+            "threshold": 0.6,
+            "period_steps": 0,
+            "channel": 0,
+            "backend": "fastdtw",
+            "radius": 6
+          },
+          "fitting_performed": true,
+          "distance_mean": 30.350783663492702,
+          "distance_std": 24.059058613858316,
+          "observed_pairs": 16,
+          "fit_steps": 36,
+          "fit_end_exclusive": "2024-01-02T12:00:00.000000000",
+          "profile_shape": [
+            4,
+            24
+          ],
+          "min_phase_observations": 1,
+          "max_phase_observations": 2,
+          "edges": 0
+        }
+      },
+      "protocol_changes": {
+        "data.input_window": 5,
+        "data.output_window": 3
+      },
+      "capabilities": {
+        "requires_checkpoint": true,
+        "supports_resume": true,
+        "supports_validation": true
+      }
+    },
+    "evaluated": {
+      "python": "3.12.13",
+      "pytorch": "2.15.0+cpu",
+      "numpy": "2.5.5",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "mode": "evaluate",
+      "execution_kind": "neural",
+      "device": "cpu",
+      "seed": 17,
+      "benchmark_protocol": "task_default",
+      "split": {
+        "train": 29,
+        "val": 10,
+        "test": 10,
+        "train_padded": false,
+        "semantics": "target_time_v1",
+        "input_window": 5,
+        "requested_input_window": 5,
+        "adapter": "window",
+        "intervals": {
+          "train": {
+            "samples": 29,
+            "target_start": "2024-01-01T05:00:00.000000000",
+            "target_end": "2024-01-02T11:00:00.000000000",
+            "target_index_start": 5,
+            "target_index_end": 35
+          },
+          "val": {
+            "samples": 10,
+            "target_start": "2024-01-02T12:00:00.000000000",
+            "target_end": "2024-01-02T23:00:00.000000000",
+            "target_index_start": 36,
+            "target_index_end": 47
+          },
+          "test": {
+            "samples": 10,
+            "target_start": "2024-01-03T00:00:00.000000000",
+            "target_end": "2024-01-03T11:00:00.000000000",
+            "target_index_start": 48,
+            "target_index_end": 59
+          }
+        },
+        "train_end": "2024-01-02T12:00:00.000000000",
+        "val_end": "2024-01-03T00:00:00.000000000",
+        "scaler_fit_end_exclusive": "2024-01-02T12:00:00.000000000",
+        "discarded_boundary_windows": 4,
+        "history_span_points": 5,
+        "cache": {
+          "status": "hit",
+          "path": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\cache\\traffic-raw-v1\\db277c8506beb1004315d3c1.npz"
+        },
+        "sampling_gap_policy": "full_input_span_contiguous",
+        "input_missing_observations": "raw_zero_before_scaling",
+        "stgode_graphs": {
+          "spatial": {
+            "parameters": {
+              "sigma": 10.0,
+              "threshold": 0.5,
+              "weight_column": null
+            },
+            "node_ids": [
+              3,
+              71,
+              108,
+              400
+            ],
+            "edges": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                2,
+                0,
+                1
+              ]
+            ],
+            "weights": [
+              1.0,
+              0.9851119518280029,
+              0.9851119518280029
+            ]
+          },
+          "semantic": {
+            "sigma": 0.1,
+            "threshold": 0.6,
+            "period_steps": 0,
+            "channel": 0,
+            "backend": "fastdtw",
+            "radius": 6,
+            "period_kind": "daily",
+            "interval_seconds": 3600,
+            "phase_anchor": "UTC midnight"
+          }
+        },
+        "spatial_graph_preprocessing": {
+          "cache": {
+            "status": "hit",
+            "path": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\cache\\traffic-raw-v1\\d1226b6e9962f64248197524.npz"
+          },
+          "distance_mean": 2.0,
+          "distance_std": 0.816496580927726,
+          "observed_pairs": 3,
+          "weight_column": "distance"
+        }
+      },
+      "protocol_changes": {
+        "data.input_window": 5,
+        "data.output_window": 3
+      },
+      "capabilities": {
+        "requires_checkpoint": true,
+        "supports_resume": true,
+        "supports_validation": true
+      }
+    },
+    "resumed": {
+      "python": "3.12.13",
+      "pytorch": "2.15.0+cpu",
+      "numpy": "2.5.5",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "mode": "train",
+      "execution_kind": "neural",
+      "device": "cpu",
+      "seed": 17,
+      "benchmark_protocol": "task_default",
+      "split": {
+        "train": 29,
+        "val": 10,
+        "test": 10,
+        "train_padded": false,
+        "semantics": "target_time_v1",
+        "input_window": 5,
+        "requested_input_window": 5,
+        "adapter": "window",
+        "intervals": {
+          "train": {
+            "samples": 29,
+            "target_start": "2024-01-01T05:00:00.000000000",
+            "target_end": "2024-01-02T11:00:00.000000000",
+            "target_index_start": 5,
+            "target_index_end": 35
+          },
+          "val": {
+            "samples": 10,
+            "target_start": "2024-01-02T12:00:00.000000000",
+            "target_end": "2024-01-02T23:00:00.000000000",
+            "target_index_start": 36,
+            "target_index_end": 47
+          },
+          "test": {
+            "samples": 10,
+            "target_start": "2024-01-03T00:00:00.000000000",
+            "target_end": "2024-01-03T11:00:00.000000000",
+            "target_index_start": 48,
+            "target_index_end": 59
+          }
+        },
+        "train_end": "2024-01-02T12:00:00.000000000",
+        "val_end": "2024-01-03T00:00:00.000000000",
+        "scaler_fit_end_exclusive": "2024-01-02T12:00:00.000000000",
+        "discarded_boundary_windows": 4,
+        "history_span_points": 5,
+        "cache": {
+          "status": "hit",
+          "path": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\cache\\traffic-raw-v1\\db277c8506beb1004315d3c1.npz"
+        },
+        "sampling_gap_policy": "full_input_span_contiguous",
+        "input_missing_observations": "raw_zero_before_scaling",
+        "stgode_graphs": {
+          "spatial": {
+            "parameters": {
+              "sigma": 10.0,
+              "threshold": 0.5,
+              "weight_column": null
+            },
+            "node_ids": [
+              3,
+              71,
+              108,
+              400
+            ],
+            "edges": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                2,
+                0,
+                1
+              ]
+            ],
+            "weights": [
+              1.0,
+              0.9851119518280029,
+              0.9851119518280029
+            ]
+          },
+          "semantic": {
+            "sigma": 0.1,
+            "threshold": 0.6,
+            "period_steps": 0,
+            "channel": 0,
+            "backend": "fastdtw",
+            "radius": 6,
+            "period_kind": "daily",
+            "interval_seconds": 3600,
+            "phase_anchor": "UTC midnight"
+          }
+        },
+        "spatial_graph_preprocessing": {
+          "cache": {
+            "status": "hit",
+            "path": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\cache\\traffic-raw-v1\\d1226b6e9962f64248197524.npz"
+          },
+          "distance_mean": 2.0,
+          "distance_std": 0.816496580927726,
+          "observed_pairs": 3,
+          "weight_column": "distance"
+        },
+        "semantic_graph_preprocessing": {
+          "status": "checkpoint",
+          "fitting_performed": false
+        }
+      },
+      "protocol_changes": {
+        "data.input_window": 5,
+        "data.output_window": 3
+      },
+      "capabilities": {
+        "requires_checkpoint": true,
+        "supports_resume": true,
+        "supports_validation": true
+      }
+    }
+  },
+  "scope": "Actual full-six-path two-block STGODE with real shuffled node IDs, two targets, arbitrary five-frame history, daily train-only DTW graph and checkpoint-owned Gaussian supports; CPU functionality, not paper accuracy",
+  "nonempty_semantic_validation": {
+    "passed": true,
+    "semantic_sigma": 1.0,
+    "semantic_graph_edges": 6,
+    "prediction_shape": [
+      10,
+      3,
+      4,
+      2
+    ],
+    "global_raw_huber": 3.4867022037506104,
+    "evaluation_loss": 3.4867022037506104,
+    "independent_predictions_equal": true,
+    "independent_metrics_equal": true,
+    "resumed_epoch": 3,
+    "optimizer_steps": 9,
+    "raw_and_spatial_cache_reused": true,
+    "train_graph_status": "miss",
+    "resume_graph_source": "checkpoint",
+    "evaluation_refits_graph": false,
+    "runtime_info": {
+      "train": {
+        "python": "3.12.13",
+        "pytorch": "2.15.0+cpu",
+        "numpy": "2.5.5",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "mode": "train",
+        "execution_kind": "neural",
+        "device": "cpu",
+        "seed": 17,
+        "benchmark_protocol": "task_default",
+        "split": {
+          "train": 29,
+          "val": 10,
+          "test": 10,
+          "train_padded": false,
+          "semantics": "target_time_v1",
+          "input_window": 5,
+          "requested_input_window": 5,
+          "adapter": "window",
+          "intervals": {
+            "train": {
+              "samples": 29,
+              "target_start": "2024-01-01T05:00:00.000000000",
+              "target_end": "2024-01-02T11:00:00.000000000",
+              "target_index_start": 5,
+              "target_index_end": 35
+            },
+            "val": {
+              "samples": 10,
+              "target_start": "2024-01-02T12:00:00.000000000",
+              "target_end": "2024-01-02T23:00:00.000000000",
+              "target_index_start": 36,
+              "target_index_end": 47
+            },
+            "test": {
+              "samples": 10,
+              "target_start": "2024-01-03T00:00:00.000000000",
+              "target_end": "2024-01-03T11:00:00.000000000",
+              "target_index_start": 48,
+              "target_index_end": 59
+            }
+          },
+          "train_end": "2024-01-02T12:00:00.000000000",
+          "val_end": "2024-01-03T00:00:00.000000000",
+          "scaler_fit_end_exclusive": "2024-01-02T12:00:00.000000000",
+          "discarded_boundary_windows": 4,
+          "history_span_points": 5,
+          "cache": {
+            "status": "hit",
+            "path": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\cache\\traffic-raw-v1\\db277c8506beb1004315d3c1.npz"
+          },
+          "sampling_gap_policy": "full_input_span_contiguous",
+          "input_missing_observations": "raw_zero_before_scaling",
+          "stgode_graphs": {
+            "spatial": {
+              "parameters": {
+                "sigma": 10.0,
+                "threshold": 0.5,
+                "weight_column": null
+              },
+              "node_ids": [
+                3,
+                71,
+                108,
+                400
+              ],
+              "edges": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ],
+              "weights": [
+                1.0,
+                0.9851119518280029,
+                0.9851119518280029
+              ]
+            },
+            "semantic": {
+              "sigma": 1.0,
+              "threshold": 0.6,
+              "period_steps": 0,
+              "channel": 0,
+              "backend": "fastdtw",
+              "radius": 6,
+              "period_kind": "daily",
+              "interval_seconds": 3600,
+              "phase_anchor": "UTC midnight"
+            }
+          },
+          "spatial_graph_preprocessing": {
+            "cache": {
+              "status": "hit",
+              "path": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\cache\\traffic-raw-v1\\d1226b6e9962f64248197524.npz"
+            },
+            "distance_mean": 2.0,
+            "distance_std": 0.816496580927726,
+            "observed_pairs": 3,
+            "weight_column": "distance"
+          },
+          "semantic_graph_preprocessing": {
+            "status": "miss",
+            "cache": {
+              "status": "miss",
+              "path": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\cache\\traffic-raw-v1\\eb2f22ef062ed2abdc948795.npz"
+            },
+            "backend": "fastdtw 0.3.4:fastdtw.fastdtw",
+            "parameters": {
+              "sigma": 1.0,
+              "threshold": 0.6,
+              "period_steps": 0,
+              "channel": 0,
+              "backend": "fastdtw",
+              "radius": 6
+            },
+            "fitting_performed": true,
+            "distance_mean": 30.350783663492702,
+            "distance_std": 24.059058613858316,
+            "observed_pairs": 16,
+            "fit_steps": 36,
+            "fit_end_exclusive": "2024-01-02T12:00:00.000000000",
+            "profile_shape": [
+              4,
+              24
+            ],
+            "min_phase_observations": 1,
+            "max_phase_observations": 2,
+            "edges": 6
+          }
+        },
+        "protocol_changes": {
+          "data.input_window": 5,
+          "data.output_window": 3
+        },
+        "capabilities": {
+          "requires_checkpoint": true,
+          "supports_resume": true,
+          "supports_validation": true
+        }
+      },
+      "evaluated": {
+        "python": "3.12.13",
+        "pytorch": "2.15.0+cpu",
+        "numpy": "2.5.5",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "mode": "evaluate",
+        "execution_kind": "neural",
+        "device": "cpu",
+        "seed": 17,
+        "benchmark_protocol": "task_default",
+        "split": {
+          "train": 29,
+          "val": 10,
+          "test": 10,
+          "train_padded": false,
+          "semantics": "target_time_v1",
+          "input_window": 5,
+          "requested_input_window": 5,
+          "adapter": "window",
+          "intervals": {
+            "train": {
+              "samples": 29,
+              "target_start": "2024-01-01T05:00:00.000000000",
+              "target_end": "2024-01-02T11:00:00.000000000",
+              "target_index_start": 5,
+              "target_index_end": 35
+            },
+            "val": {
+              "samples": 10,
+              "target_start": "2024-01-02T12:00:00.000000000",
+              "target_end": "2024-01-02T23:00:00.000000000",
+              "target_index_start": 36,
+              "target_index_end": 47
+            },
+            "test": {
+              "samples": 10,
+              "target_start": "2024-01-03T00:00:00.000000000",
+              "target_end": "2024-01-03T11:00:00.000000000",
+              "target_index_start": 48,
+              "target_index_end": 59
+            }
+          },
+          "train_end": "2024-01-02T12:00:00.000000000",
+          "val_end": "2024-01-03T00:00:00.000000000",
+          "scaler_fit_end_exclusive": "2024-01-02T12:00:00.000000000",
+          "discarded_boundary_windows": 4,
+          "history_span_points": 5,
+          "cache": {
+            "status": "hit",
+            "path": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\cache\\traffic-raw-v1\\db277c8506beb1004315d3c1.npz"
+          },
+          "sampling_gap_policy": "full_input_span_contiguous",
+          "input_missing_observations": "raw_zero_before_scaling",
+          "stgode_graphs": {
+            "spatial": {
+              "parameters": {
+                "sigma": 10.0,
+                "threshold": 0.5,
+                "weight_column": null
+              },
+              "node_ids": [
+                3,
+                71,
+                108,
+                400
+              ],
+              "edges": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ],
+              "weights": [
+                1.0,
+                0.9851119518280029,
+                0.9851119518280029
+              ]
+            },
+            "semantic": {
+              "sigma": 1.0,
+              "threshold": 0.6,
+              "period_steps": 0,
+              "channel": 0,
+              "backend": "fastdtw",
+              "radius": 6,
+              "period_kind": "daily",
+              "interval_seconds": 3600,
+              "phase_anchor": "UTC midnight"
+            }
+          },
+          "spatial_graph_preprocessing": {
+            "cache": {
+              "status": "hit",
+              "path": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\cache\\traffic-raw-v1\\d1226b6e9962f64248197524.npz"
+            },
+            "distance_mean": 2.0,
+            "distance_std": 0.816496580927726,
+            "observed_pairs": 3,
+            "weight_column": "distance"
+          }
+        },
+        "protocol_changes": {
+          "data.input_window": 5,
+          "data.output_window": 3
+        },
+        "capabilities": {
+          "requires_checkpoint": true,
+          "supports_resume": true,
+          "supports_validation": true
+        }
+      },
+      "resumed": {
+        "python": "3.12.13",
+        "pytorch": "2.15.0+cpu",
+        "numpy": "2.5.5",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "mode": "train",
+        "execution_kind": "neural",
+        "device": "cpu",
+        "seed": 17,
+        "benchmark_protocol": "task_default",
+        "split": {
+          "train": 29,
+          "val": 10,
+          "test": 10,
+          "train_padded": false,
+          "semantics": "target_time_v1",
+          "input_window": 5,
+          "requested_input_window": 5,
+          "adapter": "window",
+          "intervals": {
+            "train": {
+              "samples": 29,
+              "target_start": "2024-01-01T05:00:00.000000000",
+              "target_end": "2024-01-02T11:00:00.000000000",
+              "target_index_start": 5,
+              "target_index_end": 35
+            },
+            "val": {
+              "samples": 10,
+              "target_start": "2024-01-02T12:00:00.000000000",
+              "target_end": "2024-01-02T23:00:00.000000000",
+              "target_index_start": 36,
+              "target_index_end": 47
+            },
+            "test": {
+              "samples": 10,
+              "target_start": "2024-01-03T00:00:00.000000000",
+              "target_end": "2024-01-03T11:00:00.000000000",
+              "target_index_start": 48,
+              "target_index_end": 59
+            }
+          },
+          "train_end": "2024-01-02T12:00:00.000000000",
+          "val_end": "2024-01-03T00:00:00.000000000",
+          "scaler_fit_end_exclusive": "2024-01-02T12:00:00.000000000",
+          "discarded_boundary_windows": 4,
+          "history_span_points": 5,
+          "cache": {
+            "status": "hit",
+            "path": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\cache\\traffic-raw-v1\\db277c8506beb1004315d3c1.npz"
+          },
+          "sampling_gap_policy": "full_input_span_contiguous",
+          "input_missing_observations": "raw_zero_before_scaling",
+          "stgode_graphs": {
+            "spatial": {
+              "parameters": {
+                "sigma": 10.0,
+                "threshold": 0.5,
+                "weight_column": null
+              },
+              "node_ids": [
+                3,
+                71,
+                108,
+                400
+              ],
+              "edges": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ],
+              "weights": [
+                1.0,
+                0.9851119518280029,
+                0.9851119518280029
+              ]
+            },
+            "semantic": {
+              "sigma": 1.0,
+              "threshold": 0.6,
+              "period_steps": 0,
+              "channel": 0,
+              "backend": "fastdtw",
+              "radius": 6,
+              "period_kind": "daily",
+              "interval_seconds": 3600,
+              "phase_anchor": "UTC midnight"
+            }
+          },
+          "spatial_graph_preprocessing": {
+            "cache": {
+              "status": "hit",
+              "path": "D:\\LibCity 2.0\\.runtime-tests\\stgode-cli-aql0ovxk\\example\\cache\\traffic-raw-v1\\d1226b6e9962f64248197524.npz"
+            },
+            "distance_mean": 2.0,
+            "distance_std": 0.816496580927726,
+            "observed_pairs": 3,
+            "weight_column": "distance"
+          },
+          "semantic_graph_preprocessing": {
+            "status": "checkpoint",
+            "fitting_performed": false
+          }
+        },
+        "protocol_changes": {
+          "data.input_window": 5,
+          "data.output_window": 3
+        },
+        "capabilities": {
+          "requires_checkpoint": true,
+          "supports_resume": true,
+          "supports_validation": true
+        }
+      }
+    },
+    "scope": "Explicit broader semantic Gaussian for this small fixture; both nonempty spatial and semantic propagation with full six-path two-block STGODE, without changing preset/kernel defaults"
+  }
+}

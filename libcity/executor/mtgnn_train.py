@@ -2,7 +2,7 @@
 import numpy as np
 import torch
 from libcity.executor.evaluate import evaluate_loop,move_batch
-from libcity.executor.train import autocast_context,optimizer_update,complete_epoch
+from libcity.executor.train import autocast_context,optimizer_update,complete_epoch,backward
 
 
 def updates_per_epoch(config,bundle):
@@ -39,6 +39,7 @@ def train(context, *,until_epoch=None):
     if context.stopper.stopped:
         end = context.state.epoch
     for epoch in range(context.state.epoch,end):
+        optimizer_steps_before = context.state.optimizer_steps
         context.model.train()
         total,weight = 0.,0
         for index,batch in enumerate(context.bundle.train):
@@ -61,7 +62,7 @@ def train(context, *,until_epoch=None):
                     result = context.loss_fn(prediction,target,raw_target)
                 if not torch.isfinite(result.loss):
                     raise ValueError('MTGNN training loss must be finite')
-                context.amp_scaler.scale(result.loss*result.weight).backward()
+                backward(context,result.loss*result.weight)
                 optimizer_update(context,result.weight)
                 context.state.task_state['subgraph_steps'] = progress+1
                 context.state.task_state['task_level'] = level
@@ -71,7 +72,7 @@ def train(context, *,until_epoch=None):
         metrics = evaluate_loop(context.model,context.bundle.val,device=context.device,loss_fn=context.loss_fn,
                                 evaluation=context.config['evaluation'],prefix='val_').metrics
         context.state.epoch = epoch+1
-        if complete_epoch(context,metrics,total/weight if weight else 0.):
+        if complete_epoch(context,metrics,total/weight if weight else 0.,optimizer_steps_before=optimizer_steps_before):
             break
     if context.checkpoints.best_state is None:
         raise ValueError('No completed MTGNN validation state available')

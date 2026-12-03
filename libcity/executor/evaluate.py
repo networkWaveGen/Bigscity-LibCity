@@ -28,6 +28,10 @@ def move_batch(batch, device):
 
 def model_inputs(batch, output_dim):
     inputs = {'X': batch['X']}
+    if 'history_features' in batch:
+        inputs['history_features'] = batch['history_features']
+    if 'history_mask' in batch:
+        inputs['history_mask'] = batch['history_mask']
     if 'future_features' in batch:
         inputs['future_features'] = batch['future_features']
     return inputs
@@ -37,11 +41,17 @@ class ForecastLoss:
     def __init__(self, config, scaler, output_dim):
         self.name, self.mask_value = config['name'], config.get('mask_value', 0.)
         self.scaler, self.output_dim = scaler, output_dim
+        self.delta = config.get('delta',1.)
+
+    def inputs(self,batch):
+        return model_inputs(batch,self.output_dim)
 
     def raw(self, prediction, target, raw_target=None):
         target = target[..., :self.output_dim]
-        return self.scaler.inverse_transform(prediction.float()), (raw_target[..., :self.output_dim]
-            if raw_target is not None else self.scaler.inverse_transform(target.float()))
+        prediction = prediction.float() if prediction.dtype in (torch.float16,torch.bfloat16) else prediction
+        target = target.float() if target.dtype in (torch.float16,torch.bfloat16) else target
+        return self.scaler.inverse_transform(prediction), (raw_target[..., :self.output_dim]
+            if raw_target is not None else self.scaler.inverse_transform(target))
 
     def __call__(self, prediction, target, raw_target=None):
         prediction, target = self.raw(prediction, target, raw_target)
@@ -56,14 +66,23 @@ class ForecastLoss:
         if not torch.isfinite(prediction[valid]).all():
             raise ValueError('Training/evaluation prediction contains non-finite values')
         residual = prediction[valid] - target[valid]
-        loss = residual.square().mean() if self.name.endswith('mse') else residual.abs().mean()
+        if self.name.endswith('huber'):
+            loss = torch.nn.functional.huber_loss(residual,torch.zeros_like(residual),delta=self.delta)
+        else:
+            loss = residual.square().mean() if self.name.endswith('mse') else residual.abs().mean()
         return StepResult(loss, count)
 
 
 def supervised_step(loss_fn):
     def step(model, batch, state):
-        return loss_fn(model(model_inputs(batch, loss_fn.output_dim)), batch['y'], batch.get('y_raw'))
+        return loss_fn(model(loss_fn.inputs(batch)), batch['y'], batch.get('y_raw'))
     return step
+
+
+def aggregate_loss(loss_fn,total,weight):
+    """Finalize additive batch statistics, including a declared nonlinear loss."""
+    aggregate = getattr(loss_fn,'aggregate',None)
+    return aggregate(total,weight) if aggregate is not None else total/weight if weight else 0.
 
 
 def write_metrics(metrics,directory):
@@ -100,7 +119,7 @@ def evaluate_loop(model, loader, *, device, loss_fn, evaluation, directory=None,
                 predictions.append(raw_prediction.cpu().numpy())
                 targets.append(raw_target.cpu().numpy())
     metrics = {prefix + key: value for key, value in accumulator.compute().items()}
-    metrics[prefix + 'loss'] = total / weight if weight else 0.
+    metrics[prefix + 'loss'] = aggregate_loss(loss_fn,total,weight)
     artifacts = {}
     if directory is not None:
         directory = Path(directory)

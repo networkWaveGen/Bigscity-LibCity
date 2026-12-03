@@ -1,0 +1,9 @@
+{
+  "model": {"params": {"graph_dim": 32, "tcn_dim": [10], "atten_head": 3, "choice": [1,1,1], "kernel_size": 2, "tcn_dropout": 0.2, "adaptive_dropout": 0.1}},
+  "data": {"scaler": {"name": "standard"}, "graph": {"name": "binary", "symmetric": true,
+    "semantic": {"period_steps": 0, "channel": 0, "backend": "fastdtw", "radius": 1, "threshold": 0.83}},
+    "features": {"load_external": false, "time_in_day": true, "day_in_week": false}},
+  "training": {"epochs": 100, "optimizer": {"name": "sgd", "lr": 0.001, "momentum": 0.9},
+    "scheduler": {"name": "multistep", "interval": "epoch", "milestones": [5,20,50], "gamma": 0.5},
+    "loss": {"name": "mae"}, "clip_grad_norm": null, "early_stopping": {"patience": 50}}
+}

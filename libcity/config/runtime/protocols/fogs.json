@@ -1,0 +1,4 @@
+{
+  "data": {"target_mode": "trend", "baseline": {"constant": 5.0}},
+  "training": {"loss": {"name": "fogs", "validation_mask_value": 0.0}}
+}

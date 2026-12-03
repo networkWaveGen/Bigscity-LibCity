@@ -1,0 +1,10 @@
+{
+  "data": {"dataset": "SpansTiny", "data_dir": "data", "cache_dir": "cache", "cache": true,
+    "input_window": 12, "output_window": 3, "features": {"calendar_embedding": true}},
+  "model": {"name": "MultiSPANS", "params": {"embed_dim": 16, "num_heads": 4,
+    "conv_stride": 2, "skip_conv_flag": true, "residual_conv_flag": true, "skip_dim": 12}},
+  "training": {"epochs": 2, "batch_size": 8, "optimizer": {"lr": 0.001},
+    "scheduler": {"name": "step", "interval": "epoch", "step_size": 1, "gamma": 0.7}},
+  "evaluation": {"batch_size": 4},
+  "runtime": {"device": "cpu", "seed": 17, "output_dir": "runs"}
+}

@@ -1,0 +1,11 @@
+{
+  "model": {"params": {"heads": 8, "dims": 16, "layers": 2, "samples": 1.0, "wave": "coif1", "level": 1}},
+  "data": {"scaler": {"name": "standard"}, "pad_training": false,
+    "graph": {"name": "stwave_distance", "symmetric": false, "self_loops": true,
+      "threshold": 0.0, "weight_column": null,
+      "temporal": {"period_steps": 0, "channel": 0, "backend": "fastdtw", "radius": 6}}},
+  "training": {"epochs": 200, "optimizer": {"name": "adam", "lr": 0.001, "weight_decay": 0.0},
+    "scheduler": {"name": "plateau", "interval": "metric", "monitor": "val_loss", "factor": 0.1,
+      "patience": 20, "threshold": 0.001}, "clip_grad_norm": 5.0,
+    "loss": {"name": "masked_mae", "mask_value": 0.0}, "early_stopping": {"patience": 0}}
+}

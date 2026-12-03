@@ -1,0 +1,12 @@
+{
+  "model": {"params": {"patch_size": [8, 8], "drop_prob": 0.1, "conv_channels": 64,
+    "pre_conv": false, "seq_pool": true, "shortcut": true,
+    "close_dim": 128, "trend_dim": 128, "close_depth": 2, "trend_depth": 2,
+    "close_head": 2, "trend_head": 2, "close_mlp_dim": 512, "trend_mlp_dim": 512}},
+  "data": {"scaler": {"name": "minmax11"}, "graph": {"name": "none"},
+    "sampling": {"closeness": 10, "period": 0, "trend": 4}, "pad_training": false},
+  "training": {"epochs": 800, "batch_size": 128, "loss": {"name": "normalized_mse"},
+    "optimizer": {"name": "adam", "lr": 0.005, "weight_decay": 0.00005},
+    "scheduler": {"name": "cosine_factor", "interval": "epoch", "final_factor": 0.01},
+    "early_stopping": {"patience": 50}}
+}

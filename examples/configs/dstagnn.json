@@ -1,0 +1,10 @@
+{
+  "data": {"dataset": "TransportTiny", "data_dir": "data", "cache_dir": "cache", "cache": true,
+    "input_window": 12, "output_window": 3, "graph": {"transport": {"sparsity": 0.5}}},
+  "model": {"name": "DSTAGNN", "params": {"nb_chev_filter": 4, "nb_time_filter": 4,
+    "d_model": 8, "d_k": 2, "n_heads": 2, "head_width": 8}},
+  "training": {"epochs": 2, "batch_size": 8,
+    "scheduler": {"name": "step", "interval": "epoch", "step_size": 1, "gamma": 0.7}},
+  "evaluation": {"batch_size": 4},
+  "runtime": {"device": "cpu", "seed": 17, "output_dir": "runs"}
+}

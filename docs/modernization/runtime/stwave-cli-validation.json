@@ -1,0 +1,237 @@
+{
+  "passed": true,
+  "source": "D:\\LibCity 2.0\\LibCity-modernization",
+  "directory": "D:\\LibCity 2.0\\.runtime-tests\\stwave-cli-giuhv9mi",
+  "commands": [
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+        "--directory",
+        "D:\\LibCity 2.0\\.runtime-tests\\stwave-cli-giuhv9mi\\example",
+        "--model",
+        "STWave"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\stwave-cli-giuhv9mi",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\stwave-cli-giuhv9mi\\example\\stwave.json",
+        "--set",
+        "runtime.exp_id=train"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\stwave-cli-giuhv9mi",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "evaluate",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\stwave-cli-giuhv9mi\\example\\stwave.json",
+        "--checkpoint",
+        "D:\\LibCity 2.0\\.runtime-tests\\stwave-cli-giuhv9mi\\example\\runs\\train\\checkpoints\\best.pt",
+        "--set",
+        "runtime.exp_id=evaluated"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\stwave-cli-giuhv9mi",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\stwave-cli-giuhv9mi\\example\\stwave.json",
+        "--resume",
+        "D:\\LibCity 2.0\\.runtime-tests\\stwave-cli-giuhv9mi\\example\\runs\\train\\checkpoints\\last.pt",
+        "--set",
+        "training.epochs=3",
+        "--set",
+        "runtime.exp_id=resumed"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\stwave-cli-giuhv9mi",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\stwave-cli-giuhv9mi\\example\\stwave.json",
+        "--set",
+        "training.epochs=3",
+        "--set",
+        "runtime.exp_id=continuous"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\stwave-cli-giuhv9mi",
+      "exit_code": 0
+    }
+  ],
+  "train_evaluate_metrics_identical": true,
+  "train_evaluate_predictions_identical": true,
+  "resume_continuous_metrics_identical": true,
+  "full_resume_state_identical": true,
+  "state_fields": [
+    "model",
+    "optimizer",
+    "scheduler",
+    "amp_scaler",
+    "train_state",
+    "early_stopper",
+    "best_model",
+    "rng",
+    "loader_rng"
+  ],
+  "epoch": 3,
+  "optimizer_steps": 12,
+  "prediction_shape": [
+    22,
+    3,
+    4,
+    2
+  ],
+  "raw_main_mae_independent": 8.882765477353876,
+  "raw_auxiliary_mae_actual_pywavelets": 9.030225537040018,
+  "raw_compound_loss_independent": 17.912991014393896,
+  "metrics": {
+    "MAE@1": 8.747319503263993,
+    "RMSE@1": 9.291993858281693,
+    "MAE@2": 9.01959309794686,
+    "RMSE@2": 9.32043303253094,
+    "MAE@3": 8.881383830850774,
+    "RMSE@3": 9.434776051580801,
+    "loss": 17.912991437045008,
+    "main_loss": 8.882765220873283,
+    "low_frequency_loss": 9.030226216171727
+  },
+  "main_only_per_horizon_metrics_independent": true,
+  "evaluation_without_training_artifacts": true,
+  "static_preprocessing": {
+    "status": "prepared",
+    "fitting_performed": true,
+    "temporal": {
+      "cache": {
+        "status": "miss",
+        "path": "D:\\LibCity 2.0\\.runtime-tests\\stwave-cli-giuhv9mi\\example\\cache\\traffic-raw-v1\\8a44eb5ad222e259375118e0.npz"
+      },
+      "fit_steps": 72,
+      "period_steps": 24,
+      "complete_periods": 3,
+      "selected_observations": 72,
+      "discarded_partial_or_missing_observations": 0,
+      "grid_offset_ns": 0,
+      "period_anchor": "UTC epoch plus fixed sampling-grid offset",
+      "min_phase_observations": 3,
+      "max_phase_observations": 3,
+      "policy": "complete_physical_training_periods_finite_phase_mean",
+      "rank": 8,
+      "threshold": 22.73335072317309,
+      "edges": 10,
+      "tie_policy": "inclusive; diagonal and both directions count",
+      "backend": "fastdtw 0.3.4:fastdtw.fastdtw",
+      "fit_end_exclusive": "2024-01-04T00:00:00.000000000"
+    },
+    "spectra": {
+      "cache": {
+        "status": "miss",
+        "path": "D:\\LibCity 2.0\\.runtime-tests\\stwave-cli-giuhv9mi\\example\\cache\\traffic-raw-v1\\7bf89868fb62dc48062ccfda.npz"
+      },
+      "spatial": {
+        "algorithm": "largest_normalized_symmetric_laplacian_modes_v1",
+        "spectral_view": "maximum_of_road_and_transpose",
+        "nodes": 4,
+        "width": 8,
+        "effective_modes": 4,
+        "padded_modes": 4,
+        "max_eigen_residual": 1.6653345369377348e-16,
+        "max_orthogonality_error": 4.440892098500626e-16
+      },
+      "temporal": {
+        "algorithm": "largest_normalized_symmetric_laplacian_modes_v1",
+        "spectral_view": "maximum_of_road_and_transpose",
+        "nodes": 4,
+        "width": 8,
+        "effective_modes": 4,
+        "padded_modes": 4,
+        "max_eigen_residual": 4.996003610813204e-16,
+        "max_orthogonality_error": 9.992007221626409e-16
+      },
+      "neighbors": {
+        "neighbors_per_node": 2,
+        "reachable_selected": [
+          2,
+          2,
+          2,
+          0
+        ],
+        "self_padding": 2,
+        "cost": "original_affinity_as_path_cost",
+        "order": "distance_then_node_index"
+      }
+    },
+    "history_wavelet": {
+      "cache": {
+        "status": "miss",
+        "path": "D:\\LibCity 2.0\\.runtime-tests\\stwave-cli-giuhv9mi\\example\\cache\\traffic-raw-v1\\95175ef1799812abce1bb153.npz"
+      },
+      "algorithm": "pywavelets_symmetric_finite_window_v1",
+      "wavelet": "coif1",
+      "level": 1,
+      "steps": 7,
+      "low_reconstructed_steps": 8,
+      "high_reconstructed_steps": 8,
+      "low_cropped_steps": 1,
+      "high_cropped_steps": 1,
+      "filter_length": 6,
+      "boundary_dominated": true,
+      "backend_module_version": "1.8.0",
+      "backend_distribution_version": "1.8.0",
+      "reconstruction_error": 2.220446049250313e-16
+    },
+    "target_wavelet": {
+      "cache": {
+        "status": "miss",
+        "path": "D:\\LibCity 2.0\\.runtime-tests\\stwave-cli-giuhv9mi\\example\\cache\\traffic-raw-v1\\31c8890e334538a61cdab198.npz"
+      },
+      "algorithm": "pywavelets_symmetric_finite_window_v1",
+      "wavelet": "coif1",
+      "level": 1,
+      "steps": 3,
+      "low_reconstructed_steps": 4,
+      "high_reconstructed_steps": 4,
+      "low_cropped_steps": 1,
+      "high_cropped_steps": 1,
+      "filter_length": 6,
+      "boundary_dominated": true,
+      "backend_module_version": "1.8.0",
+      "backend_distribution_version": "1.8.0",
+      "reconstruction_error": 2.220446049250313e-16
+    }
+  },
+  "integer_hourly_calendar": true,
+  "features": 3,
+  "outputs": 2,
+  "input_window": 7,
+  "output_window": 3,
+  "layers": 2,
+  "heads": 2,
+  "width": 8,
+  "checkpoint_owned_static_inputs": true,
+  "widths_are_explicit_small_example": true,
+  "content_hashing": false,
+  "paper_accuracy_claimed": false
+}

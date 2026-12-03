@@ -1,0 +1,463 @@
+{
+  "passed": true,
+  "source": "D:\\LibCity 2.0\\LibCity-modernization",
+  "directory": "D:\\LibCity 2.0\\.runtime-tests\\dmvstnet-cli-u91tkxqm",
+  "commands": [
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+        "--directory",
+        "D:\\LibCity 2.0\\.runtime-tests\\dmvstnet-cli-u91tkxqm\\example",
+        "--model",
+        "DMVSTNet"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\dmvstnet-cli-u91tkxqm",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\dmvstnet-cli-u91tkxqm\\example\\dmvstnet.json",
+        "--set",
+        "runtime.exp_id=train"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\dmvstnet-cli-u91tkxqm",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "evaluate",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\dmvstnet-cli-u91tkxqm\\example\\dmvstnet.json",
+        "--checkpoint",
+        "D:\\LibCity 2.0\\.runtime-tests\\dmvstnet-cli-u91tkxqm\\example\\runs\\train\\checkpoints\\best.pt",
+        "--set",
+        "runtime.exp_id=evaluated"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\dmvstnet-cli-u91tkxqm",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\LibCity 2.0\\.runtime-envs\\phase5-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\dmvstnet-cli-u91tkxqm\\example\\dmvstnet.json",
+        "--resume",
+        "D:\\LibCity 2.0\\.runtime-tests\\dmvstnet-cli-u91tkxqm\\example\\runs\\train\\checkpoints\\last.pt",
+        "--set",
+        "training.epochs=3",
+        "--set",
+        "runtime.exp_id=resumed"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\dmvstnet-cli-u91tkxqm",
+      "exit_code": 0
+    }
+  ],
+  "prediction_shape": [
+    10,
+    3,
+    6,
+    2
+  ],
+  "independent_predictions_equal": true,
+  "independent_metrics_equal": true,
+  "global_raw_mse": 582.9945068359375,
+  "evaluation_loss": 582.9944946289063,
+  "resumed_epoch": 3,
+  "optimizer_steps": 9,
+  "cache_statuses": [
+    "miss",
+    "hit",
+    "hit"
+  ],
+  "semantic_embedding_shape": [
+    6,
+    4
+  ],
+  "embedding_training": {
+    "status": "miss",
+    "cache": {
+      "status": "miss",
+      "path": "D:\\LibCity 2.0\\.runtime-tests\\dmvstnet-cli-u91tkxqm\\example\\cache\\traffic-raw-v1\\3d41bda96603f3b4cc598b34.npz"
+    },
+    "backend": "fastdtw 0.3.4:fastdtw.fastdtw",
+    "parameters": {
+      "name": "semantic_dtw",
+      "period_steps": 4,
+      "channel": 0,
+      "backend": "fastdtw",
+      "radius": 1,
+      "threshold": 0.2,
+      "line": {
+        "dimensions": 4,
+        "order": 2,
+        "negative_samples": 5,
+        "batch_size": 5,
+        "epochs": 2,
+        "learning_rate": 0.025,
+        "negative_power": 0.75
+      }
+    },
+    "fitting_performed": true,
+    "seed": 17,
+    "fit_steps": 36,
+    "fit_end_exclusive": "2024-01-02T12:00:00.000000000",
+    "profile_shape": [
+      6,
+      4
+    ],
+    "min_phase_observations": 9,
+    "max_phase_observations": 9,
+    "positive_edges": 24,
+    "distance_scale": 10.802170660055737,
+    "line": {
+      "optimizer_steps": 10,
+      "positive_samples": 48,
+      "valid_negative_samples": 240,
+      "final_loss": 4.1524658203125,
+      "order": 2,
+      "epochs": 2,
+      "seed": 17
+    }
+  },
+  "resume_embedding_source": "checkpoint",
+  "evaluation_refits_embedding": false,
+  "input_specification_saved": true,
+  "weights_only_safe_load": true,
+  "evaluate_has_no_training_artifacts": true,
+  "runtime_info": {
+    "train": {
+      "python": "3.12.13",
+      "pytorch": "2.15.0+cpu",
+      "numpy": "2.5.5",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "mode": "train",
+      "execution_kind": "neural",
+      "device": "cpu",
+      "seed": 17,
+      "benchmark_protocol": "grid_window",
+      "split": {
+        "semantics": "target_time_v1",
+        "adapter": "grid_window",
+        "grid_shape": [
+          2,
+          3
+        ],
+        "input_window": 4,
+        "history_span_points": 4,
+        "requested_input_window": 4,
+        "offsets": [
+          -4,
+          -3,
+          -2,
+          -1
+        ],
+        "intervals": {
+          "train": {
+            "samples": 30,
+            "target_index_start": 4,
+            "target_index_end": 35
+          },
+          "val": {
+            "samples": 10,
+            "target_index_start": 36,
+            "target_index_end": 47
+          },
+          "test": {
+            "samples": 10,
+            "target_index_start": 48,
+            "target_index_end": 59
+          }
+        },
+        "train": 30,
+        "val": 10,
+        "test": 10,
+        "train_end": "2024-01-02T12:00:00.000000000",
+        "val_end": "2024-01-03T00:00:00.000000000",
+        "scaler_fit_end_exclusive": "2024-01-02T12:00:00.000000000",
+        "train_padded": false,
+        "cache": {
+          "status": "miss",
+          "path": "D:\\LibCity 2.0\\.runtime-tests\\dmvstnet-cli-u91tkxqm\\example\\cache\\traffic-raw-v1\\58059b7e54a86fb0539a2e59.npz"
+        },
+        "external_scaling": "none",
+        "input_missing_observations": "zero",
+        "semantic_embedding": {
+          "algorithm": "train_period_dtw_line_v1",
+          "period_steps": 4,
+          "phase_anchor": "1970-01-05T00:00:00 UTC",
+          "channel": 0,
+          "backend": "fastdtw",
+          "radius": 1,
+          "threshold": 0.2,
+          "line": {
+            "dimensions": 4,
+            "order": 2,
+            "negative_samples": 5,
+            "batch_size": 5,
+            "epochs": 2,
+            "learning_rate": 0.025,
+            "negative_power": 0.75
+          },
+          "fitting": "training_initializer_or_loaded_model_weights"
+        },
+        "semantic_embedding_preprocessing": {
+          "status": "miss",
+          "cache": {
+            "status": "miss",
+            "path": "D:\\LibCity 2.0\\.runtime-tests\\dmvstnet-cli-u91tkxqm\\example\\cache\\traffic-raw-v1\\3d41bda96603f3b4cc598b34.npz"
+          },
+          "backend": "fastdtw 0.3.4:fastdtw.fastdtw",
+          "parameters": {
+            "name": "semantic_dtw",
+            "period_steps": 4,
+            "channel": 0,
+            "backend": "fastdtw",
+            "radius": 1,
+            "threshold": 0.2,
+            "line": {
+              "dimensions": 4,
+              "order": 2,
+              "negative_samples": 5,
+              "batch_size": 5,
+              "epochs": 2,
+              "learning_rate": 0.025,
+              "negative_power": 0.75
+            }
+          },
+          "fitting_performed": true,
+          "seed": 17,
+          "fit_steps": 36,
+          "fit_end_exclusive": "2024-01-02T12:00:00.000000000",
+          "profile_shape": [
+            6,
+            4
+          ],
+          "min_phase_observations": 9,
+          "max_phase_observations": 9,
+          "positive_edges": 24,
+          "distance_scale": 10.802170660055737,
+          "line": {
+            "optimizer_steps": 10,
+            "positive_samples": 48,
+            "valid_negative_samples": 240,
+            "final_loss": 4.1524658203125,
+            "order": 2,
+            "epochs": 2,
+            "seed": 17
+          }
+        }
+      },
+      "protocol_changes": {
+        "data.input_window": 4,
+        "data.output_window": 3,
+        "data.sampling": {
+          "name": "grid_window"
+        },
+        "benchmark.protocol": "grid_window"
+      },
+      "capabilities": {
+        "requires_checkpoint": true,
+        "supports_resume": true,
+        "supports_validation": true
+      }
+    },
+    "evaluated": {
+      "python": "3.12.13",
+      "pytorch": "2.15.0+cpu",
+      "numpy": "2.5.5",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "mode": "evaluate",
+      "execution_kind": "neural",
+      "device": "cpu",
+      "seed": 17,
+      "benchmark_protocol": "grid_window",
+      "split": {
+        "semantics": "target_time_v1",
+        "adapter": "grid_window",
+        "grid_shape": [
+          2,
+          3
+        ],
+        "input_window": 4,
+        "history_span_points": 4,
+        "requested_input_window": 4,
+        "offsets": [
+          -4,
+          -3,
+          -2,
+          -1
+        ],
+        "intervals": {
+          "train": {
+            "samples": 30,
+            "target_index_start": 4,
+            "target_index_end": 35
+          },
+          "val": {
+            "samples": 10,
+            "target_index_start": 36,
+            "target_index_end": 47
+          },
+          "test": {
+            "samples": 10,
+            "target_index_start": 48,
+            "target_index_end": 59
+          }
+        },
+        "train": 30,
+        "val": 10,
+        "test": 10,
+        "train_end": "2024-01-02T12:00:00.000000000",
+        "val_end": "2024-01-03T00:00:00.000000000",
+        "scaler_fit_end_exclusive": "2024-01-02T12:00:00.000000000",
+        "train_padded": false,
+        "cache": {
+          "status": "hit",
+          "path": "D:\\LibCity 2.0\\.runtime-tests\\dmvstnet-cli-u91tkxqm\\example\\cache\\traffic-raw-v1\\58059b7e54a86fb0539a2e59.npz"
+        },
+        "external_scaling": "none",
+        "input_missing_observations": "zero",
+        "semantic_embedding": {
+          "algorithm": "train_period_dtw_line_v1",
+          "period_steps": 4,
+          "phase_anchor": "1970-01-05T00:00:00 UTC",
+          "channel": 0,
+          "backend": "fastdtw",
+          "radius": 1,
+          "threshold": 0.2,
+          "line": {
+            "dimensions": 4,
+            "order": 2,
+            "negative_samples": 5,
+            "batch_size": 5,
+            "epochs": 2,
+            "learning_rate": 0.025,
+            "negative_power": 0.75
+          },
+          "fitting": "training_initializer_or_loaded_model_weights"
+        }
+      },
+      "protocol_changes": {
+        "data.input_window": 4,
+        "data.output_window": 3,
+        "data.sampling": {
+          "name": "grid_window"
+        },
+        "benchmark.protocol": "grid_window"
+      },
+      "capabilities": {
+        "requires_checkpoint": true,
+        "supports_resume": true,
+        "supports_validation": true
+      }
+    },
+    "resumed": {
+      "python": "3.12.13",
+      "pytorch": "2.15.0+cpu",
+      "numpy": "2.5.5",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "mode": "train",
+      "execution_kind": "neural",
+      "device": "cpu",
+      "seed": 17,
+      "benchmark_protocol": "grid_window",
+      "split": {
+        "semantics": "target_time_v1",
+        "adapter": "grid_window",
+        "grid_shape": [
+          2,
+          3
+        ],
+        "input_window": 4,
+        "history_span_points": 4,
+        "requested_input_window": 4,
+        "offsets": [
+          -4,
+          -3,
+          -2,
+          -1
+        ],
+        "intervals": {
+          "train": {
+            "samples": 30,
+            "target_index_start": 4,
+            "target_index_end": 35
+          },
+          "val": {
+            "samples": 10,
+            "target_index_start": 36,
+            "target_index_end": 47
+          },
+          "test": {
+            "samples": 10,
+            "target_index_start": 48,
+            "target_index_end": 59
+          }
+        },
+        "train": 30,
+        "val": 10,
+        "test": 10,
+        "train_end": "2024-01-02T12:00:00.000000000",
+        "val_end": "2024-01-03T00:00:00.000000000",
+        "scaler_fit_end_exclusive": "2024-01-02T12:00:00.000000000",
+        "train_padded": false,
+        "cache": {
+          "status": "hit",
+          "path": "D:\\LibCity 2.0\\.runtime-tests\\dmvstnet-cli-u91tkxqm\\example\\cache\\traffic-raw-v1\\58059b7e54a86fb0539a2e59.npz"
+        },
+        "external_scaling": "none",
+        "input_missing_observations": "zero",
+        "semantic_embedding": {
+          "algorithm": "train_period_dtw_line_v1",
+          "period_steps": 4,
+          "phase_anchor": "1970-01-05T00:00:00 UTC",
+          "channel": 0,
+          "backend": "fastdtw",
+          "radius": 1,
+          "threshold": 0.2,
+          "line": {
+            "dimensions": 4,
+            "order": 2,
+            "negative_samples": 5,
+            "batch_size": 5,
+            "epochs": 2,
+            "learning_rate": 0.025,
+            "negative_power": 0.75
+          },
+          "fitting": "training_initializer_or_loaded_model_weights"
+        },
+        "semantic_embedding_preprocessing": {
+          "status": "checkpoint",
+          "fitting_performed": false
+        }
+      },
+      "protocol_changes": {
+        "data.input_window": 4,
+        "data.output_window": 3,
+        "data.sampling": {
+          "name": "grid_window"
+        },
+        "benchmark.protocol": "grid_window"
+      },
+      "capabilities": {
+        "requires_checkpoint": true,
+        "supports_resume": true,
+        "supports_validation": true
+      }
+    }
+  },
+  "scope": "Actual DMVSTNet example with a complete shuffled-ID rectangular grid, train-only FastDTW/LINE, explicit historical/future covariates and checkpoint-owned vectors; CPU functionality, not paper accuracy"
+}

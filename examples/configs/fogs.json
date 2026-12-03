@@ -1,0 +1,13 @@
+{
+  "data": {"dataset": "FogsTiny", "data_dir": "data", "cache_dir": "cache", "cache": true,
+    "input_window": 12, "output_window": 3,
+    "graph": {"temporal_neighbours": 1, "learned_neighbours": 1,
+      "embedding": {"dimensions": 4, "num_walks": 3, "walk_length": 8, "window_size": 3,
+        "epochs": 2, "subsample": 0.0}}},
+  "model": {"name": "FOGS", "params": {"hidden_dims": [[4,4,4],[4,4,4],[4,4,4]],
+    "first_layer_embedding_size": 4, "out_layer_dim": 6, "trend_embedding": true}},
+  "training": {"epochs": 2, "batch_size": 8,
+    "scheduler": {"milestones": [1,2]}},
+  "evaluation": {"batch_size": 4},
+  "runtime": {"device": "cpu", "seed": 17, "output_dir": "runs"}
+}

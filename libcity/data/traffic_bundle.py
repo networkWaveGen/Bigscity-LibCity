@@ -1,7 +1,9 @@
 """Atomic traffic bridge with explicit forecast inputs and target-time splitting."""
 import json
+from dataclasses import replace
 from pathlib import Path
 import numpy as np
+import pandas as pd
 import torch
 from torch.utils.data import DataLoader, Dataset
 
@@ -25,8 +27,9 @@ def fit_scaler(name, values):
 
 
 class TrafficWindows(Dataset):
-    def __init__(self, history, targets, known, starts, offsets, horizon, output_dim, scaler):
+    def __init__(self, history, targets, known, starts, offsets, horizon, output_dim, scaler, clock=None):
         self.history, self.targets, self.known = history, targets, known
+        self.clock = clock
         self.target_starts = np.asarray(starts, dtype=np.int64)
         self.offsets, self.horizon, self.output_dim, self.scaler = offsets, horizon, output_dim, scaler
 
@@ -51,11 +54,20 @@ def _read_atomic(data, metadata, logger=None):
     folder = Path(data['data_dir']) / data['dataset']
     graph_config, options = data['graph'], data['features']
     legacy = dict(metadata, dataset=data['dataset'], data_dir=data['data_dir'], cache_dir=data['cache_dir'],
-        cache_dataset=False, init_weight_inf_or_zero='inf' if graph_config['name']=='distance' else 'zero',
-        set_weight_link_or_dist='link' if graph_config['name']=='binary' else 'dist',
-        calculate_weight_adj=graph_config['name']=='distance', weight_adj_epsilon=graph_config.get('epsilon', .1),
+        cache_dataset=False, init_weight_inf_or_zero='inf' if graph_config['name'] in ('distance','inverse_distance') else 'zero',
+        set_weight_link_or_dist='link' if graph_config['name'] in ('binary','distance_bands') else 'dist',
+        calculate_weight_adj=graph_config['name']=='distance', distance_inverse=graph_config['name']=='inverse_distance',
+        weight_adj_epsilon=graph_config.get('epsilon', .1),
         add_time_in_day=options['time_in_day'], add_day_in_week=options['day_in_week'])
-    reader = TrafficStatePointDataset(legacy, logger=logger)
+    if graph_config['name']=='distance_bands' and graph_config.get('distance_column'):
+        legacy['weight_col'] = graph_config['distance_column']
+    if graph_config['name']=='none':
+        class ObservationReader(TrafficStatePointDataset):
+            def _load_rel(self):
+                self.adj_mx = np.zeros((self.num_nodes,self.num_nodes),dtype=np.float32)
+        reader = ObservationReader(legacy,logger=logger)
+    else:
+        reader = TrafficStatePointDataset(legacy, logger=logger)
     filenames = metadata.get('data_files', data['dataset'])
     filenames = [filenames] if isinstance(filenames, str) else filenames
     histories, targets, knowns, clocks, intervals = [], [], [], [], []
@@ -89,6 +101,8 @@ def _read_atomic(data, metadata, logger=None):
         raise ValueError('data_files must be in chronological order without overlapping timestamps')
     history, target, known = map(np.concatenate, (histories, targets, knowns))
     graph = reader.adj_mx.copy()
+    if graph_config['name']=='inverse_distance' and np.any(graph<0):
+        raise ValueError('Inverse-distance graphs require nonnegative distances')
     if graph_config.get('symmetric',False):
         graph = np.maximum(graph, graph.T)
     if graph_config.get('self_loops',False):
@@ -99,13 +113,31 @@ def _read_atomic(data, metadata, logger=None):
                 intervals=np.asarray(intervals), graph=graph, known_indices=np.asarray(known_indices, dtype=np.int64))
 
 
+def impute_history(bundle):
+    """Impute inputs without modifying raw targets, shared by point adapters."""
+    history=bundle.train.dataset.history
+    if np.isinf(history).any(): raise ValueError('Historical observations must not contain infinities')
+    cleaned=np.nan_to_num(history,nan=0.)
+    for loader in (bundle.train,bundle.val,bundle.test): loader.dataset.history=cleaned
+    bundle.metadata=replace(bundle.metadata,input_layout={**bundle.metadata.input_layout,
+        'input_missing_observations':'raw_zero_before_scaling'})
+    bundle.split_summary['input_missing_observations']='raw_zero_before_scaling'
+    return bundle
+
+
+def prepare_finite_traffic(data,training,evaluation,seed,logger=None):
+    if data['sampling']['name']!='window': raise ValueError('Finite point adapter requires continuous windows')
+    return impute_history(prepare_traffic(data,training,evaluation,seed,logger))
+
+
 def prepare_traffic(data, training, evaluation, seed, logger=None):
     from libcity.data.traffic_cache import prepare_arrays
     folder = Path(data['data_dir']) / data['dataset']
     raw = json.loads((folder/'config.json').read_text(encoding='utf-8'))
     raw = {**raw, **raw.get('info', {})}
     metadata = {key: value for key, value in raw.items() if key in METADATA_FIELDS}
-    arrays, cache_info = prepare_arrays(data, lambda: _read_atomic(data, metadata, logger), logger)
+    arrays, cache_info = prepare_arrays(data, lambda: _read_atomic(data, metadata, logger), logger, namespace='point-time-entity-v2')
+    node_ids=pd.read_csv(folder/(metadata.get('geo_file',data['dataset'])+'.geo'))['geo_id'].tolist()
     history, target, known, clock, intervals, graph, known_indices = (arrays[name] for name in
         ('history', 'target', 'known', 'clock', 'intervals', 'graph', 'known_indices'))
     known_indices = known_indices.tolist()
@@ -115,27 +147,44 @@ def prepare_traffic(data, training, evaluation, seed, logger=None):
     horizon, sampling = data['output_window'], data['sampling']
     offsets = np.arange(-data['input_window'], 0)
     layout = dict(kind='window', length=len(offsets))
+    if sampling['name']=='crann':
+        length = max(data['input_window'], sampling['temporal_history'])
+        offsets = np.arange(-length, 0)
+        layout = dict(kind='crann', length=length, temporal_history=sampling['temporal_history'])
     if sampling['name']=='cpt':
-        points = 3600//metadata.get('time_intervals', 300)
-        if points < horizon:
-            raise ValueError('CPT requires output_window <= points per hour')
-        segments = [(sampling.get('trend',0),7*24*sampling.get('interval_trend',1)),
-                    (sampling.get('period',0),24*sampling.get('interval_period',1)), (sampling.get('closeness',0),1)]
-        offsets = np.array([-depend*points*units+i for count,units in segments
-                            for depend in range(1,count+1) for i in range(horizon)], dtype=np.int64)
+        from libcity.data.cpt_offsets import cpt_offsets
+        offsets = cpt_offsets(sampling,metadata.get('time_intervals',300),horizon)
         maximum = int(-offsets.min())
         layout = dict(kind='cpt', length=len(offsets), max_position=maximum,
                       temporal_indices=(offsets+maximum).tolist(), sampling=dict(sampling))
+    if sampling['name'] in ('frame_cpt','seasonal_windows'):
+        from libcity.data.periodic_offsets import periodic_offsets
+        offsets,layout = periodic_offsets(sampling,metadata.get('time_intervals',300),data['input_window'])
     layout.update(future_feature_indices=known_indices,
+                  calendar=dict(time_in_day=known_indices[0] if data['features']['time_in_day'] else None,
+                    day_of_week=known_indices[int(data['features']['time_in_day']):int(data['features']['time_in_day'])+7]
+                    if data['features']['day_in_week'] else []),
                   observed_feature_indices=[i for i in range(history.shape[-1]) if i not in known_indices],
-                  target_semantics='raw_and_scaled', split_semantics='target_time_v1')
+                  target_semantics='raw_and_scaled', split_semantics='target_time_v1',point_alignment='timestamp_entity_id_v2')
     starts = np.concatenate([np.arange(left-offsets.min(), right-horizon+1) for left,right in intervals])
     # A gap in a file is a boundary too: no window may span unobserved timestamps.
     interval = np.timedelta64(metadata.get('time_intervals',300), 's')
-    starts = np.array([start for start in starts if np.all(np.diff(clock[start+offsets.min():start+horizon])==interval)], dtype=np.int64)
+    gaps = np.r_[False,np.diff(clock)!=interval].cumsum()
+    if sampling['name']=='seasonal_windows':
+        # Service-frame shifts may cross overnight closures between windows.
+        # Each actual segment and the recent-history/target span stay complete.
+        complete = gaps[starts-data['input_window']]==gaps[starts+horizon-1]
+        for segment in offsets.reshape(3,data['input_window']):
+            complete &= gaps[starts+segment[0]]==gaps[starts+segment[-1]]
+        starts = starts[complete]
+        if gaps[-1]:
+            # Affected old checkpoints must not silently resume with new samples.
+            layout['gap_policy'] = 'seasonal_segments_v1'
+    else:
+        starts = starts[gaps[starts+horizon-1]==gaps[starts+offsets.min()]]
     selections = partition_windows(starts, horizon, cuts, len(clock))
     meta = DatasetMetadata(data['dataset'], history.shape[1], history.shape[-1], output_dim,
-                           graph, metadata, layout)
+                           graph, {**metadata,'node_ids':node_ids}, layout)
     generator = torch.Generator().manual_seed(seed)
     loaders, split_info = [], {}
     for index, (name, selected) in enumerate(zip(('train','val','test'), selections)):
@@ -148,7 +197,7 @@ def prepare_traffic(data, training, evaluation, seed, logger=None):
         if index==0 and data['pad_training']:
             padding = (-len(chosen)) % training['batch_size']
             chosen = np.pad(chosen, (0,padding), mode='edge')
-        dataset = TrafficWindows(history,target,known,chosen,offsets,horizon,output_dim,scaler)
+        dataset = TrafficWindows(history,target,known,chosen,offsets,horizon,output_dim,scaler,clock)
         cfg = training if index==0 else evaluation
         loaders.append(DataLoader(dataset,batch_size=cfg['batch_size'],num_workers=cfg['num_workers'],
             shuffle=training['shuffle'] if index==0 else False, generator=generator if index==0 else None))
@@ -157,7 +206,8 @@ def prepare_traffic(data, training, evaluation, seed, logger=None):
         requested_input_window=data['input_window'],adapter=layout['kind'], intervals=split_info,
         train_end=str(clock[cuts[0]]),val_end=str(clock[cuts[1]]),scaler_fit_end_exclusive=str(clock[cuts[0]]),
         discarded_boundary_windows=len(starts)-sum(map(len,selections)),
-        cache=cache_info)
+        history_span_points=int(-offsets.min()),cache=cache_info,
+        sampling_gap_policy='seasonal_segments_and_recent_target_contiguous' if sampling['name']=='seasonal_windows' else 'full_input_span_contiguous')
     if logger:
         logger.info('Target-time split: %s', summary)
     return DataBundle(*loaders,meta,scaler,generator,summary)

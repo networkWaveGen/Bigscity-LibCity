@@ -1,0 +1,9 @@
+{
+  "model": {"params": {"L": 5, "K": 8, "D": 64, "add_day_in_week": false,
+    "batch_norm": true, "bn_decay": 0.1, "dropout": 0.1, "temporal_causal": true}},
+  "data": {"graph": {"spatial_embedding": {"dimensions": 64, "p": 2.0, "q": 1.0,
+    "num_walks": 100, "walk_length": 80, "window_size": 10, "epochs": 1000, "workers": 1, "subsample": 0.001}}},
+  "training": {"epochs": 100, "batch_size": 4, "optimizer": {"name": "adam", "lr": 0.001},
+    "scheduler": {"name": "plateau", "interval": "metric", "monitor": "val_loss", "factor": 0.7, "patience": 5},
+    "loss": {"name": "masked_mse", "mask_value": 0.0}, "early_stopping": {"patience": 10}}
+}

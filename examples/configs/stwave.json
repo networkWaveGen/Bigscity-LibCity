@@ -1,0 +1,9 @@
+{
+  "data": {"dataset": "WaveTiny", "data_dir": "data", "cache_dir": "cache", "cache": true,
+    "input_window": 7, "output_window": 3},
+  "model": {"name": "STWave", "params": {"heads": 2, "dims": 4, "layers": 2}},
+  "training": {"epochs": 2, "batch_size": 8, "accumulation_steps": 2,
+    "scheduler": {"name": "step", "interval": "epoch", "step_size": 1, "gamma": 0.7}},
+  "evaluation": {"batch_size": 5},
+  "runtime": {"device": "cpu", "seed": 17, "output_dir": "runs"}
+}

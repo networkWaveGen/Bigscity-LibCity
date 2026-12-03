@@ -1,0 +1,10 @@
+{
+  "model": {"params": {"channels": [64,32,64], "branches": 3, "blocks": 2, "head_width": 32, "kernel_size": 2, "dropout": 0.2,
+    "solver": {"method": "euler", "time": 6.0, "step_size": null, "rtol": 0.0000001, "atol": 0.000000001}}},
+  "data": {"scaler": {"name": "standard"}, "graph": {"name": "stgode_distance", "symmetric": false, "self_loops": false,
+    "spatial": {"sigma": 10.0, "threshold": 0.5, "weight_column": null},
+    "semantic": {"sigma": 0.1, "threshold": 0.6, "period_steps": 0, "channel": 0, "backend": "fastdtw", "radius": 6}}},
+  "training": {"epochs": 200, "batch_size": 32, "optimizer": {"name": "adam", "lr": 0.01, "eps": 0.00000001, "weight_decay": 0.01},
+    "scheduler": {"name": "step", "interval": "epoch", "step_size": 50, "gamma": 0.5},
+    "loss": {"name": "huber", "delta": 1.0}, "clip_grad_norm": 5.0, "early_stopping": {"patience": 0}}
+}

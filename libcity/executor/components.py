@@ -60,8 +60,6 @@ class Schedule:
         return None if self.scheduler is None else self.scheduler.state_dict()
 
     def load_state_dict(self, state):
-        if (state is None) != (self.scheduler is None):
-            raise ValueError('Resume scheduler configuration differs from checkpoint')
         if self.scheduler is not None:
             self.scheduler.load_state_dict(state)
 
@@ -73,6 +71,44 @@ def build_scheduler(optimizer, config, *, epochs, steps_per_epoch):
     monitor = options.pop('monitor', 'val_loss')
     if name == 'none':
         scheduler = None
+    elif name == 'warmup_restart_cosine':
+        horizon = options.pop('T_max', epochs)
+        warmup = options.pop('warmup_steps', 0)
+        initial = options.pop('warmup_lr_init', 0.)
+        minimum = options.pop('eta_min', 0.)
+        decay = options.pop('cycle_decay', 1.)
+        if (type(horizon) is not int or horizon < 1 or type(warmup) is not int or warmup < 0 or interval != 'epoch'
+                or any(type(value) not in (int, float) or not math.isfinite(value) or value < 0 for value in (initial, minimum, decay))
+                or not 0 < decay <= 1 or options):
+            raise ValueError('warmup_restart_cosine requires epoch timing, positive T_max, nonnegative warmup/rates and cycle_decay in (0,1]')
+        def multiplier(base):
+            def factor(epoch):
+                if epoch < warmup:
+                    return (initial+epoch*(base-initial)/warmup)/base
+                cycle, current = divmod(epoch, horizon)
+                return decay**cycle*(minimum+.5*(base-minimum)*(1+math.cos(math.pi*current/horizon)))/base
+            return factor
+        scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, [multiplier(group['lr']) for group in optimizer.param_groups])
+    elif name == 'cosine_factor':
+        horizon = options.pop('T_max', epochs)
+        final = options.pop('final_factor', .01)
+        if type(horizon) is not int or horizon<1 or type(final) not in (int,float) or not math.isfinite(final) or not 0<=final<=1 or interval!='epoch':
+            raise ValueError('cosine_factor requires positive integer T_max, final_factor in [0,1] and interval=epoch')
+        scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer,
+            lambda epoch: ((1+math.cos(epoch*math.pi/horizon))/2)*(1-final)+final)
+    elif name == 'inverse_sqrt_cosine':
+        dimension = options.pop('model_dim')
+        warmup = options.pop('warmup_steps')
+        multiplier = options.pop('lr_multiplier', 1.)
+        def learning_rate(step):
+            # LambdaLR initializes at zero; prepare the rate for update one.
+            update = step + 1
+            if update <= warmup:
+                return multiplier * dimension ** -.5 * min(update ** -.5, update * warmup ** -1.5)
+            return multiplier * dimension ** -.5 * warmup ** -.5 * (
+                1 + math.cos(math.pi * ((update - warmup) % warmup) / warmup))
+        base = optimizer.defaults['lr']
+        scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer,lambda step: learning_rate(step)/base)
     elif name == 'warmup_cosine':
         warmup = options.pop('warmup_steps', 0)
         total = options.pop('total_steps', epochs * steps_per_epoch)
