@@ -1,0 +1,105 @@
+{
+  "passed": true,
+  "source": "D:\\LibCity 2.0\\LibCity-modernization",
+  "source_commit": "6dc5fd686b3e93239dd105832c1a82fdf77c5c68",
+  "directory": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-qvfdcowz",
+  "python": "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+  "published_config_count": 1,
+  "results": [
+    {
+      "model": "LINE",
+      "published_config": "examples\\configs\\line.json",
+      "task": "road_representation",
+      "kind": "neural",
+      "supports_resume": true,
+      "commands": [
+        {
+          "stage": "generate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+            "--directory",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-qvfdcowz\\LINE\\example",
+            "--task",
+            "road_representation"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-qvfdcowz",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-qvfdcowz\\LINE\\generate.log"
+        },
+        {
+          "stage": "train",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-qvfdcowz\\LINE\\example\\line.json",
+            "--set",
+            "runtime.exp_id=train"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-qvfdcowz",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-qvfdcowz\\LINE\\train.log"
+        },
+        {
+          "stage": "evaluate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "evaluate",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-qvfdcowz\\LINE\\example\\line.json",
+            "--checkpoint",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-qvfdcowz\\LINE\\example\\runs\\train\\checkpoints\\best.pt",
+            "--set",
+            "runtime.exp_id=evaluated"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-qvfdcowz",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-qvfdcowz\\LINE\\evaluate.log"
+        },
+        {
+          "stage": "resume",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-qvfdcowz\\LINE\\example\\line.json",
+            "--resume",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-qvfdcowz\\LINE\\example\\runs\\train\\checkpoints\\last.pt",
+            "--set",
+            "training.epochs=3",
+            "--set",
+            "runtime.exp_id=resumed"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-qvfdcowz",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-qvfdcowz\\LINE\\resume.log"
+        }
+      ],
+      "passed": true,
+      "metrics": {
+        "loss": 2.8032233715057373,
+        "accuracy": 0.3333333333333333
+      },
+      "independent_evaluate_identical": true,
+      "evaluation_without_training_artifacts": true,
+      "resumed_epoch": 3,
+      "optimizer_steps": 54
+    }
+  ],
+  "content_hashing": false,
+  "successful_configs": 1,
+  "command_count": 4,
+  "tasks": [
+    "road_representation"
+  ],
+  "ordinary_configs_not_mutated": true,
+  "scope": "The affected published LINE config (remaining 66 configurations retain historical validated records), exact presets, fresh generated atomic fixtures, outside-repo absolute source CLIs. Train/evaluate/resume according to registered capability; no performance/accuracy certification."
+}

@@ -12,6 +12,8 @@ class STGCN(nn.Module):
                  blocks=None, dropout=0., graph_conv_type='chebconv'):
         super().__init__()
         self.output_window, self.output_dim = output_window, metadata.output_dim
+        self.future_indices = tuple(metadata.input_layout.get('future_feature_indices',
+            range(metadata.output_dim, metadata.feature_dim)))
         blocks = deepcopy(blocks or [[1,32,64],[64,32,128]])
         if len(blocks) != 2:
             raise ValueError('STGCN requires two convolution blocks')
@@ -44,10 +46,13 @@ class STGCN(nn.Module):
         for index in range(self.output_window):
             prediction = self.one_step(history)
             predictions.append(prediction)
-            following = prediction
-            if history.shape[-1] > self.output_dim:
+            # Persist unavailable observations; update targets and known futures
+            # in their original slots, without changing the input channel count.
+            following = history[:,-1:].clone()
+            following[...,:self.output_dim] = prediction
+            if self.future_indices:
                 if 'future_features' not in batch:
                     raise ValueError('STGCN extra channels require future_features')
-                following = torch.cat((prediction, batch['future_features'][:,index:index+1]), dim=-1)
+                following[...,list(self.future_indices)] = batch['future_features'][:,index:index+1]
             history = torch.cat((history[:,1:], following), dim=1)
         return torch.cat(predictions, dim=1)

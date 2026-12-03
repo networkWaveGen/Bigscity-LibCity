@@ -1,8 +1,8 @@
 {
   "passed": true,
-  "source_commit": "cb81bbc35ffccfc4d9b02e92aa8a38638d50af5b",
+  "source_commit": "6dc5fd686b3e93239dd105832c1a82fdf77c5c68",
   "plan": "plan_zh.md",
-  "accepted_scope": "sections1-7 and mainline closure including DCRNN/TGCN AMP follow-ups; section8 deferred",
+  "accepted_scope": "sections1-7 and mainline closure, including all three reported DCRNN/LINE/STGCN issues; section8 deferred",
   "requirements": [
     "baseline_and_scoped_commits",
     "layered_JSON_and_paths",
@@ -28,7 +28,7 @@
     "direct": 3
   },
   "full_tests": {
-    "tests": 2256,
+    "tests": 2271,
     "failures": 0,
     "errors": 0,
     "skipped": 0
@@ -51,5 +51,6 @@
     "Section8 and AgentCity outside accepted scope"
   ],
   "no_required_implementation_work_remaining": true,
-  "documentation_commit_number": 83
+  "documentation_commit_number": 87,
+  "reported_issues": "reported-issues-validation.json"
 }

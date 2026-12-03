@@ -19,9 +19,9 @@ def supports(adjacency, filter_type):
     result = []
     for matrix in matrices:
         matrix = matrix.tocoo()
-        indices = np.column_stack((matrix.row, matrix.col))
-        indices = indices[np.lexsort((indices[:,0], indices[:,1]))]
-        result.append(torch.sparse_coo_tensor(indices.T, matrix.data, matrix.shape,check_invariants=True).coalesce().float())
+        # coalesce sorts coordinates and values together, including duplicates.
+        indices = np.stack((matrix.row, matrix.col))
+        result.append(torch.sparse_coo_tensor(indices, matrix.data, matrix.shape,check_invariants=True).coalesce().float())
     return result
 
 
@@ -112,6 +112,7 @@ class DCRNN(nn.Module):
         graphs = supports(metadata.adjacency.copy(),filter_type)
         self.encoder_model = DiffusionStack(self.num_nodes,max_diffusion_step,graphs,metadata.feature_dim,rnn_units,num_rnn_layers)
         self.decoder_model = DiffusionStack(self.num_nodes,max_diffusion_step,graphs,self.output_dim,rnn_units,num_rnn_layers,self.output_dim)
+
 
     def sampling_threshold(self, batches_seen):
         exponent = batches_seen/self.cl_decay_steps

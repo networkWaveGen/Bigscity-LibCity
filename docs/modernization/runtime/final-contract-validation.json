@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "source_commit": "cb81bbc35ffccfc4d9b02e92aa8a38638d50af5b",
+  "source_commit": "6dc5fd686b3e93239dd105832c1a82fdf77c5c68",
   "registered_factories": 89,
   "factory_types": {
     "STGNCDE": "type",
@@ -785,7 +785,7 @@
     }
   ],
   "full_tests": {
-    "tests": 2256,
+    "tests": 2271,
     "failures": 0,
     "errors": 0,
     "skipped": 0
@@ -799,7 +799,7 @@
     "search": "final-search-validation.json",
     "minimal": "final-minimal-validation.json"
   },
-  "scope": "Requirement-by-requirement final acceptance of plan sections1-7; section8 excluded. Actual factory/protocol/inventory checks, full2256 CPU and five-model GPU at commit82. Commit83 updates documentation/evidence only.",
+  "scope": "Actual factory/protocol/inventory checks and full2271 CPU/five-model GPU at commit86. Sections1-7 and three reported follow-ups accepted; section8 excluded. Commit87 docs/evidence only.",
   "sections_accepted": [
     "baseline_and_scoped_commits",
     "layered_JSON_and_paths",
@@ -821,5 +821,5 @@
   "current_markdown_local_links_checked": true,
   "published_example_external_cwd_no_strays": true,
   "both_root_readmes_aligned": true,
-  "checked_local_link_count": 288
+  "checked_local_link_count": 298
 }

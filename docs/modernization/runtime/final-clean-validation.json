@@ -1,7 +1,7 @@
 {
   "passed": true,
   "source": "D:\\LibCity 2.0\\LibCity-modernization",
-  "source_commit": "cb81bbc35ffccfc4d9b02e92aa8a38638d50af5b",
+  "source_commit": "6dc5fd686b3e93239dd105832c1a82fdf77c5c68",
   "python": "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
   "environment": "D:\\LibCity 2.0\\.runtime-envs\\final-clean",
   "inherits_system_packages": false,
@@ -50,13 +50,13 @@
   ],
   "pip_check": "No broken requirements found.",
   "full_tests": {
-    "tests": 2256,
+    "tests": 2271,
     "failures": 0,
     "errors": 0,
     "skipped": 0
   },
-  "results_file": "D:\\LibCity 2.0\\.runtime-tests\\final-clean-suite-82-results.xml",
-  "duration_seconds": 368.133,
+  "results_file": "D:\\LibCity 2.0\\.runtime-tests\\reported-issues-full-86.xml",
+  "duration_seconds": 351.84,
   "packages": {
     "libcity": "0.4.0.dev0",
     "absl-py": "2.5.1",
@@ -119,7 +119,7 @@
   "pywavelets_module": "1.8.0",
   "pywavelets_distribution": "1.8.0",
   "content_hashing": false,
-  "scope": "Fresh isolated CPU venv, genuine editable installation with explicitly selected full-test extras, exact validated top-level versions and fresh transitive resolution. All current-source tests including all migrated models; source hash verification not performed.",
+  "scope": "Fresh isolated CPU venv, genuine editable installation with explicitly selected full-test extras, exact validated top-level versions and fresh transitive resolution. All current-source tests including all migrated models; source hash verification not performed. The originally created isolated venv was reused for this post-fix regression; these fixes change no dependencies.",
   "prior_complete_run": {
     "source_commit": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "full_tests": {
@@ -153,6 +153,17 @@
       },
       "results_file": "D:\\LibCity 2.0\\.runtime-tests\\final-clean-suite-79-results.xml",
       "duration_seconds": 362.098
+    },
+    {
+      "source_commit": "cb81bbc35ffccfc4d9b02e92aa8a38638d50af5b",
+      "full_tests": {
+        "tests": 2256,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "results_file": "D:\\LibCity 2.0\\.runtime-tests\\final-clean-suite-82-results.xml",
+      "duration_seconds": 368.133
     }
   ]
 }

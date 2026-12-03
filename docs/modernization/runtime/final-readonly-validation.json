@@ -591,6 +591,6 @@
   "permissions_restored": true,
   "enforcement": "Native Windows current-user inherited deny Write/Delete on temporary copies only",
   "restored_existing_file_write_probes_passed": true,
-  "final_delivery_code_commit": "cb81bbc35ffccfc4d9b02e92aa8a38638d50af5b",
-  "later_change_coverage": "Recorded source_commit remains the actual execution revision. The only later code change is TGCNCell.graph_project in runtime_baselines.py; none of this audit's GRU/RNN/DeepTTE/LINE/HMMM/PDFormer/STGNCDE scenarios uses TGCN. Current full CPU2256 and CUDA five-model validation separately cover the changed model."
+  "final_delivery_code_commit": "6dc5fd686b3e93239dd105832c1a82fdf77c5c68",
+  "later_change_coverage": "Actual readonly execution remains commit79. Later arithmetic/checkpoint/seed-identity fixes do not introduce source/data writes or change output paths. This readonly audit was not rerun at commit86; current LINE functionality is separately rerun in published and minimal CLIs, with full CPU/hardware coverage."
 }

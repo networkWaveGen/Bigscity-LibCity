@@ -233,6 +233,6 @@ def prepare_road(data,training,evaluation,seed,logger=None):
             for negative in rng.choice(candidates,size=data['negative_samples'],replace=True,p=probabilities):
                 rows[index].append(dict(I=torch.tensor(origin),J=torch.tensor(negative),y=torch.tensor(-1.)))
     metadata=DatasetMetadata(data['dataset'],num_nodes=len(ids),output_dim=1,info=dict(node_ids=ids),
-        input_layout=dict(kind='edge_negative_sampling',negative_samples=data['negative_samples']))
+        input_layout=dict(kind='edge_negative_sampling',negative_samples=data['negative_samples'],sampling_seed=seed))
     return bundle(rows,metadata,NoneScaler(),training,evaluation,seed,
-        dict(semantics='held_out_positive_edges',positive_edges=[len(part) for part in np.split(positives,cuts)]))
+        dict(semantics='held_out_positive_edges',sampling_seed=seed,positive_edges=[len(part) for part in np.split(positives,cuts)]))

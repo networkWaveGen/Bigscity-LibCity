@@ -185,6 +185,6 @@ python run_hyper.py --config ../runtime-demo/gru.json --space space.json --algor
 
 完整结果见 [阶段五验收](phase5_acceptance_zh.md) 与 [执行/Commit 映射](phase5_execution_zh.md)。旧扁平配置保存在 reference/config 作为未安装的历史参考，不能传给新入口；旧 registry/Executor/Batch 和检查点迁移命令已删除。当前只接受 best.pt / last.pt，完整状态只能用于续训，纯权重用于独立评估。
 
-历史阶段五的只读测试为 148 项。当前独立新 CPU 环境完整回归为 **2256 项通过**；67 个公开模型配置完成 264 条实际命令。系统只读源码与七份数据副本上，五类任务加 PDFormer/STGNCDE 的训练/独立评估/续训已通过，权限已恢复。RTX 5060 上 GRU、STGCN、DCRNN、TGCN、STGNCDE 均完成 Float16 AMP 和完整精确续训；不据此认证全模型精度/性能或 MPS。
+历史阶段五的只读测试为 148 项。当前独立新 CPU 环境完整回归为 **2271 项通过**；67 个公开模型配置完成 264 条实际命令。系统只读源码与七份数据副本上，五类任务加 PDFormer/STGNCDE 的训练/独立评估/续训已通过，权限已恢复。RTX 5060 上 GRU、STGCN、DCRNN、TGCN、STGNCDE 均完成 Float16 AMP 和完整精确续训；不据此认证全模型精度/性能或 MPS。
 
 完整测试需要安装 `python -m pip install -e '.[dev,dtw,embeddings,ode,statistics,transformer,multispans,wavelet,pdformer]'`，再运行 `python -m pytest -q`；普通 GRU 不需要这些可选后端。只读测试可用 `python tools/validate_readonly_runtime.py --directory <新的仓库外临时目录> --report <报告路径>`，它执行完整测试和 GRU 生命周期，只修改生成副本的临时权限，写入探针必须实际被拒绝，原仓库/原数据权限不变。`tools/validate_cuda_runtime.py` 是早期代表 GPU 检查工具；本轮扩大到五个模型和完整 AMP 状态对照的实际命令、版本及范围保存在 [最终验收报告](final_acceptance_zh.md)，没有回退 CPU。

@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "source_commit": "6dc5fd686b3e93239dd105832c1a82fdf77c5c68",
+  "baseline_commit": "161bc775aefb69ae800f5cae700a9ee35a3accc2",
+  "fixes": {
+    "DCRNN": {
+      "commit": "117c554993ab54827f0dfd3661bbebf5568fa838",
+      "tests": 6,
+      "checkpoint_graph_guard": true
+    },
+    "LINE": {
+      "commit": "b024c0bd69900c9e3f82e52e6de00c645244aac1",
+      "tests": 3,
+      "sampling_seed_in_input_identity": true,
+      "seed17_to18_seen_positive_edges_in_new_test": 3,
+      "legacy_missing_sampling_identity_rejected": true
+    },
+    "STGCN": {
+      "commit": "6dc5fd686b3e93239dd105832c1a82fdf77c5c68",
+      "tests": 6,
+      "unavailable_observations": "persist_last_observed_value",
+      "future_channels": "metadata.future_feature_indices"
+    }
+  },
+  "before_fix": {
+    "results_file": "D:\\LibCity 2.0\\.runtime-tests\\reported-issues-before.xml",
+    "counts": {
+      "tests": 13,
+      "failures": 12,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "targeted": {
+    "results_file": "D:\\LibCity 2.0\\.runtime-tests\\reported-issues-targeted.xml",
+    "counts": {
+      "tests": 63,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "full_tests": {
+    "tests": 2271,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "results_file": "D:\\LibCity 2.0\\.runtime-tests\\reported-issues-full-86.xml",
+  "new_tests": 15,
+  "cuda_report": "final-cuda-validation.json",
+  "line_example_report": "reported-issues-line-example.json",
+  "minimal_report": "final-minimal-validation.json",
+  "scope": "Three reported issues; actual reproduction then regression, current full CPU, five-model CUDA, affected published LINE CLI and core-only task lifecycles. Historical readonly/real-data/search executions retain original revisions.",
+  "content_hashing": false
+}

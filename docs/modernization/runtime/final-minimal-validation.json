@@ -1,8 +1,8 @@
 {
   "passed": true,
   "source": "D:\\LibCity 2.0\\LibCity-modernization",
-  "source_commit": "73a71ee870f526d93457f5f247271a1fbcdee589",
-  "directory": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7",
+  "source_commit": "6dc5fd686b3e93239dd105832c1a82fdf77c5c68",
+  "directory": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww",
   "python": "D:\\LibCity 2.0\\.runtime-envs\\runtime-minimal\\Scripts\\python.exe",
   "torch": "2.15.0+cpu",
   "numpy": "2.5.5",
@@ -35,11 +35,11 @@
             "--set",
             "runtime.exp_id=train",
             "--set",
-            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\GRU"
+            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\GRU"
           ],
           "exit_code": 0,
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7",
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\GRU-train.log"
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww",
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\GRU-train.log"
         },
         {
           "arguments": [
@@ -50,15 +50,15 @@
             "--config",
             "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\GRU\\gru.json",
             "--checkpoint",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\GRU\\train\\checkpoints\\best.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\GRU\\train\\checkpoints\\best.pt",
             "--set",
             "runtime.exp_id=evaluated",
             "--set",
-            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\GRU"
+            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\GRU"
           ],
           "exit_code": 0,
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7",
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\GRU-evaluate.log"
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww",
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\GRU-evaluate.log"
         }
       ],
       "passed": true,
@@ -85,11 +85,11 @@
             "--set",
             "runtime.exp_id=train",
             "--set",
-            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\RNN"
+            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\RNN"
           ],
           "exit_code": 0,
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7",
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\RNN-train.log"
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww",
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\RNN-train.log"
         },
         {
           "arguments": [
@@ -100,15 +100,15 @@
             "--config",
             "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\RNN\\rnn.json",
             "--checkpoint",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\RNN\\train\\checkpoints\\best.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\RNN\\train\\checkpoints\\best.pt",
             "--set",
             "runtime.exp_id=evaluated",
             "--set",
-            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\RNN"
+            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\RNN"
           ],
           "exit_code": 0,
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7",
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\RNN-evaluate.log"
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww",
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\RNN-evaluate.log"
         }
       ],
       "passed": true,
@@ -135,11 +135,11 @@
             "--set",
             "runtime.exp_id=train",
             "--set",
-            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\DeepTTE"
+            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\DeepTTE"
           ],
           "exit_code": 0,
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7",
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\DeepTTE-train.log"
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww",
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\DeepTTE-train.log"
         },
         {
           "arguments": [
@@ -150,15 +150,15 @@
             "--config",
             "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\DeepTTE\\deeptte.json",
             "--checkpoint",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\DeepTTE\\train\\checkpoints\\best.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\DeepTTE\\train\\checkpoints\\best.pt",
             "--set",
             "runtime.exp_id=evaluated",
             "--set",
-            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\DeepTTE"
+            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\DeepTTE"
           ],
           "exit_code": 0,
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7",
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\DeepTTE-evaluate.log"
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww",
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\DeepTTE-evaluate.log"
         }
       ],
       "passed": true,
@@ -184,11 +184,11 @@
             "--set",
             "runtime.exp_id=train",
             "--set",
-            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\LINE"
+            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\LINE"
           ],
           "exit_code": 0,
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7",
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\LINE-train.log"
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww",
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\LINE-train.log"
         },
         {
           "arguments": [
@@ -199,15 +199,15 @@
             "--config",
             "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\LINE\\line.json",
             "--checkpoint",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\LINE\\train\\checkpoints\\best.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\LINE\\train\\checkpoints\\best.pt",
             "--set",
             "runtime.exp_id=evaluated",
             "--set",
-            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\LINE"
+            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\LINE"
           ],
           "exit_code": 0,
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7",
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\LINE-evaluate.log"
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww",
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\LINE-evaluate.log"
         }
       ],
       "passed": true,
@@ -231,11 +231,11 @@
             "--set",
             "runtime.exp_id=direct",
             "--set",
-            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\HMMM"
+            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\HMMM"
           ],
           "exit_code": 0,
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7",
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-nth60ku7\\HMMM-evaluate.log"
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww",
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-1q3fk1ww\\HMMM-evaluate.log"
         }
       ],
       "passed": true,
@@ -247,7 +247,5 @@
     }
   ],
   "content_hashing": false,
-  "scope": "Actual core-only venv with all twelve optional modules absent; current-source CLI train/evaluate across all five task families, direct map evaluation without weights.",
-  "final_delivery_code_commit": "cb81bbc35ffccfc4d9b02e92aa8a38638d50af5b",
-  "later_change_coverage": "Recorded source_commit remains the actual execution revision. The only later code change is TGCNCell.graph_project in runtime_baselines.py; none of this audit's GRU/RNN/DeepTTE/LINE/HMMM/PDFormer/STGNCDE scenarios uses TGCN. Current full CPU2256 and CUDA five-model validation separately cover the changed model."
+  "scope": "Actual core-only venv with all twelve optional modules absent; current-source CLI train/evaluate across all five task families, direct map evaluation without weights."
 }
