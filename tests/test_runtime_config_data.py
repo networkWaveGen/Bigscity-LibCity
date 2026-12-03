@@ -84,3 +84,25 @@ def test_adapter_matches_atomic_baseline_and_metadata_is_readonly(tmp_path, monk
     value.backward()
     assert model.fc.weight.grad is not None
     assert not any(hasattr(model, key) for key in ('_scaler', 'device', '_logger'))
+
+
+def test_calendar_feature_does_not_implicitly_enable_external_file(tmp_path):
+    folder = atomic_fixture(tmp_path/'raw')
+    (folder/'Tiny.ext').write_text('invalid external file must not be read', encoding='utf-8')
+    cfg = minimal(tmp_path)
+    cfg['data']['features'] = {'time_in_day':True,'load_external':False}
+    cfg = load_config(config=cfg)
+    bundle = prepare_traffic(cfg['data'],cfg['training'],cfg['evaluation'],17)
+    assert bundle.metadata.feature_dim==2
+
+
+def test_cli_model_switch_uses_new_preset_without_old_architecture_fields(tmp_path):
+    config=minimal(tmp_path)
+    config['model']['params']={'hidden_size':7}
+    path=tmp_path/'model.json'
+    path.write_text(json.dumps(config))
+    selected=load_config(path,{'model':{'name':'STGCN','params':{'Ks':2}}})
+    assert selected['model']['name']=='STGCN'
+    assert selected['model']['params']['Ks']==2
+    assert 'hidden_size' not in selected['model']['params']
+    assert selected['training']['loss']=={'name':'mse'}
