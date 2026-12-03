@@ -1,6 +1,5 @@
 """Regression checks for data selection, ETA exports and constant scalers."""
 
-import json
 import logging
 from pathlib import Path
 
@@ -11,9 +10,6 @@ import torch
 
 from libcity.data.dataset.traffic_state_point_dataset import TrafficStatePointDataset
 from libcity.data.dataset.dataset_subclass.simst_dataset import SimSTDataset
-from libcity.data.utils import generate_dataloader
-from libcity.evaluator.eta_evaluator import ETAEvaluator
-from libcity.executor.eta_executor import ETAExecutor
 from libcity.utils.normalization import NormalScaler, StandardScaler, MinMax01Scaler, MinMax11Scaler
 
 
@@ -52,8 +48,6 @@ def test_cache_separates_selected_columns_and_source_files(traffic_data, selecti
     assert Path(original.cache_file_name).exists()
 
 
-
-
 def test_simst_reuses_cache_and_keeps_real_evaluation_tail(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     dataset = SimSTDataset.__new__(SimSTDataset)
@@ -85,10 +79,6 @@ def test_simst_reuses_cache_and_keeps_real_evaluation_tail(tmp_path, monkeypatch
     loaders = dataset.get_data()
     assert [len(loader.dataset) for loader in loaders] == [49, 15, 15]
     assert dataset.get_data() == loaders
-
-
-
-
 
 
 def scaler_case(kind, constant):
@@ -132,7 +122,6 @@ def test_constant_data_is_finite_through_real_dataset(traffic_data, kind):
     dataset = TrafficStatePointDataset({**traffic_data, 'scaler': kind})
     for loader in dataset.get_data():
         for batch in loader:
-            batch.to_tensor('cpu')
             assert torch.isfinite(batch['X']).all()
             assert torch.isfinite(batch['y']).all()
             torch.testing.assert_close(dataset.scaler.inverse_transform(batch['X']),
