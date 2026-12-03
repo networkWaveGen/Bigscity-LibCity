@@ -42,21 +42,26 @@ class DiffusionLinear(nn.Module):
 
     def forward(self, inputs, hidden):
         count = inputs.shape[0]
-        value = torch.cat((inputs.reshape(count,self.nodes,-1), hidden.reshape(count,self.nodes,-1)), dim=2)
-        size = value.shape[2]
-        x0 = value.permute(1,2,0).reshape(self.nodes,size*count)
-        terms = [x0]
-        if self.depth:
-            for name in self.names:
-                graph = getattr(self,name)
-                x1 = torch.sparse.mm(graph,x0)
-                terms.append(x1)
-                for _ in range(2,self.depth+1):
-                    x2 = 2*torch.sparse.mm(graph,x1)-x0
-                    terms.append(x2)
-                    x1,x0 = x2,x1
-        value = torch.stack(terms).reshape(self.matrices,self.nodes,size,count).permute(3,1,2,0)
-        value = value.reshape(count*self.nodes,size*self.matrices)@self.weight+self.biases
+        # CUDA sparse COO addmm has no Half kernel on supported Torch stacks.
+        # Keep only diffusion in full precision; the learned dense projection
+        # remains eligible for the caller's AMP policy. Preserve Float64.
+        with torch.autocast(inputs.device.type,enabled=False):
+            value = torch.cat((inputs.reshape(count,self.nodes,-1), hidden.reshape(count,self.nodes,-1)), dim=2)
+            size = value.shape[2]
+            value = value.float() if value.dtype in (torch.float16,torch.bfloat16) else value
+            x0 = value.permute(1,2,0).reshape(self.nodes,size*count)
+            terms = [x0]
+            if self.depth:
+                for name in self.names:
+                    graph = getattr(self,name).to(dtype=x0.dtype)
+                    x1 = torch.sparse.mm(graph,x0)
+                    terms.append(x1)
+                    for _ in range(2,self.depth+1):
+                        x2 = 2*torch.sparse.mm(graph,x1)-x0
+                        terms.append(x2)
+                        x1,x0 = x2,x1
+            value = torch.stack(terms).reshape(self.matrices,self.nodes,size,count).permute(3,1,2,0)
+        value = value.reshape(count*self.nodes,size*self.matrices).to(self.weight.dtype)@self.weight+self.biases
         return value.reshape(count,-1)
 
 

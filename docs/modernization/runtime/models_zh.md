@@ -1,6 +1,6 @@
 # 新运行时模型迁移范围
 
-当前共 89 个运行时入口，对应原清单中的 91 个任务—模型条目（轨迹 RNN/LSTM/GRU 共用一个入口）。完整 [100 项 CSV](model-migration.csv) 逐项记录实际能力、依赖、验证与后续动作；9 条 pending 仅为七个延期 Common 变体和两个开发模板，不会自动回退到旧运行时。全部未延期实际模型已接入，包括轨迹 13 个非模板条目、两个 ETA 模型、三个地图匹配算法和六个道路表征模型；最终交付审计仍待完成。37 个特殊交通数据集的深度整理仍延后。交通数据统一使用目标时间互斥切分。
+当前共 89 个运行时入口，对应原清单中的 91 个任务—模型条目（轨迹 RNN/LSTM/GRU 共用一个入口）。完整 [100 项 CSV](model-migration.csv) 逐项记录实际能力、依赖、验证与后续动作；9 条 pending 仅为七个延期 Common 变体和两个开发模板，不会自动回退到旧运行时。全部未延期实际模型已接入，包括轨迹 13 个非模板条目、两个 ETA 模型、三个地图匹配算法和六个道路表征模型；[最终交付审计](final_acceptance_zh.md) 已完成。37 个特殊交通数据集的深度整理仍延后。交通数据统一使用目标时间互斥切分。
 
 | 名称 | 任务/数据 | 训练接入 | 检查点/续训能力 | 实际验证级别 |
 | --- | --- | --- | --- | --- |
@@ -129,7 +129,7 @@ ATSTLSTM 保留位置/用户嵌入、空间时间线性融合、LSTM、注意力
 
 SERM 保留位置/时间嵌入、语义词向量均值、LSTM、位置回归头与用户偏好的加法融合，使用公共全词表 NLL/排名。旧初始化在载入词向量后又对 Linear 统一随机初始化，已修复为预训练语义参数保持原值且可训练；这属于有意修订，数值对照是在相同权重下验证原语义均值、分类和梯度，并不声称旧错误初始化训练结果等价。POI 词 ID 表作为 buffer，EmbeddingBag 的 mean 模式替代 text_size×text_size 单位矩阵及 B×L×text_size 独热中间量；重复词保留计数，未知词不参与均值，空类别为零向量。直接取 LSTM 的最终有效隐藏状态，移除逐样本拼接与 NumPy/CPU 前向转换；输入只需要已观察位置、日历时间、用户和长度，不读取目标或嵌套文本对象。
 
-数据集 config.json 必须提供 word_vector_file；绝对路径直接使用，相对路径以该数据集目录为基准。semantic_column 默认 venue_category_name，可明确指定其他 .geo 类别列，不再硬编码数据集名称；类别按 .geo 的真实 geo_id/运行时词表对齐，不把 geo_id 当 DataFrame 行号。分词保持小写与空白切分，词表由静态 POI 类别和提供的外部预训练词向量确定，不从未来轨迹文本拟合。向量文件使用无表头 GloVe 文本格式，流式只保留所需词，全部找到后可提前停止；维度从文件读取，缺失资源、已用词的维度/有限数值错误启动即报错。运行摘要记录命中词数、维度和空语义 POI 数；外部词向量路径通过已有来源版本机制进入 last.pt，文件变化在参数更新前拒绝续训，不做文件内容哈希。发布夹具仅包含小型合成三维向量，真实实验需指定实际预训练文件。
+数据集 config.json 必须提供 word_vector_file；绝对路径直接使用，相对路径以该数据集目录为基准。semantic_column 默认 venue_category_name，可明确指定其他 .geo 类别列，不再硬编码数据集名称；类别按 .geo 的真实 geo_id/运行时词表对齐，不把 geo_id 当 DataFrame 行号。分词保持小写与空白切分，词表由静态 POI 类别和提供的外部预训练词向量确定，不从未来轨迹文本拟合。向量文件使用无表头 GloVe 文本格式，流式只保留所需词，全部找到后可提前停止；维度从文件读取，缺失资源、已用词的维度/有限数值错误启动即报错。运行摘要记录命中词数、维度和空语义 POI 数；发布夹具仅包含小型合成三维向量，真实实验需指定实际预训练文件。
 
 STAN 保留用户/位置/每周小时嵌入、上下界时空间隔插值、序列自注意力、候选注意力和可学习位置融合。时间与用户 ID 的 0 明确保留作 padding，每周时间为 1–168，真实用户从 1 开始。旧编码器把时间最大值记录到下界字段，并从真实下一事件构造候选时间；新时间上界仅拟合训练前缀，候选查询默认最后已观察时刻，可显式提供预先已知的 query_offset_hours，不读取真实目标位置或到达时刻。时长保留小时小数，超界插值夹紧，零跨度上界回退 1。填充键在 softmax 前掩码，填充查询与候选位置贡献归零，修复混批长度偏差；这些与旧错误掩码/时间上下界属于有意变化，参考对照明确修复掩码并采用正确上界，不宣称完整旧路径等价。
 
@@ -165,7 +165,7 @@ Node2Vec/DeepWalk 使用完整的 road_walk 任务协议和 external 执行能�
 
 路网按 .geo 原 ID 顺序映射为稀疏边表/偏移，不建完整 N×N 矩阵。默认二值边；Node2Vec 可显式选 weighted，weight_column 或元信息 weight_col 指定正亲和权重。零边删除、负/非有限权重拒绝，重复有向关系最后一条生效，无向化取双向权重最大值，自环由配置明确选择。DeepWalk 只接受二值图。全图训练不虚构 train/val/test 切分，DataBundle 三个 loader 均为 None；孤立节点仍出现在词表，但向量缺少上下文训练信号。每条游走写入实验 training/walks.txt，Word2Vec 按行重放，二阶 alias 缓存限制为 100,000 个邻居槽；采样使用独立随机状态。旧 DeepWalk 的 start=0 错误、默认 RNG 跨调用共享与 Iterable 导入，以及旧 Node2Vec 的 NetworkX 接口/无向标记已修复，旧全局缓存入口不恢复。
 
-外部训练只保存 checkpoints/embeddings.pt（纯 Tensor 状态，不保存 Gensim pickle），含向量与节点 ID、算法配置和稀疏图身份；映射/图/配置不匹配时拒绝加载。导出 eval/embeddings.npy 与 node_ids.json，关闭预测导出会清理旧文件。metrics 只包含节点数、维度、覆盖率、均值范数、孤立点及无出边点等结构诊断，不是分类、链路预测或泛化精度；覆盖率 1 也不表示孤立节点学到了有用表示。训练损失与来源文件版本另记 training/report.json 和 metrics.jsonl。没有验证协议或完整安全续训状态，因此 supports_validation/supports_resume=false，调参和 --resume 在入口拒绝，无 best_validation/best.pt/last.pt；需要重新训练时新建实验。training 中只接受 Word2Vec 的 epochs/num_workers/window_size/batch_words/subsample/dynamic_window、gensim_sgd 和目标配置，不接受无作用的 AMP/梯度累积等参数。
+外部训练只保存 checkpoints/embeddings.pt（纯 Tensor 状态，不保存 Gensim pickle），含向量与节点 ID、算法配置和稀疏图身份；映射/图/配置不匹配时拒绝加载。导出 eval/embeddings.npy 与 node_ids.json，关闭预测导出会清理旧文件。metrics 只包含节点数、维度、覆盖率、均值范数、孤立点及无出边点等结构诊断，不是分类、链路预测或泛化精度；覆盖率 1 也不表示孤立节点学到了有用表示。没有验证协议或完整安全续训状态，因此 supports_validation/supports_resume=false，调参和 --resume 在入口拒绝，无 best_validation/best.pt/last.pt；需要重新训练时新建实验。training 中只接受 Word2Vec 的 epochs/num_workers/window_size/batch_words/subsample/dynamic_window、gensim_sgd 和目标配置，不接受无作用的 AMP/梯度累积等参数。
 
 GeomGCN 保留 LibCity 的四层属性自编码器：两个编码层产生节点嵌入，两个解码层重建属性；不声称实现原论文的几何嵌入空间邻域构建。沿用道路非自环边/每节点一个自环的两个分区，分别投影、按完整有向图的入度作源/目标归一化，再合并分区与多头。原实现把边分区错误地替换成节点诱导子图，并遗漏结果写回，不能把其零结果作为等价目标；本轮按[作者分区聚合实现](https://github.com/bingzhewei/geom-gcn/blob/master/utils_layers.py)的边语义独立重写为 PyTorch index_add，不依赖 DGL。
 
@@ -175,13 +175,13 @@ STResNet/ACFM 使用具名 grid_cpt 协议，默认单步直接预测，用户�
 
 旧模型直接 view 将特征与空间混排，新实现显式排列时间/通道/空间轴，输出也从卷积通道恢复到 [batch,horizon,node,feature]；数值对照明确以修复轴顺序后的旧数学模块为参考，不宣称与旧错误布局等价。STResNet 的预测通道不再固定为 2，未启用 BN 时不创建无用的 BN 参数。ACFM 保留共享逐时间残差权重、逆序 ConvLSTM 递推、两级注意力与时刻门控，注意力维度按真实隐藏宽度构建，多步回归和任意目标维度显式输出；没有 local 或 global 分支时只构建实际需要的网络。split-chans 要求隐藏宽度可被观测特征数整除；cpt-sameoutput 保留旧每分支 2 通道含义，仅在各活动段 count*lstm_channels=2 时允许。旧 merge_mode 选项未被使用，不在新预设中保留。
 
-数据输入分为 X（历史网格观测）、history_features（历史日历/全部已加载外部观测）和 future_features（预测时刻已知日历及显式声明的 known_future_columns）；后两者是全网共享的 [batch,time,feature]，不按节点复制。模型不接收未来真实观测或目标，STResNet 只使用未来已知外部特征，ACFM 的历史外部网络和未来门控可以具有不同维度。外部数值保留原尺度，不沿用旧全时间轴 min-max 处理；目标归一化仅拟合训练区间。历史缺失观测只在输入侧以零填充，原始目标 NaN 和零值留给公共掩码；公共预测损失保留 float64，仅提升半精度。原始数组缓存复用既有机制并独立命名，不缓存窗口；损坏字段/形状自动重建，.grid 文件纳入来源版本与续训保护。1x1 网格真实单样本尾批的 BN 使用已有运行统计而不更新方差，避免复制样本。
+数据输入分为 X（历史网格观测）、history_features（历史日历/全部已加载外部观测）和 future_features（预测时刻已知日历及显式声明的 known_future_columns）；后两者是全网共享的 [batch,time,feature]，不按节点复制。模型不接收未来真实观测或目标，STResNet 只使用未来已知外部特征，ACFM 的历史外部网络和未来门控可以具有不同维度。外部数值保留原尺度，不沿用旧全时间轴 min-max 处理；目标归一化仅拟合训练区间。历史缺失观测只在输入侧以零填充，原始目标 NaN 和零值留给公共掩码；公共预测损失保留 float64，仅提升半精度。原始数组缓存复用既有机制并独立命名，不缓存窗口；1x1 网格真实单样本尾批的 BN 使用已有运行统计而不更新方差，避免复制样本。
 
 CONVGCN 保留两层时间投影图卷积、以节点作为通道的 Conv3d 和全连接预测头。原图卷积输出 [batch,projected_time,node,feature] 直接 reshape 会混排节点/投影轴；新实现先显式排列节点通道，保持原图乘法方向并修复布局。图复制后添加单位自环，注册为 buffer；图卷积偏置始终是 Parameter。`convgcn_windows` 协议默认 input_window=10、output_window=1、服务周期偏移 36/180 个原始时间片，等价于旧 time_lag=11 的历史长度；三个等长窗口按 trend/period/closeness 拼接，各段按时间正序。period_steps/trend_steps 是显式服务周期步数，不自动解释为日历日/周。修复旧数据第二个目标错误取通道 0，保留独立通道及最后一个完整目标窗口；不再要求恰好两个特征。
 
 MultiSTGCnet 使用 `multi_stgc` 协议，`frame_cpt` 输入按 closeness/period/trend，最近部分以原始帧计数，日/周部分按采样间隔推导；各段由近到远，保留旧有效时序方向。默认单步，可显式多步。三距离空间分支保留图乘法、两层 LSTM 和融合；时间分支分别使用 interval/daily/weekly 网络，修复旧最近与日周期都调用 daily 的问题。只构建活动分支；没有最近段时省略空间网络，仍可运行日/周预测。原 hidden_size/num_layers 没有参与计算，不作为新超参数；真实 LSTM 宽度仍是节点数乘输入维度，两层单层 LSTM 顺序连接。
 
-`data.graph.name=distance_bands` 显式使用 .rel 原始距离（distance_column 或数据元信息 weight_col，只有一个属性时可自动识别），不把高斯相似度当距离。未列出的边排除，显式零距离保留；每个原点行的有限边按等距值域分为 near/middle/distant，最大值进入远组、常量行进入近组、无边行全零，不修改输入矩阵。重复关系最后一条生效；symmetric=true 取两个方向已观察距离的较小值，self_loops=true 添加零距离自环。也可显式选择 binary，列出边使用单位距离。距离列选择、实际边数、边界含义进入摘要；原始文件变更拒绝完整续训。两模型复用点数据原始缓存、训练区间归一化和互斥目标切分；间隙校验使用前缀计数。常规/日历输入仍要求完整跨度连续；服务周期窗口的停运处理见 ResLSTM 说明，目标区间互斥不变。
+`data.graph.name=distance_bands` 显式使用 .rel 原始距离（distance_column 或数据元信息 weight_col，只有一个属性时可自动识别），不把高斯相似度当距离。未列出的边排除，显式零距离保留；每个原点行的有限边按等距值域分为 near/middle/distant，最大值进入远组、常量行进入近组、无边行全零，不修改输入矩阵。重复关系最后一条生效；symmetric=true 取两个方向已观察距离的较小值，self_loops=true 添加零距离自环。也可显式选择 binary，列出边使用单位距离。距离列选择、实际边数、边界含义进入摘要；两模型复用点数据原始缓存、训练区间归一化和互斥目标切分；间隙校验使用前缀计数。常规/日历输入仍要求完整跨度连续；服务周期窗口的停运处理见 ResLSTM 说明，目标区间互斥不变。
 
 本批数值参考明确修正旧错误轴顺序/距离分组/最近分支，不宣称与旧错误完整路径或论文精度等价。CONVGCN 仍有按节点混合的稠密 Conv3d/全连接，MultiSTGCnet 仍有全局节点特征 LSTM 及稠密距离支持；未改成另一种更轻模型，也未认证大城市规模性能。
 
@@ -215,7 +215,7 @@ STPGCN 默认保留 C=64、L=3、d=8、alpha=4、beta=2、Adam 0.002 与原尺�
 
 数值参考明确先纠正旧普通列表不注册、跳数被覆盖、不可达索引、L 非 3 的融合宽度，以及错误日历输入；不声称复现旧错误训练流程。发布示例启用两层小网络。两种数值特征/多个目标、单节点、零跳数/零时间范围、超长 padding、尾批 CPU AMP 和 spawn 均有实际验收。完整训练、独立评估与包含所有新增参数的精确续训使用公共训练与安全检查点。
 
-DGCN 使用具名 dgcn_cpt 协议，默认 horizon=12、closeness=2、period=1、trend=2，因此实际输入为 60 帧，而非普通连续 12 帧。CPT 原始容器按 trend/period/closeness、近到远存储；模型根据只读布局转为旧 ASTGCNDataset 的 closeness/period/trend、每类内远到近，三个非空类别依次复用输入 BN。公共 CPT 已按每个启用类别的真实秒数精确计算位移，要求采样间隔整除相应物理周期、完整预测窗不超过最短启用位移。已验收默认五分钟数据的完整 60 帧/12 步、小时数据的一步例子、2 小时采样的仅日周期 4 步，以及 7 分钟采样的仅周周期。旧小时整除配置的索引与检查点身份保持一致；修正过不精确位移的配置会因数据元信息不同而拒绝旧续训，详见 [CPT 验证](cpt-cli-validation.json)。
+DGCN 使用具名 dgcn_cpt 协议，默认 horizon=12、closeness=2、period=1、trend=2，因此实际输入为 60 帧，而非普通连续 12 帧。CPT 原始容器按 trend/period/closeness、近到远存储；模型根据只读布局转为旧 ASTGCNDataset 的 closeness/period/trend、每类内远到近，三个非空类别依次复用输入 BN。公共 CPT 已按每个启用类别的真实秒数精确计算位移，要求采样间隔整除相应物理周期、完整预测窗不超过最短启用位移。已验收默认五分钟数据的完整 60 帧/12 步、小时数据的一步例子、2 小时采样的仅日周期 4 步，以及 7 分钟采样的仅周周期。旧小时整除配置的索引与检查点身份保持一致；详见 [CPT 验证](cpt-cli-validation.json)。
 
 默认保留两个动态图块、c_out=64、K=3、Kt=3、四头注意力与 dropout=0.5。图基底是未做度归一化的 D-A 拉普拉斯缩放，有限非负有向图保持原方向；零图/单节点返回有限的 -I。可学习图残差直接注册为 Parameter；逐行归一化保持旧 epsilon=1e-4 加法规则，只在分母接近抵消时加符号保持的下界，按行除法避免构造对角矩阵乘法。静态图、Chebyshev 单位矩阵与时间掩码均是 buffer，LSTM 状态自动随输入设备/精度创建。
 
@@ -239,7 +239,7 @@ GTS 保留两层时序 CNN、节点嵌入、二分类边学习器及扩散 GRU �
 
 图特征来自未滑窗的原始训练时间区间，而非旧代码每个训练窗口的第一帧，因此不再受 input_window、output_window、padding 和 batch_size 改变影响。data.graph.history_channel 默认选第 0 个历史观测列，只允许 observed_feature_indices 中的列；目标列使用训练集归一化器，其余原始观测列保持原值，日历和已知未来通道不可用作图学习序列。history_steps=0 使用完整训练区间，正数显式限制到最近若干训练时间点。所选时间段必须连续且数值有限，存在停运间隔时需明确选择足够长的连续尾段。通道、起止时间、形状和归一化方式写入摘要；改变图特征选择可复用原始缓存，验证/测试真实观测不进入图学习。
 
-大数组通过 DatasetMetadata.static_data 的只读 NumPy 快照传入，避免把完整时序展开为元信息中的 Python 数值列表；模型将 node_features、graph_prior、单位阵和非对角掩码注册为 buffer。完整检查点的 data_state 只附加这些静态数组的 shape/dtype 描述，数值随模型状态保存，来源版本、配置和输入布局仍参与续训检查；没有 static_data 的既有模型不增加该字段，保持已有检查点元信息一致。节点对线性层在激活前按 sender/receiver 两半精确分解，保持原参数及梯度，去除两张 N²×N 独热配对矩阵和每条边重复的宽矩阵投影；后续仍有稠密 N² 边与扩散计算。完整训练区间越长，CNN 展平后的 fc 参数越多，仍须按数据规模选择 history_steps，不宣称消除了所有规模成本。
+大数组通过 DatasetMetadata.static_data 的只读 NumPy 快照传入，避免把完整时序展开为元信息中的 Python 数值列表；模型将 node_features、graph_prior、单位阵和非对角掩码注册为 buffer。没有 static_data 的既有模型不增加该字段，保持已有检查点元信息一致。节点对线性层在激活前按 sender/receiver 两半精确分解，保持原参数及梯度，去除两张 N²×N 独热配对矩阵和每条边重复的宽矩阵投影；后续仍有稠密 N² 边与扩散计算。完整训练区间越长，CNN 展平后的 fc 参数越多，仍须按数据规模选择 history_steps，不宣称消除了所有规模成本。
 
 forward 只接受历史 X 并返回预测 Tensor，不读取 y、不采样图。独立评估与验证对二分类边 logits 取 argmax，再去掉自边；每次完整评估仅生成一次图，临时适配器不跨训练更新、检查点载入或设备变化缓存图。训练专用 forward_with_aux 保留直通 hard Gumbel 图采样及原 class-0 logits，温度与课程学习均在 training.strategy 显式配置。teacher 目标仅从训练 step 传入，NumPy 每预测步一个抽样、按 batches_seen 的原阈值以及 Torch 采图 RNG 均可完整恢复。半精度采样提升为 float32，随机数端点夹紧，避免双对数与温度计算溢出。
 
@@ -261,7 +261,7 @@ data.graph.name 固定为 svd_gaussian，svd_rank 默认 25，表示 SVD 保留�
 
 节点表示为 diag(s)*Vh 的转置，距离保持原 Euclidean；核保持 exp(-distance/std(distance)^2)，不是距离平方高斯核。原距离尺度为零时定义节点间相似度为 1，再去掉对角；单节点得到零相似图。normalization 默认 randomwalk，按行度归一化，零度行置零；可选 laplacian，使用 I-D^(-1/2)*A*D^(-1/2)，修复旧实现把数组 shape 当作逆度值的问题，孤立行保留单位项。初始化描述、训练边界、所选通道、形状、分量数和常量回退进入只读布局与运行摘要；data.graph.symmetric/self_loops 额外开关不适用于此派生图。
 
-原始数组缓存使用不读取 .rel 的观测加载器，已有格式错误或缺失的 .rel 均不阻塞该模型；SVD 秩/通道/归一化与窗口设置改变可复用原始缓存，再按当前训练区间重建派生图。完整续训仍沿用全数据目录来源版本的保守检查，未缩减既有来源保护。初始化 support 在数据层只读保存，模型内只在构造时分解；CPU torch.linalg.svd 显式使用经济形式并规范符号，之后仅保留可学习左右因子及各层耦合参数，不把初始化矩阵和带梯度的 graph0/1/2 挂在模型上。零奇异方向仅让右因子从零开始，保持初始乘积，同时保留学习该方向的梯度。
+原始数组缓存使用不读取 .rel 的观测加载器，已有格式错误或缺失的 .rel 均不阻塞该模型；SVD 秩/通道/归一化与窗口设置改变可复用原始缓存，再按当前训练区间重建派生图。初始化 support 在数据层只读保存，模型内只在构造时分解；CPU torch.linalg.svd 显式使用经济形式并规范符号，之后仅保留可学习左右因子及各层耦合参数，不把初始化矩阵和带梯度的 graph0/1/2 挂在模型上。零奇异方向仅让右因子从零开始，保持初始乘积，同时保留学习该方向的梯度。
 
 图演化保持两端使用同一个映射矩阵与偏置、LeakyReLU 生成支持，不额外做 softmax 归一化。临时图每次前向重新生成，各图卷积对特征做 Chebyshev 递推并一次堆叠，保持原 channel/多项式顺序，不增加稠密图幂缓存。编码器仅为仍有下一层的层堆叠完整时序，解码器按各层隐藏状态更新，模型不持有 scaler/logger/device。原 unused graph_category、实际只支持 1 的 n_supports、未调用 GraphConvMx 及不可运行 small 路径不复制：旧 small 先对矩形特征减节点方形单位阵，后又把二维 Tensor 当多层图列表传递，不是可用的另一种迁移模式。本实现覆盖 [作者使用的耦合 SVD 路径](https://github.com/Essaim/CGCDemandPrediction/blob/main/models/evonn2.py)。
 
@@ -277,7 +277,7 @@ DMSTGCN 保留主/辅助两支时间卷积、主图/辅助图/辅助到主图三
 
 输入需要两个不同的真实历史观测，data.features.primary_index 默认 0、auxiliary_index 默认 1，索引必须属于 observed_feature_indices，不能把日历或已知未来列当辅助观测。两个索引位于目标通道范围内时使用公共目标归一化器，范围外的选中观测单独按原始训练区间拟合 data.scaler，再只转换历史 X；均不使用验证/测试值或 padding 样本拟合。其状态、训练边界和索引进入只读布局/续训校验。非选中观测、真实未来 y 和 future_features 不参与前向。
 
-时间索引改为第一个实际历史观测的 UTC time_slot，使用独立 int64 history_features，不再按训练/验证样本序号轮转。这个选择保留常规午夜起始、完整连续旧窗口的起点含义，同时修复非午夜起点、切分丢弃窗口或时间间隔造成的错位。采样间隔须整除一天；时段表大小自动为 86400/time_intervals。日历适配提取为公共 calendar_bundle，STPGCN 原导入名称保留，数值和布局不变。data.graph.name=dynamic，只计算学习图，跳过无关 .rel；特征索引/额外归一化和窗口改变可复用原始缓存，完整续训仍保留全目录来源版本保护。
+时间索引改为第一个实际历史观测的 UTC time_slot，使用独立 int64 history_features，不再按训练/验证样本序号轮转。这个选择保留常规午夜起始、完整连续旧窗口的起点含义，同时修复非午夜起点、切分丢弃窗口或时间间隔造成的错位。采样间隔须整除一天；时段表大小自动为 86400/time_intervals。日历适配提取为公共 calendar_bundle，STPGCN 原导入名称保留，数值和布局不变。data.graph.name=dynamic，只计算学习图，跳过无关 .rel。
 
 模型为普通 nn.Module，静态结构与动态图参数跟随标准设备/dtype，不持有 scaler/logger/device。forward 总是返回预测 Tensor，eval 模式不采图或消耗 dropout RNG；训练的 dropout/BN 按标准模块模式执行。normalization 可选 batch/layer，单样本单节点/时间的 BN 使用公共有限回退。默认训练是原尺度 masked_mae、mask_value=null（保留零目标），Adam 0.001/weight_decay=0.0001、metric plateau factor=0.3/patience=10/threshold=0.001、裁剪 5、早停 20、最多 200 轮；预设不改公共切分或预测窗。
 

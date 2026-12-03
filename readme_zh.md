@@ -1,4 +1,4 @@
-> 现代化改造分支：本轮只改造 LibCity 核心。参见[安装与可选依赖](docs/modernization/README.md)、[集中验证记录](docs/modernization/validation.md)和[模型兼容状态](docs/modernization/audit/model_compatibility.csv)。
+> 现代化改造分支：LibCity 方案的非延期主线已完成。参见[源码用法与依赖](docs/modernization/runtime/README_zh.md)、[最终逐项验收](docs/modernization/runtime/final_acceptance_zh.md)和[当前模型迁移表](docs/modernization/runtime/model-migration.csv)；第8节延期事项及 AgentCity 不在本轮范围。
 
 ![](https://bigscity-libcity-docs.readthedocs.io/en/latest/_images/logo.png)
 
@@ -88,7 +88,7 @@ python run_hyper.py --config ../libcity-demo/gru.json --space hyper_example.json
 
 入口使用 train/evaluate 子命令和五区块 JSON，不再接受旧扁平参数。JSON 相对路径以配置文件所在目录为准。Python 调用 `libcity.pipeline.experiment.run_experiment`；超参搜索只比较验证集，选定模型后测试一次。
 
-当前支持 13 个运行时入口，覆盖五类任务；原始 100 个任务—模型条目中的 15 条已接入，85 条仍待迁移。模型源码保留用于后续迁移，不代表新入口已支持。详见 [完整迁移表](docs/modernization/runtime/model-migration.csv)、[五类可运行示例](examples/README.md) 与 [当前使用指南](docs/modernization/runtime/README_zh.md)。
+当前支持 **89 个运行时入口、91 个任务—模型条目**，覆盖五类任务；原清单剩余九条仅为七个明确延期的 Common 变体和两个开发模板，全部未延期实际模型均已迁移。67 份公开模型配置已完成264条实际命令；保留的参考源码不构成第二套执行入口。详见 [完整迁移表](docs/modernization/runtime/model-migration.csv)、[可运行示例](examples/README.md) 与 [最终验收](docs/modernization/runtime/final_acceptance_zh.md)。
 
 数据按目标时间窗口互斥切分，归一化只拟合训练区间；原子文件格式保留。一次实验的配置、日志、指标、best.pt、last.pt、预测均写入独立运行目录。best.pt 为纯权重，last.pt 为完整安全续训状态，旧检查点格式不自动兼容。
 
@@ -96,7 +96,7 @@ python run_hyper.py --config ../libcity-demo/gru.json --space hyper_example.json
 
 默认不依赖 TensorBoard。安装 `python -m pip install -e '.[tensorboard]'`，训练时追加 `--set runtime.tensorboard=true`，之后运行 `tensorboard --logdir ../libcity-demo/runs/train/tensorboard`。独立评估不创建训练 writer。
 
-开发验收安装 `python -m pip install -e '.[dev,transformer]'`，运行 `python -m pytest -q`。CUDA/MPS 仅在可用环境验证；当前实际验收记录见 [现代化文档](docs/modernization/README.md)。
+完整回归会验证可选后端，安装 `python -m pip install -e '.[dev,dtw,embeddings,ode,statistics,transformer,multispans,wavelet,pdformer]'` 后运行 `python -m pytest -q`；普通模型只需自身组件。独立新CPU环境2256项通过，RTX5060五个代表模型的Float16 AMP与完整精确续训通过，系统只读/实数据/有限搜索均有实际记录；没有声称不可用的MPS或全模型精度认证。详见 [最终验收](docs/modernization/runtime/final_acceptance_zh.md)。
 
 ## Reproduced Model List
 

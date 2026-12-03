@@ -1,6 +1,6 @@
 # STGNCDE 完整运行时接入
 
-本批在 commit77 的自然三次样条上接入完整 STGNCDE：保留两个向量场、可学习自适应图、真实 torchdiffeq 求解和原预测头。标准 `nn.Module.forward(dict[str, Tensor])` 只返回 `[B,H,N,O]`，复用公共训练、验证、独立评估及安全检查点。迁移清单更新为 **91/100**；剩余九条为七个第 8 节延期 Common 变体和两个开发模板，全部未延期实际模型已接入，但最终交付审计仍待完成。
+commit78 在 commit77 的自然三次样条上接入完整 STGNCDE：保留两个向量场、可学习自适应图、真实 torchdiffeq 求解和原预测头。标准 `nn.Module.forward(dict[str, Tensor])` 只返回 `[B,H,N,O]`，复用公共训练、验证、独立评估及安全检查点。迁移清单为 **91/100**；剩余九条为七个第 8 节延期 Common 变体和两个开发模板，全部未延期实际模型已接入；后续 commit80 的 [最终交付审计](final_acceptance_zh.md) 也已完成。
 
 ## 原问题与修复
 

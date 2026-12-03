@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "source_commit": "cb81bbc35ffccfc4d9b02e92aa8a38638d50af5b",
+  "plan": "plan_zh.md",
+  "accepted_scope": "sections1-7 and mainline closure including DCRNN/TGCN AMP follow-ups; section8 deferred",
+  "requirements": [
+    "baseline_and_scoped_commits",
+    "layered_JSON_and_paths",
+    "training_components_and_custom_entries",
+    "explicit_label_free_models",
+    "atomic_data_and_target_time_semantics",
+    "five_tasks_and_all_nondeferred_models",
+    "unified_validation_only_search",
+    "safe_checkpoints_and_exact_resume",
+    "clean_CPU_and_minimal_optional_isolation",
+    "all_published_example_commands_and_artifacts",
+    "readonly_source_and_data_absolute_CLIs",
+    "available_CUDA_and_real_data",
+    "retired_old_execution_paths"
+  ],
+  "model_inventory": {
+    "total": 100,
+    "migrated": 91,
+    "pending": 9,
+    "runtime_entries": 89,
+    "neural": 84,
+    "external": 2,
+    "direct": 3
+  },
+  "full_tests": {
+    "tests": 2256,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "evidence": {
+    "clean": "final-clean-validation.json",
+    "cuda": "final-cuda-validation.json",
+    "examples": "final-examples-validation.json",
+    "metr-la": "final-metr-la-validation.json",
+    "readonly": "final-readonly-validation.json",
+    "search": "final-search-validation.json",
+    "minimal": "final-minimal-validation.json"
+  },
+  "contract_report": "final-contract-validation.json",
+  "reference": "final_acceptance_zh.md",
+  "content_hashing": false,
+  "limitations": [
+    "No paper-accuracy or convergence guarantee from small fixtures/short runs",
+    "No all-model GPU performance or unavailable MPS certification",
+    "Section8 and AgentCity outside accepted scope"
+  ],
+  "no_required_implementation_work_remaining": true,
+  "documentation_commit_number": 83
+}

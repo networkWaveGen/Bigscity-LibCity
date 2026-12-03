@@ -4,17 +4,17 @@
 
 已发布提交不改写；补充工作按可独立审查的功能提交。提交不添加 co-author，不做源文件内容哈希校验。
 
-## 当前方案核对结论（截至 commit78）
+## 当前方案核对结论（截至 commit83）
 
-**除第 8 节延期事项外，仍未全部完成。** 分层配置、公共训练/评估、目标时间互斥切分、只用训练区间拟合、安全检查点与恢复、五类任务代表、统一调参入口及旧运行时清理已完成相应阶段验收；具体证据分别保存在阶段一二、三四、五验收报告及下列逐批记录中。代表验收和全量模型迁移是两项不同要求。
+**方案第 1～7 节及追加发现的 DCRNN/TGCN AMP 问题均已完成验收，第 8 节事项保持延期。** 分层配置、公共训练/评估、目标时间互斥切分、训练区间拟合、安全检查点与恢复、五类任务、全部未延期实际模型、统一调参及旧运行时清理均已完成。逐项证据见 [最终交付验收](final_acceptance_zh.md)，TGCN 新增检查见 [修复说明](tgcn-amp_zh.md)；commit82代码已通过2256项完整回归，commit83只刷新文档和证据。
 
-100 条任务—模型记录中，91 条已迁移，9 条 pending。pending 仅包含 7 个第 8 节延期 Common 变体和 2 个开发模板；**全部未延期实际模型已完成接入和相应生命周期验收**。DSTAGNN、MultiSPANS、STWave、PDFormer、STGNCDE 已分别在 commit70、commit72、commit74、commit76、commit78 完成完整接入；这仍不替代最终交付审计。
+100 条任务—模型记录中，91 条已迁移，9 条 pending 仅为 7 个第 8 节延期 Common 变体和 2 个开发模板；**全部未延期实际模型已完成接入和相应生命周期验收**。89 个运行入口全部解析成功，84 个神经入口均为标准 Module，清单与实际生成器逐项一致；最终交付审计已在 commit80 补齐。
 
-| 本期未完成项 | 已有部分与仍缺的交付 |
+| 本期交付状态 | 说明 |
 | --- | --- |
-| 全量最终交付审计 | 模型已迁移完成；还需完成扩大后的独立干净 CPU 环境回归、只读目录复验、发布示例执行及方案逐项证据核对。当前开发环境完整回归不能替代该最终验收。 |
+| 本期必需事项已完成 | 完整CPU2256项、五模型实际GPU和最终逐项审计均通过。第8节及开发模板不计本期模型待完成项。 |
 
-最近完整回归为 **2246 passed，0 failed，0 errors，0 skipped**；STGNCDE 模型新增 43 项、与样条合计 74 项检查通过，五条仓库外实际命令通过。这些结果不代表最终交付审计已完成。MPS 及全部模型的 CUDA 精度/性能认证也没有被声明完成；已有代表 GPU 与真实 METR-LA 短跑的范围见阶段五报告，不将其扩大解释为全模型精度复现。
+修复 DCRNN/TGCN CUDA AMP 后，独立新 CPU 环境最终完整回归 **2256 passed，0 failed，0 errors，0 skipped**。67 个公开模型配置完成 264 条命令/197 次实验，1472 个产物路径验证存在；原生系统只读 16 个拒写探针和七个场景通过且权限恢复，十二个可选模块实际缺失的最小环境仍跑通五类任务。RTX5060 的五个模型 Float16 AMP/精确续训、METR-LA 207节点短跑和四候选仅验证调参均通过。未声称论文精度、全模型 GPU 性能或不可用的 MPS 硬件认证。
 
 | 编号 | Commit | 提交标题 |
 | --- | --- | --- |
@@ -95,7 +95,12 @@
 | commit75 | 3955c6a | feat: add train-only PDFormer profiles and real shape clustering |
 | commit76 | 364a6c6 | feat: migrate PDFormer with checkpointed patterns and stateless curriculum |
 | commit77 | eebc5a9 | feat: add differentiable natural cubic controls for STGNCDE |
-| commit78 | 本次新增提交 | feat: migrate STGNCDE with genuine coupled integration and explicit control gradients |
+| commit78 | ede2561 | feat: migrate STGNCDE with genuine coupled integration and explicit control gradients |
+| commit79 | 73a71ee | fix: keep DCRNN sparse diffusion in full precision under AMP |
+| commit80 | 6044ddd | docs: complete runtime modernization acceptance and delivery evidence |
+| commit81 | bc42129 | docs: align Chinese README with completed runtime scope |
+| commit82 | cb81bbc | fix: keep TGCN sparse graph projection in full precision under AMP |
+| commit83 | 本次最终验收提交 | docs: refresh final CPU and CUDA acceptance after sparse AMP fixes |
 
 ## commit1：修复基础交通缓存（670b325）
 
@@ -967,10 +972,44 @@ forward 由配置决定预测长度，每步重新编码当前窗口；预测回
 
 清单更新为 **91/100**、89 个运行时入口；9 条 pending 仅为七个延期 Common 和两个开发模板，全部未延期实际模型迁移完成。仍需最终干净环境、公开示例、只读目录与逐项交付审计，不将当前批次标记为整个目标完成。
 
-## 持续完成的清单
+## commit79：修复最终 CUDA 验收发现的 DCRNN AMP 稀疏内核错误
+
+问题：真实 CUDA Float16 AMP 将 torch.sparse.mm 降为 Half，而 PyTorch 2.10 CUDA 稀疏 COO addmm 没有 Half 内核，训练直接报错。CPU 通过不能覆盖这条硬件路径。
+
+处理：仅对输入拼接/图扩散禁用 autocast，低精度输入提升 Float32、保留 Float64，支持图与工作精度对齐；学习到的密集投影继续使用外部 AMP。保持原递推/参数/损失/课程及计数，详见 [修复说明](dcrnn-amp_zh.md)。
+
+验证：新增 **7 项**、图模型相关合计 **15 项通过**；独立逐节点公式与全部梯度、两种低精度/扩散深度的真实稀疏调用类型与反向检查。实际 GPU 上 GRU、STGCN、DCRNN、STGNCDE 的 Float16 AMP 生命周期和完整精确续训通过；DCRNN 至第 13 轮 20 次实际更新，全部有效状态与连续训练相同，不把 GradScaler 校准时的跳过更新当作通过。见 [专项报告](dcrnn-amp-validation.json)。
+
+最近 CPU 完整回归仍为 commit78 的 2246 项；本修复后最终完整回归、只读目录、全部公开示例与逐项验收仍在推进。模型迁移计数保持 **91/100**，不改写既有提交，不宣布整个目标完成。
+
+## commit80：最终完整验收、当前文档与方案勾选
+
+补齐最终证据：新建隔离 CPU 环境并实际安装源码和显式完整测试依赖，修复后 2253 项完整回归通过；67 份发布配置原样生成小数据，按能力完成训练/评估/续训，共 264 条命令、197 次实验与 1472 个产物路径。系统只读跟踪源码和七份数据副本，16 个新建/已有文件写入探针实际被拒绝，五类任务及 PDFormer/STGNCDE 的绝对路径生命周期通过，权限已恢复并复查。当前无十二个可选模块的环境仍通过五类任务。源代码没有因这些验证再改变。
+
+实际 CUDA 四模型 Float16 AMP 至第13轮的21/8/20/52次更新，连续/续训全部有效状态相同；METR-LA 前七天207节点、12→12单轮与独立评估一致，原尺度MAE约8.680611、每步指标独立核对；公开 hyper_example.json 四个候选没有任何 trial 测试产物，仅 selected-test 一次评估。所有89个工厂/预设实际解析，任务默认窗口/切分/评估没有被预设改写，神经入口无持有 scaler/logger/device 的根属性，两个活跃 torch.load 都显式 weights_only=True，旧执行入口不存在。见 [最终逐项报告](final_acceptance_zh.md)、[契约证据](final-contract-validation.json) 及其七份实际运行报告。
+
+更新当前 README/示例/完整测试安装命令，修正早期13/15入口与148项记录被误当作现状的文字；历史报告保持当时结论。模型表、方案与根目录方案的最后收尾项已打钩，第8节不变。代码修复继续保持独立新增 commit，无 co-author、无源文件内容哈希校验、无已发布历史改写。
+
+## commit81：同步中文版 README 的当前支持范围和复验依赖
+
+最后逐文档核查发现 readme_zh.md 仍保留早期13个入口/15条迁移/85条待迁移，以及仅 dev/transformer 的完整测试安装说明。更新为89个入口/91条迁移、七个延期Common与两个模板、67份公开配置及当前完整测试依赖；首页改指向当前迁移表和最终验收，避免把早期兼容性审计当成当前支持清单。中英文当前入口保持一致，运行代码未修改，2253项CPU与实硬件证据仍对应同一份commit79代码。
+
+## commit82：修复同类核查发现的 TGCN CUDA AMP 稀疏投影
+
+TGCNCell.graph_project 在真实CUDA Float16 AMP下复现与DCRNN相同的Half稀疏内核缺失。只对拼接/图传播关闭autocast并提升低精度到FP32，保留Float64；密集学习投影继续使用AMP，图归一化/门控/正则与续训不变。道路ChebConv已有保护，同类活跃稀疏调用已逐处核对。
+
+新增3项精度/独立公式/全部梯度/低精度内核保护检查，与DCRNN和六基础模型回归合计31项通过。真实RTX5060的TGCN Float16 AMP至第13轮20次实际更新，完整续训状态与连续训练相同；见 [专项报告](tgcn-amp-validation.json) 与 [说明](tgcn-amp_zh.md)。本批提交时上一完整回归2253项尚不覆盖新增代码；后续commit83已补齐2256项完整回归和五模型GPU汇总，见下。
+
+## commit83：追加修复后的最终证据刷新
+
+在commit82实际代码上，独立干净CPU环境完整执行2256项，0失败/错误/跳过；RTX5060重新完成GRU/STGCN/DCRNN/TGCN/STGNCDE五模型Float16 AMP训练、独立评估和精确续训，实际更新21/8/20/20/52次。89个工厂/预设、84个标准Module、100条清单生成一致性、安全加载和默认协议再次核查通过。
+
+原67个公开配置序列实际起于commit78，只读/最小依赖/真实数据/搜索实际执行于commit79；报告保留这些版本，没有伪称全部重跑。此后功能修改仅DCRNN/TGCN的局部AMP保护，不影响上述既有场景，两处改动另有最终完整CPU和实硬件覆盖。同步当前文档、根方案与逐项验收，保留历史数量，第8节原文不变。本提交仅文档与机器证据。
+
+## 最终完成清单
 
 - [x] 基础交通缓存保存、读取、失效和独立目录。
 - [x] CRANN 的统一输入、原始目标、完整训练/评估/续训与无标签推理。
 - [x] 公共 CPT 按激活类别的物理周期计算位移与历史窗口合法性，修正非小时整除频率和仅日/周长预测的检查（commit40）。
 - [x] 全部未延期模型迁移、实际验证与迁移 CSV 更新（commit78；91/100，余下七个延期 Common 和两个开发模板明确排除）。
-- [ ] 扩大后的完整回归、发布示例与最终逐项验收；在此之前不声明主线全部完成。
+- [x] 扩大后的完整回归、发布示例、系统只读/实硬件/实数据与最终逐项验收（commit80/83，当前2256项完整回归、67个公开配置和五模型实际CUDA）。

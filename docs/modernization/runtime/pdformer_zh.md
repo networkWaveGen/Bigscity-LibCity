@@ -2,6 +2,8 @@
 
 本批在 commit75 的真实预处理组件上接入完整 PDFormer。模型继承标准 `nn.Module`，普通 `forward(dict[str, Tensor])` 只返回 `[B,H,N,O]` 预测；复用公共训练、评估、最佳权重及完整续训。它不是用简化 Transformer 代替 PDFormer。模型迁移表从 89/100 更新为 90/100；本期仍有 STGNCDE 和最终交付验收。
 
+以上为 commit76 的批次边界；STGNCDE 已在 commit78 接入，commit80 的 [最终交付验收](final_acceptance_zh.md) 已完成，当前清单为 91/100。
+
 ## 原问题与处理
 
 | 原问题 | 本批处理 |

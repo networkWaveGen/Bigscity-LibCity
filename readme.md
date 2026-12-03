@@ -93,11 +93,12 @@ The CLI uses train/evaluate subcommands and layered JSON. Paths in JSON are rela
 to that file. Python callers use `libcity.pipeline.experiment.run_experiment`.
 Search trials use validation data; only the selected weights receive a test evaluation.
 
-There are 13 supported runtime entries across five tasks, covering 15 of the original
-100 task/model records. The other 85 records remain pending. Retained model source is
-reference material, not an additional supported execution API. See the
+There are 89 supported runtime entries across five tasks, covering 91 of the original
+100 task/model records. The remaining nine are seven explicitly deferred Common
+variants and two developer templates. All nondeferred actual models have migrated.
+Retained reference source is not an additional supported execution API. See the
 [migration inventory](docs/modernization/runtime/model-migration.csv),
-[five runnable examples](examples/README.md) and [current guide](docs/modernization/runtime/README_zh.md).
+[runnable examples](examples/README.md) and [current guide](docs/modernization/runtime/README_zh.md).
 
 Atomic files remain the input format. Target windows are disjoint between splits;
 normalization fits the training interval only. Each run owns its config, logs,
@@ -109,9 +110,11 @@ Historical checkpoint formats are not automatically loaded.
 TensorBoard is optional: install `python -m pip install -e '.[tensorboard]'` and add
 `--set runtime.tensorboard=true` to training. Then run
 `tensorboard --logdir ../libcity-demo/runs/train/tensorboard`. Evaluation creates no
-training writer. For development install `python -m pip install -e '.[dev,transformer]'`
-and run `python -m pytest -q`. See the [validation records](docs/modernization/README.md)
-for actual CPU and available accelerator coverage.
+training writer. The complete regression suite exercises optional backends; install
+`python -m pip install -e '.[dev,dtw,embeddings,ode,statistics,transformer,multispans,wavelet,pdformer]'`
+and run `python -m pytest -q`. Ordinary model runs need only their own components.
+See the [final delivery acceptance](docs/modernization/runtime/final_acceptance_zh.md)
+for 2256 clean CPU checks, five-model CUDA AMP/exact resume, readonly and published-example evidence.
 
 ## Reproduced Model List
 

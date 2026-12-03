@@ -1,5 +1,7 @@
 # Modern core validation
 
+Current-source acceptance is recorded in [final delivery validation](runtime/final_acceptance_zh.md), including the clean 2253-test CPU suite and actual CUDA runs. The remainder of this page is historical.
+
 This page archives the 2026-11-24 Windows CPU acceptance run. The commands
 below use the current paths and audit checks. The archived reports have not
 been regenerated since the explicit-import refactor.

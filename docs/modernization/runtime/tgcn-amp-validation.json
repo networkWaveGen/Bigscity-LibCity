@@ -1,0 +1,107 @@
+{
+  "passed": true,
+  "new_tests": 3,
+  "targeted_tests": {
+    "tests": 31,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "results_file": "D:\\LibCity 2.0\\.runtime-tests\\tgcn-precision-3-results.xml",
+  "scope": "TGCN precision correction, 31 related targeted tests, expanded full CPU2256 and five-model real CUDA passed",
+  "original_cuda_error": "addmm_sparse_cuda not implemented for Half",
+  "float64_and_all_gradients_match_independent_dense_formula": true,
+  "low_precision_sparse_calls_float32_autocast_disabled": true,
+  "cuda": {
+    "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "torch": "2.10.0+cu128",
+    "model_result": {
+      "passed": true,
+      "metrics": {
+        "MAE@1": 0.7770062199345341,
+        "RMSE@1": 0.898828394015156,
+        "MAE@2": 0.8977654774983724,
+        "RMSE@2": 1.0262546779666202,
+        "loss": 0.9305456280708313
+      },
+      "amp": "float16",
+      "resumed_epoch": 13,
+      "optimizer_steps": 20,
+      "grad_scaler": {
+        "scale": 1024.0,
+        "growth_factor": 2.0,
+        "backoff_factor": 0.5,
+        "growth_interval": 2000,
+        "_growth_tracker": 11
+      },
+      "full_resume_state_identical": true,
+      "state_fields": [
+        "model",
+        "optimizer",
+        "scheduler",
+        "amp_scaler",
+        "train_state",
+        "early_stopper",
+        "best_model",
+        "rng",
+        "loader_rng"
+      ],
+      "observed_devices": {
+        "inputs": "cuda",
+        "parameters": "cuda",
+        "buffers": {
+          "tgcn_model.normalized_adj": "cuda:0"
+        }
+      }
+    },
+    "source_worktree": "TGCN correction on worktree based on bc42129, before commit82",
+    "final_model_result": {
+      "passed": true,
+      "metrics": {
+        "MAE@1": 0.7770062199345341,
+        "RMSE@1": 0.898828394015156,
+        "MAE@2": 0.8977654774983724,
+        "RMSE@2": 1.0262546779666202,
+        "loss": 0.9305456280708313
+      },
+      "amp": "float16",
+      "resumed_epoch": 13,
+      "optimizer_steps": 20,
+      "grad_scaler": {
+        "scale": 1024.0,
+        "growth_factor": 2.0,
+        "backoff_factor": 0.5,
+        "growth_interval": 2000,
+        "_growth_tracker": 11
+      },
+      "full_resume_state_identical": true,
+      "state_fields": [
+        "model",
+        "optimizer",
+        "scheduler",
+        "amp_scaler",
+        "train_state",
+        "early_stopper",
+        "best_model",
+        "rng",
+        "loader_rng"
+      ],
+      "observed_devices": {
+        "inputs": "cuda",
+        "parameters": "cuda",
+        "buffers": {
+          "tgcn_model.normalized_adj": "cuda:0"
+        }
+      }
+    }
+  },
+  "content_hashing": false,
+  "final_source_commit": "cb81bbc35ffccfc4d9b02e92aa8a38638d50af5b",
+  "final_full_tests": {
+    "tests": 2256,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "final_cuda_report": "final-cuda-validation.json"
+}

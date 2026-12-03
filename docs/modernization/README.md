@@ -1,8 +1,9 @@
 # LibCity 当前现代化运行时
 
 - [源码用法与五类示例](runtime/README_zh.md)
+- [当前最终交付验收](runtime/final_acceptance_zh.md)：2256 项干净 CPU 回归、67 份公开示例、系统只读、实际 CUDA AMP 与实数据记录
 - [阶段五验收](runtime/phase5_acceptance_zh.md) 与 [执行/Commit 映射](runtime/phase5_execution_zh.md)
-- [100 条模型迁移清单](runtime/model-migration.csv)：68 个入口对应 70 条已迁移记录，30 条 pending；最新执行范围见 [主线剩余问题记录](runtime/remaining-work_execution_zh.md)
+- [100 条模型迁移清单](runtime/model-migration.csv)：89 个入口对应 91 条已迁移记录；9 条 pending 仅为七个明确延期 Common 变体和两个开发模板。完整实施见 [主线执行记录](runtime/remaining-work_execution_zh.md)
 - [旧测试迁移映射](runtime/phase5-test-migration.json) 与 [移除/参考配置清单](runtime/phase5-retirement.json)
 
 仅新入口提供实验执行。旧 ConfigParser、Batch、Executor、registry 工厂和检查点迁移工具已删除。reference 目录中的旧配置、经典基线数学代码以及保留的待迁移模型源码不是第二套受支持入口。

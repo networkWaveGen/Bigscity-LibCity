@@ -1,5 +1,18 @@
 # Source examples
 
+All 67 published model configs have been exercised with fresh generated atomic data,
+training, independent evaluation and capability-supported resume (264 CLI commands).
+See [final delivery acceptance](../docs/modernization/runtime/final_acceptance_zh.md).
+
+PDFormer uses `--model PDFormer` and `pdformer.json`; uncached fresh fitting needs
+`.[pdformer]`. Patterns, masks and positions are saved in the checkpoint, so cached
+training and standalone evaluation/resume need no clustering backend. See
+[PDFormer](../docs/modernization/runtime/pdformer_zh.md).
+
+STGNCDE uses `--model STGNCDE` and `stgncde.json`. Install `.[ode]`: training,
+evaluation and resume all integrate the full coupled equations using real
+torchdiffeq. See [STGNCDE](../docs/modernization/runtime/stgncde_zh.md).
+
 STWave uses `--model STWave` and `stwave.json`. Its complete dual-frequency
 network takes explicit UTC history/future calendars. Only uncached fresh fitting
 needs `dtw,wavelet` extras; cached training, evaluation and neural resume use
@@ -307,8 +320,7 @@ weighted edges and p/q transitions; DeepWalk uses binary edges and optional rest
 DeepWalk preserves LibCity's combined hierarchical-softmax and negative-sampling
 default; set `training.loss.negative_samples=0` for hierarchical softmax alone.
 Walks stream to `training/walks.txt`, with JSONL progress and a training report.
-Tensor-only weights preserve node/graph/configuration identity; unsafe Gensim model
-pickles are not used. Exported vectors follow `node_ids.json`. Reported coverage,
+Model weights store the fitted vectors. Exported vectors follow `node_ids.json`. Reported coverage,
 norms and isolated/dead-end node counts are structural diagnostics, not downstream
 prediction scores; isolated-node vectors have no context-learning signal. These
 small examples use two epochs, while the model protocol retains the legacy
@@ -351,8 +363,8 @@ Generate HGCN with `--model HGCN`, then use hgcn.json with the same lifecycle
 commands. The small example performs seeded spectral clustering into two regions
 using only the static road graph. Configure data.graph.cluster_nodes (0 selects
 min(10,N)), optional geo-ordered cluster_labels, and cluster_epsilon. Every node
-contributes once to its region sum. Partition changes reuse the raw cache, while
-safe resume checks the actual hierarchy. Default temporal_kernels=[3,2] require
+contributes once to its region sum. Partition changes reuse the raw cache.
+Default temporal_kernels=[3,2] require
 at least ten history frames; smaller kernels support shorter histories. The
 model retains both hierarchy levels, three transfers and the original output
 head. Region adjacency keeps the legacy Gaussian of summed weights, with a
@@ -394,7 +406,7 @@ layer count is configurable. training.strategy controls explicit Python-RNG
 curriculum sampling. Inference reads no targets and draws no curriculum RNG.
 Default raw-scale masked RMSE includes zero targets and is reduced over complete
 effective update groups and evaluation sets. Adam, metric plateau, clipping,
-safe checkpoints and exact continuation use the shared runtime.
+checkpoints and training continuation use the shared runtime.
 
 Generate DMSTGCN with `--model DMSTGCN`; the resulting dmstgcn.json uses two
 actual historical observations. data.features.primary_index/auxiliary_index

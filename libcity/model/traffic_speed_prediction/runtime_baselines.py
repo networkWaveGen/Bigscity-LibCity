@@ -61,11 +61,16 @@ class TGCNCell(nn.Module):
             self.register_parameter(f'bias_{index}', nn.Parameter(torch.zeros(width)))
 
     def graph_project(self, inputs, state, weight, bias):
-        features = torch.cat((inputs, state), dim=-1)
-        batch, nodes, width = features.shape
-        aggregate = torch.sparse.mm(self.normalized_adj, features.permute(1, 2, 0).reshape(nodes, -1))
-        aggregate = aggregate.reshape(nodes, width, batch).permute(2, 0, 1)
-        return aggregate @ weight + bias
+        # Sparse CUDA COO kernels do not support autocast's Half projection.
+        # Keep graph propagation in FP32/FP64; the learned dense map uses AMP.
+        with torch.autocast(inputs.device.type,enabled=False):
+            features = torch.cat((inputs, state), dim=-1)
+            features = features.float() if features.dtype in (torch.float16,torch.bfloat16) else features
+            batch, nodes, width = features.shape
+            graph = self.normalized_adj.to(dtype=features.dtype)
+            aggregate = torch.sparse.mm(graph, features.permute(1, 2, 0).reshape(nodes, -1))
+            aggregate = aggregate.reshape(nodes, width, batch).permute(2, 0, 1)
+        return aggregate.to(weight.dtype) @ weight + bias
 
     def forward(self, inputs, state):
         reset, update = torch.sigmoid(self.graph_project(inputs, state, self.weights_0, self.bias_0)).chunk(2, dim=-1)

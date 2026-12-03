@@ -1,0 +1,163 @@
+{
+  "passed": true,
+  "source": "D:\\LibCity 2.0\\LibCity-modernization",
+  "source_commit": "73a71ee870f526d93457f5f247271a1fbcdee589",
+  "directory": "D:\\LibCity 2.0\\.runtime-tests\\final-metr-la-ulnjpup0",
+  "commands": [
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-metr-la-ulnjpup0\\gru.json"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-metr-la-ulnjpup0",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-metr-la-ulnjpup0\\train.log"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+        "evaluate",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-metr-la-ulnjpup0\\gru.json",
+        "--checkpoint",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-metr-la-ulnjpup0\\runs\\train\\checkpoints\\best.pt",
+        "--set",
+        "runtime.exp_id=evaluated"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-metr-la-ulnjpup0",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-metr-la-ulnjpup0\\evaluate.log"
+    }
+  ],
+  "config": {
+    "data": {
+      "dataset": "METR_LA",
+      "data_dir": "D:\\LibCity 2.0\\.runtime-tests\\phase5-metr-la\\data",
+      "cache_dir": "D:\\LibCity 2.0\\.runtime-tests\\final-metr-la-ulnjpup0\\cache",
+      "cache": true,
+      "pad_training": false,
+      "input_window": 12,
+      "output_window": 12,
+      "split": {
+        "train": 0.7,
+        "val": 0.1
+      }
+    },
+    "model": {
+      "name": "GRU",
+      "params": {
+        "hidden_size": 16
+      }
+    },
+    "training": {
+      "epochs": 1,
+      "batch_size": 32
+    },
+    "runtime": {
+      "device": "cpu",
+      "seed": 17,
+      "exp_id": "train",
+      "output_dir": "D:\\LibCity 2.0\\.runtime-tests\\final-metr-la-ulnjpup0\\runs"
+    }
+  },
+  "used_steps": 2016,
+  "used_nodes": 207,
+  "subset": "METR-LA first seven days",
+  "provenance": "Same archive-derived atomic data documented in phase5-metr-la-validation.json; source data is reused read-only, never downloaded or rewritten in this validation",
+  "clock_note": "Regular five-minute constructed atomic clock, same 2012-03-01 origin as the original phase5 conversion; no claim of recovered original archive timestamps",
+  "split": {
+    "train": 1388,
+    "val": 190,
+    "test": 393,
+    "train_padded": false,
+    "semantics": "target_time_v1",
+    "input_window": 12,
+    "requested_input_window": 12,
+    "adapter": "window",
+    "intervals": {
+      "train": {
+        "samples": 1388,
+        "target_start": "2012-03-01T01:00:00.000000000",
+        "target_end": "2012-03-05T21:30:00.000000000",
+        "target_index_start": 12,
+        "target_index_end": 1410
+      },
+      "val": {
+        "samples": 190,
+        "target_start": "2012-03-05T21:35:00.000000000",
+        "target_end": "2012-03-06T14:15:00.000000000",
+        "target_index_start": 1411,
+        "target_index_end": 1611
+      },
+      "test": {
+        "samples": 393,
+        "target_start": "2012-03-06T14:20:00.000000000",
+        "target_end": "2012-03-07T23:55:00.000000000",
+        "target_index_start": 1612,
+        "target_index_end": 2015
+      }
+    },
+    "train_end": "2012-03-05T21:35:00.000000000",
+    "val_end": "2012-03-06T14:20:00.000000000",
+    "scaler_fit_end_exclusive": "2012-03-05T21:35:00.000000000",
+    "discarded_boundary_windows": 22,
+    "history_span_points": 12,
+    "cache": {
+      "status": "miss",
+      "path": "D:\\LibCity 2.0\\.runtime-tests\\final-metr-la-ulnjpup0\\cache\\traffic-raw-v1\\a22a99337e8163e20e4c3c45.npz"
+    },
+    "sampling_gap_policy": "full_input_span_contiguous"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "pytorch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "metrics": {
+    "MAE@1": 10.409255091700429,
+    "RMSE@1": 14.733325479044137,
+    "MAE@2": 8.900353002279967,
+    "RMSE@2": 13.765779368517704,
+    "MAE@3": 8.559842401087385,
+    "RMSE@3": 13.720712562649322,
+    "MAE@4": 8.453500011299754,
+    "RMSE@4": 13.770756120415538,
+    "MAE@5": 8.433374269034239,
+    "RMSE@5": 13.846555623744004,
+    "MAE@6": 8.44663751427482,
+    "RMSE@6": 13.921418351552498,
+    "MAE@7": 8.462785104160329,
+    "RMSE@7": 13.979573138245161,
+    "MAE@8": 8.476278033759797,
+    "RMSE@8": 14.022569289950543,
+    "MAE@9": 8.489500375345818,
+    "RMSE@9": 14.056215756879086,
+    "MAE@10": 8.503789441654776,
+    "RMSE@10": 14.084416305374468,
+    "MAE@11": 8.514006697179083,
+    "RMSE@11": 14.10619423562899,
+    "MAE@12": 8.519983067250543,
+    "RMSE@12": 14.121283418328234,
+    "loss": 8.68061099926361
+  },
+  "prediction_shape": [
+    393,
+    12,
+    207,
+    1
+  ],
+  "independent_raw_mae": 8.680611078212328,
+  "per_horizon_metrics_independent": true,
+  "independent_evaluate_predictions_identical": true,
+  "paper_accuracy_claimed": false,
+  "content_hashing": false,
+  "final_delivery_code_commit": "cb81bbc35ffccfc4d9b02e92aa8a38638d50af5b",
+  "later_change_coverage": "Recorded source_commit remains the actual execution revision. The only later code change is TGCNCell.graph_project in runtime_baselines.py; none of this audit's GRU/RNN/DeepTTE/LINE/HMMM/PDFormer/STGNCDE scenarios uses TGCN. Current full CPU2256 and CUDA five-model validation separately cover the changed model."
+}

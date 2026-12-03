@@ -4,7 +4,7 @@
 
 阶段一、二的 184 项记录保留为历史基线。阶段三修复预测输入和目标时间轴，阶段四接入五类任务代表组合及统一调参。当前范围、依赖与验证级别见 [模型迁移表](models_zh.md)，新增实施记录见 [阶段三、四记录](phases34_execution_zh.md) 和 [验收报告](phases34_acceptance_zh.md)。
 
-当前正在继续完成剩余模型迁移与主线缺口，最新提交、修复说明和验收范围见 [主线剩余问题执行记录](remaining-work_execution_zh.md)。历史阶段验收通过不等同于全模型迁移完成；当前支持范围以迁移 CSV 为准。
+全部未延期实际模型已完成迁移；当前 89 个入口对应 91 条任务—模型记录，余下七个延期 Common 和两个模板明确排除。最新提交和修复说明见 [主线执行记录](remaining-work_execution_zh.md)，整份方案逐项证据见 [最终交付验收](final_acceptance_zh.md)。历史阶段记录保留其当时的测试数量。
 
 STGNCDE 已接入完整双向量场、自然三次样条与真实 torchdiffeq 求解；用 `--model STGNCDE` 生成 stgncde.json。默认伴随 RK4 保留并支持控制输入梯度，时间按实际历史长度、AMP 积分用 FP32；无需 .rel。训练、评估及续训都需要 ode 可选组，数学、梯度模式与短跑边界见 [STGNCDE 说明](stgncde_zh.md)。
 
@@ -77,7 +77,7 @@ DMSTGCN 示例用 `--model DMSTGCN` 生成，对 dmstgcn.json 使用同样的生
 从源码根目录运行，数据、缓存和输出都可放在仓库外：
 
 ```powershell
-python -m pip install -e '.[dev]'
+python -m pip install -e .
 python tools/make_runtime_fixture.py --directory ../runtime-demo
 python run_model.py train --config ../runtime-demo/gru.json --set runtime.exp_id=gru-training
 python run_model.py evaluate --config ../runtime-demo/gru.json --checkpoint ../runtime-demo/runs/gru-training/checkpoints/best.pt --set runtime.exp_id=gru-evaluation
@@ -185,6 +185,6 @@ python run_hyper.py --config ../runtime-demo/gru.json --space space.json --algor
 
 完整结果见 [阶段五验收](phase5_acceptance_zh.md) 与 [执行/Commit 映射](phase5_execution_zh.md)。旧扁平配置保存在 reference/config 作为未安装的历史参考，不能传给新入口；旧 registry/Executor/Batch 和检查点迁移命令已删除。当前只接受 best.pt / last.pt，完整状态只能用于续训，纯权重用于独立评估。
 
-独立 CPU 环境在实际只读源码/数据副本上通过全部 148 项测试及仓库外训练/评估/续训。另在 RTX 5060 上验证 GRU、STGCN、DCRNN 的 CUDA 生命周期，含 GRU AMP 续训对照；不据此认证所有模型组合或 MPS。
+历史阶段五的只读测试为 148 项。当前独立新 CPU 环境完整回归为 **2256 项通过**；67 个公开模型配置完成 264 条实际命令。系统只读源码与七份数据副本上，五类任务加 PDFormer/STGNCDE 的训练/独立评估/续训已通过，权限已恢复。RTX 5060 上 GRU、STGCN、DCRNN、TGCN、STGNCDE 均完成 Float16 AMP 和完整精确续训；不据此认证全模型精度/性能或 MPS。
 
-需要复验时，源码安装 dev/transformer 后运行 `python tools/validate_readonly_runtime.py --directory <新的仓库外临时目录> --report <报告路径>`。它只对生成的副本临时设置权限，实际写入探针必须被拒绝；在会屏蔽 ACL 的沙箱中应使用允许设置临时副本权限的执行环境。它不改动原仓库、原始数据的权限。GPU 验证使用 `tools/validate_cuda_runtime.py`，需要实际可用的 CUDA PyTorch，不会回退 CPU。
+完整测试需要安装 `python -m pip install -e '.[dev,dtw,embeddings,ode,statistics,transformer,multispans,wavelet,pdformer]'`，再运行 `python -m pytest -q`；普通 GRU 不需要这些可选后端。只读测试可用 `python tools/validate_readonly_runtime.py --directory <新的仓库外临时目录> --report <报告路径>`，它执行完整测试和 GRU 生命周期，只修改生成副本的临时权限，写入探针必须实际被拒绝，原仓库/原数据权限不变。`tools/validate_cuda_runtime.py` 是早期代表 GPU 检查工具；本轮扩大到五个模型和完整 AMP 状态对照的实际命令、版本及范围保存在 [最终验收报告](final_acceptance_zh.md)，没有回退 CPU。

@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "source": "D:\\LibCity 2.0\\LibCity-modernization",
+  "source_commit": "73a71ee870f526d93457f5f247271a1fbcdee589",
+  "directory": "D:\\LibCity 2.0\\.runtime-tests\\final-search-apn68tc3",
+  "commands": [
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+        "--directory",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-search-apn68tc3\\example",
+        "--model",
+        "GRU"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-search-apn68tc3",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-search-apn68tc3\\fixture.log"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\LibCity-modernization\\run_hyper.py",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-search-apn68tc3\\example\\gru.json",
+        "--space",
+        "D:\\LibCity 2.0\\LibCity-modernization\\hyper_example.json",
+        "--algorithm",
+        "grid",
+        "--max-trials",
+        "4"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-search-apn68tc3",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-search-apn68tc3\\search.log"
+    }
+  ],
+  "search_report": "D:\\LibCity 2.0\\.runtime-tests\\final-search-apn68tc3\\example\\runs\\search-ebaf597f3ea2\\search.json",
+  "published_space": "hyper_example.json",
+  "trial_count": 4,
+  "test_evaluations": 1,
+  "no_trial_test_artifacts": true,
+  "separate_trial_configs_checkpoints_and_directories": true,
+  "best_by_validation_only": true,
+  "search": {
+    "algorithm": "grid",
+    "seed": 17,
+    "direction": "min",
+    "monitor": "val_loss",
+    "test_evaluations": 1,
+    "trials": [
+      {
+        "index": 0,
+        "parameters": {
+          "training.optimizer.lr": 0.001,
+          "model.params.hidden_size": 8
+        },
+        "status": "complete",
+        "validation_score": 0.9908915162086487,
+        "resolved_config": "D:\\LibCity 2.0\\.runtime-tests\\final-search-apn68tc3\\example\\runs\\search-ebaf597f3ea2\\trials\\trial-000\\resolved_config.json",
+        "checkpoint": "D:\\LibCity 2.0\\.runtime-tests\\final-search-apn68tc3\\example\\runs\\search-ebaf597f3ea2\\trials\\trial-000\\checkpoints\\best.pt"
+      },
+      {
+        "index": 1,
+        "parameters": {
+          "training.optimizer.lr": 0.001,
+          "model.params.hidden_size": 16
+        },
+        "status": "complete",
+        "validation_score": 1.0206156969070435,
+        "resolved_config": "D:\\LibCity 2.0\\.runtime-tests\\final-search-apn68tc3\\example\\runs\\search-ebaf597f3ea2\\trials\\trial-001\\resolved_config.json",
+        "checkpoint": "D:\\LibCity 2.0\\.runtime-tests\\final-search-apn68tc3\\example\\runs\\search-ebaf597f3ea2\\trials\\trial-001\\checkpoints\\best.pt"
+      },
+      {
+        "index": 2,
+        "parameters": {
+          "training.optimizer.lr": 0.002,
+          "model.params.hidden_size": 8
+        },
+        "status": "complete",
+        "validation_score": 0.9643598198890686,
+        "resolved_config": "D:\\LibCity 2.0\\.runtime-tests\\final-search-apn68tc3\\example\\runs\\search-ebaf597f3ea2\\trials\\trial-002\\resolved_config.json",
+        "checkpoint": "D:\\LibCity 2.0\\.runtime-tests\\final-search-apn68tc3\\example\\runs\\search-ebaf597f3ea2\\trials\\trial-002\\checkpoints\\best.pt"
+      },
+      {
+        "index": 3,
+        "parameters": {
+          "training.optimizer.lr": 0.002,
+          "model.params.hidden_size": 16
+        },
+        "status": "complete",
+        "validation_score": 0.9587206244468689,
+        "resolved_config": "D:\\LibCity 2.0\\.runtime-tests\\final-search-apn68tc3\\example\\runs\\search-ebaf597f3ea2\\trials\\trial-003\\resolved_config.json",
+        "checkpoint": "D:\\LibCity 2.0\\.runtime-tests\\final-search-apn68tc3\\example\\runs\\search-ebaf597f3ea2\\trials\\trial-003\\checkpoints\\best.pt"
+      }
+    ],
+    "best_trial": 3,
+    "best_validation": 0.9587206244468689,
+    "test_metrics": {
+      "MAE@1": 0.7449681670577438,
+      "RMSE@1": 0.9333824767746792,
+      "MAE@2": 0.7797335871943721,
+      "RMSE@2": 0.9924173376690391,
+      "loss": 0.762350857257843
+    }
+  },
+  "content_hashing": false,
+  "final_delivery_code_commit": "cb81bbc35ffccfc4d9b02e92aa8a38638d50af5b",
+  "later_change_coverage": "Recorded source_commit remains the actual execution revision. The only later code change is TGCNCell.graph_project in runtime_baselines.py; none of this audit's GRU/RNN/DeepTTE/LINE/HMMM/PDFormer/STGNCDE scenarios uses TGCN. Current full CPU2256 and CUDA five-model validation separately cover the changed model."
+}

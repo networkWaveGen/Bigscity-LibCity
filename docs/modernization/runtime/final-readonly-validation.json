@@ -1,0 +1,596 @@
+{
+  "passed": true,
+  "source": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source",
+  "original_source": "D:\\LibCity 2.0\\LibCity-modernization",
+  "source_commit": "73a71ee870f526d93457f5f247271a1fbcdee589",
+  "directory": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy",
+  "python": "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+  "data_roots": [
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\GRU\\data",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\RNN\\data",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\DeepTTE\\data",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\LINE\\data",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\HMMM\\data",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\PDFormer\\data",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\STGNCDE\\data"
+  ],
+  "examples": [
+    {
+      "model": "GRU",
+      "config": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\GRU\\gru.json"
+    },
+    {
+      "model": "RNN",
+      "config": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\RNN\\rnn.json"
+    },
+    {
+      "model": "DeepTTE",
+      "config": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\DeepTTE\\deeptte.json"
+    },
+    {
+      "model": "LINE",
+      "config": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\LINE\\line.json"
+    },
+    {
+      "model": "HMMM",
+      "config": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\HMMM\\hmmm.json"
+    },
+    {
+      "model": "PDFormer",
+      "config": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\PDFormer\\pdformer.json"
+    },
+    {
+      "model": "STGNCDE",
+      "config": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\STGNCDE\\stgncde.json"
+    }
+  ],
+  "preparation": [
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\tools\\make_runtime_fixture.py",
+        "--directory",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\GRU",
+        "--model",
+        "GRU"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\prepare-GRU.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\tools\\make_runtime_fixture.py",
+        "--directory",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\RNN",
+        "--task",
+        "traj_loc_pred"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\prepare-RNN.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\tools\\make_runtime_fixture.py",
+        "--directory",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\DeepTTE",
+        "--task",
+        "eta"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\prepare-DeepTTE.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\tools\\make_runtime_fixture.py",
+        "--directory",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\LINE",
+        "--task",
+        "road_representation"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\prepare-LINE.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\tools\\make_runtime_fixture.py",
+        "--directory",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\HMMM",
+        "--task",
+        "map_matching"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\prepare-HMMM.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\tools\\make_runtime_fixture.py",
+        "--directory",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\PDFormer",
+        "--model",
+        "PDFormer"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\prepare-PDFormer.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\tools\\make_runtime_fixture.py",
+        "--directory",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\STGNCDE",
+        "--model",
+        "STGNCDE"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\prepare-STGNCDE.txt"
+    }
+  ],
+  "content_hashing": false,
+  "write_probes_denied": [
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\write-probe",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\GRU\\data\\write-probe",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\GRU\\data\\Tiny\\config.json",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\RNN\\data\\write-probe",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\RNN\\data\\TaskTiny\\config.json",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\DeepTTE\\data\\write-probe",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\DeepTTE\\data\\TaskTiny\\config.json",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\LINE\\data\\write-probe",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\LINE\\data\\TaskTiny\\config.json",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\HMMM\\data\\write-probe",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\HMMM\\data\\RoadTiny\\config.json",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\PDFormer\\data\\write-probe",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\PDFormer\\data\\PatternTiny\\config.json",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\STGNCDE\\data\\write-probe",
+    "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\STGNCDE\\data\\CDETiny\\config.json"
+  ],
+  "actual_import": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\libcity\\__init__.py",
+  "commands": [
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "-c",
+        "import libcity;print(libcity.__file__)"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\import-source.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\GRU\\gru.json",
+        "--set",
+        "runtime.exp_id=train"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\GRU-train.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+        "evaluate",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\GRU\\gru.json",
+        "--checkpoint",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\GRU\\runs\\train\\checkpoints\\best.pt",
+        "--set",
+        "runtime.exp_id=evaluated"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\GRU-evaluate.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\GRU\\gru.json",
+        "--resume",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\GRU\\runs\\train\\checkpoints\\last.pt",
+        "--set",
+        "training.epochs=3",
+        "--set",
+        "runtime.exp_id=resumed"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\GRU-resume.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\RNN\\rnn.json",
+        "--set",
+        "runtime.exp_id=train"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\RNN-train.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+        "evaluate",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\RNN\\rnn.json",
+        "--checkpoint",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\RNN\\runs\\train\\checkpoints\\best.pt",
+        "--set",
+        "runtime.exp_id=evaluated"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\RNN-evaluate.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\RNN\\rnn.json",
+        "--resume",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\RNN\\runs\\train\\checkpoints\\last.pt",
+        "--set",
+        "training.epochs=3",
+        "--set",
+        "runtime.exp_id=resumed"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\RNN-resume.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\DeepTTE\\deeptte.json",
+        "--set",
+        "runtime.exp_id=train"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\DeepTTE-train.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+        "evaluate",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\DeepTTE\\deeptte.json",
+        "--checkpoint",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\DeepTTE\\runs\\train\\checkpoints\\best.pt",
+        "--set",
+        "runtime.exp_id=evaluated"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\DeepTTE-evaluate.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\DeepTTE\\deeptte.json",
+        "--resume",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\DeepTTE\\runs\\train\\checkpoints\\last.pt",
+        "--set",
+        "training.epochs=3",
+        "--set",
+        "runtime.exp_id=resumed"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\DeepTTE-resume.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\LINE\\line.json",
+        "--set",
+        "runtime.exp_id=train"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\LINE-train.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+        "evaluate",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\LINE\\line.json",
+        "--checkpoint",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\LINE\\runs\\train\\checkpoints\\best.pt",
+        "--set",
+        "runtime.exp_id=evaluated"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\LINE-evaluate.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\LINE\\line.json",
+        "--resume",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\LINE\\runs\\train\\checkpoints\\last.pt",
+        "--set",
+        "training.epochs=3",
+        "--set",
+        "runtime.exp_id=resumed"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\LINE-resume.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+        "evaluate",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\HMMM\\hmmm.json",
+        "--set",
+        "runtime.exp_id=direct"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\HMMM-evaluate.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\PDFormer\\pdformer.json",
+        "--set",
+        "runtime.exp_id=train"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\PDFormer-train.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+        "evaluate",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\PDFormer\\pdformer.json",
+        "--checkpoint",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\PDFormer\\runs\\train\\checkpoints\\best.pt",
+        "--set",
+        "runtime.exp_id=evaluated"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\PDFormer-evaluate.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\PDFormer\\pdformer.json",
+        "--resume",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\PDFormer\\runs\\train\\checkpoints\\last.pt",
+        "--set",
+        "training.epochs=3",
+        "--set",
+        "runtime.exp_id=resumed"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\PDFormer-resume.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\STGNCDE\\stgncde.json",
+        "--set",
+        "runtime.exp_id=train"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\STGNCDE-train.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+        "evaluate",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\STGNCDE\\stgncde.json",
+        "--checkpoint",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\STGNCDE\\runs\\train\\checkpoints\\best.pt",
+        "--set",
+        "runtime.exp_id=evaluated"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\STGNCDE-evaluate.txt"
+    },
+    {
+      "arguments": [
+        "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+        "-B",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\source\\run_model.py",
+        "train",
+        "--config",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\STGNCDE\\stgncde.json",
+        "--resume",
+        "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\STGNCDE\\runs\\train\\checkpoints\\last.pt",
+        "--set",
+        "training.epochs=3",
+        "--set",
+        "runtime.exp_id=resumed"
+      ],
+      "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\work",
+      "exit_code": 0,
+      "log": "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\logs\\STGNCDE-resume.txt"
+    }
+  ],
+  "results": [
+    {
+      "model": "GRU",
+      "passed": true,
+      "metrics": {
+        "MAE@1": 0.814822550173159,
+        "RMSE@1": 1.0454472579851217,
+        "MAE@2": 0.8494176158198604,
+        "RMSE@2": 1.0860088273508313,
+        "loss": 0.8321201205253601
+      },
+      "train_evaluate_identical": true,
+      "resume_completed": true
+    },
+    {
+      "model": "RNN",
+      "passed": true,
+      "metrics": {
+        "Recall@1": 0.9285714285714286,
+        "Recall@5": 1.0,
+        "Recall@10": 1.0,
+        "MRR@10": 0.9428571292332241,
+        "loss": 1.6446988582611084
+      },
+      "train_evaluate_identical": true,
+      "resume_completed": true
+    },
+    {
+      "model": "DeepTTE",
+      "passed": true,
+      "metrics": {
+        "MAE": 81.78399658203125,
+        "RMSE": 99.43593352413839,
+        "MAPE": 0.29447158636593207,
+        "loss": 81.78399658203125
+      },
+      "train_evaluate_identical": true,
+      "resume_completed": true
+    },
+    {
+      "model": "LINE",
+      "passed": true,
+      "metrics": {
+        "loss": 2.8032233715057373,
+        "accuracy": 0.3333333333333333
+      },
+      "train_evaluate_identical": true,
+      "resume_completed": true
+    },
+    {
+      "model": "HMMM",
+      "passed": true,
+      "metrics": {
+        "RMF": 0.0,
+        "AN": 1.0,
+        "AL": 1.0
+      }
+    },
+    {
+      "model": "PDFormer",
+      "passed": true,
+      "metrics": {
+        "MAE@1": 8.035410463809967,
+        "RMSE@1": 8.562088208468793,
+        "MAE@2": 7.991815702481703,
+        "RMSE@2": 8.497513546411307,
+        "MAE@3": 8.217815718867563,
+        "RMSE@3": 8.696420691920428,
+        "loss": 8.08168014613065
+      },
+      "train_evaluate_identical": true,
+      "resume_completed": true
+    },
+    {
+      "model": "STGNCDE",
+      "passed": true,
+      "metrics": {
+        "MAE@1": 65.29644709825516,
+        "RMSE@1": 87.0141479478435,
+        "MAE@2": 120.65247129852122,
+        "RMSE@2": 132.4548989047273,
+        "MAE@3": 77.4358024597168,
+        "RMSE@3": 83.3383569825873,
+        "loss": 87.79490939053622
+      },
+      "train_evaluate_identical": true,
+      "resume_completed": true
+    }
+  ],
+  "scope": "OS-enforced readonly tracked source and all seven raw-data roots; independent writable cache/output; absolute source CLIs outside checkout across five tasks and the two final complex models. No full readonly pytest claim.",
+  "permissions_restored": true,
+  "enforcement": "Native Windows current-user inherited deny Write/Delete on temporary copies only",
+  "restored_existing_file_write_probes_passed": true,
+  "final_delivery_code_commit": "cb81bbc35ffccfc4d9b02e92aa8a38638d50af5b",
+  "later_change_coverage": "Recorded source_commit remains the actual execution revision. The only later code change is TGCNCell.graph_project in runtime_baselines.py; none of this audit's GRU/RNN/DeepTTE/LINE/HMMM/PDFormer/STGNCDE scenarios uses TGCN. Current full CPU2256 and CUDA five-model validation separately cover the changed model."
+}

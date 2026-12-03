@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "scope": "DCRNN sparse AMP fix only; final clean full regression follows after this correction",
+  "new_tests": 7,
+  "targeted_tests": {
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "results_file": "D:\\LibCity 2.0\\.runtime-tests\\dcrnn-precision-2-results.xml",
+  "independent_dense_node_formula_and_all_gradients": true,
+  "float64_preserved": true,
+  "fp16_and_bfloat16_inputs": true,
+  "autocast_sparse_kernel_dtype_guard": true,
+  "cuda": {
+    "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "torch": "2.10.0+cu128",
+    "python": "3.11.1",
+    "amp": "float16",
+    "epochs": 13,
+    "optimizer_steps": 20,
+    "full_resume_state_identical": true,
+    "working_tree_fix": "Validated corrected sparse precision block on worktree based on ede2561 before commit79; final postcommit hardware report follows"
+  },
+  "cases": [
+    "test_double_precision_sparse_diffusion_and_all_gradients_match_dense_node_formula[0]",
+    "test_double_precision_sparse_diffusion_and_all_gradients_match_dense_node_formula[1]",
+    "test_double_precision_sparse_diffusion_and_all_gradients_match_dense_node_formula[2]",
+    "test_amp_sparse_kernels_receive_only_float32_with_autocast_disabled[1-dtype0]",
+    "test_amp_sparse_kernels_receive_only_float32_with_autocast_disabled[1-dtype1]",
+    "test_amp_sparse_kernels_receive_only_float32_with_autocast_disabled[2-dtype0]",
+    "test_amp_sparse_kernels_receive_only_float32_with_autocast_disabled[2-dtype1]",
+    "test_forward_loss_and_short_updates_match_legacy_computation[STGCN]",
+    "test_forward_loss_and_short_updates_match_legacy_computation[DCRNN]",
+    "test_forward_loss_and_short_updates_match_legacy_computation[Trafformer]",
+    "test_dcrnn_curriculum_resume_retains_progress_rng_and_next_updates",
+    "test_trafformer_unequal_horizon_flushes_short_accumulation_group",
+    "test_graph_models_use_shared_experiment_entry_and_inference_weights[STGCN]",
+    "test_graph_models_use_shared_experiment_entry_and_inference_weights[DCRNN]",
+    "test_graph_models_use_shared_experiment_entry_and_inference_weights[Trafformer]"
+  ],
+  "content_hashing": false
+}

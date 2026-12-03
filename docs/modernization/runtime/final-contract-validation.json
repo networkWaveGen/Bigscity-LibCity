@@ -1,0 +1,825 @@
+{
+  "passed": true,
+  "source_commit": "cb81bbc35ffccfc4d9b02e92aa8a38638d50af5b",
+  "registered_factories": 89,
+  "factory_types": {
+    "STGNCDE": "type",
+    "PDFormer": "type",
+    "STWave": "type",
+    "MultiSPANS": "type",
+    "DSTAGNN": "type",
+    "FOGS": "type",
+    "STTSNet": "type",
+    "STGODE": "type",
+    "STAGGCN": "type",
+    "DMVSTNet": "type",
+    "GMAN": "type",
+    "SSTBAN": "type",
+    "D2STGNN": "type",
+    "STMGAT": "type",
+    "HIEST": "type",
+    "ESG": "type",
+    "STDN": "type",
+    "GSNet": "type",
+    "DSAN": "type",
+    "CSTN": "type",
+    "GEML": "type",
+    "DMSTGCN": "type",
+    "CCRNN": "type",
+    "RGSL": "type",
+    "GTS": "type",
+    "HGCN": "type",
+    "DGCN": "type",
+    "STPGCN": "type",
+    "STSGCN": "type",
+    "ResLSTM": "type",
+    "DKFN": "type",
+    "CONVGCN": "type",
+    "MultiSTGCnet": "type",
+    "STResNet": "type",
+    "ACFM": "type",
+    "GeomGCN": "type",
+    "Node2Vec": "function",
+    "DeepWalk": "function",
+    "TTPNet": "type",
+    "GeoSAN": "type",
+    "LSTPM": "type",
+    "CARA": "type",
+    "STAN": "type",
+    "SERM": "type",
+    "ATSTLSTM": "type",
+    "HSTLSTM": "type",
+    "STRNN": "type",
+    "DeepMove": "type",
+    "STG2Seq": "type",
+    "TimeMixer": "type",
+    "STTN": "type",
+    "STNN": "type",
+    "TGCLSTM": "type",
+    "ToGCN": "type",
+    "SimST": "type",
+    "TESTAM": "type",
+    "MegaCRN": "type",
+    "ASTGCN": "type",
+    "MSTGCN": "type",
+    "ChebConv": "type",
+    "GAT": "type",
+    "FPMC": "type",
+    "STMatching": "function",
+    "IVMM": "function",
+    "STID": "type",
+    "STAEformer": "type",
+    "FreTS": "type",
+    "STNorm": "type",
+    "ATDM": "type",
+    "AutoEncoder": "type",
+    "AGCRN": "type",
+    "TGCN": "type",
+    "TrafficRNN": "type",
+    "TrafficLSTM": "type",
+    "Seq2Seq": "type",
+    "CRANN": "type",
+    "FNN": "type",
+    "GWNET": "type",
+    "STSSL": "type",
+    "RNN": "type",
+    "DeepTTE": "type",
+    "LINE": "type",
+    "GRU": "type",
+    "STGCN": "type",
+    "DCRNN": "type",
+    "Trafformer": "type",
+    "ASTGNN": "type",
+    "MTGNN": "type",
+    "HMMM": "function"
+  },
+  "all_presets_resolved": true,
+  "neural_owned_forbidden_attributes": [],
+  "default_benchmark_preset_overrides": [],
+  "task_protocol_defaults_used": true,
+  "baseline_6ddc6ee_is_ancestor": true,
+  "active_checkpoint_load_sites": 2,
+  "all_active_loads_weights_only": true,
+  "content_hashing": false,
+  "inventory": {
+    "total": 100,
+    "migrated": 91,
+    "pending": 9,
+    "runtime_entries": 89,
+    "neural": 84,
+    "external": 2,
+    "direct": 3
+  },
+  "inventory_matches_generator": true,
+  "excluded_rows": [
+    {
+      "model": "TemplateTLP",
+      "reason": "developer_template; not a trainable model"
+    },
+    {
+      "model": "TemplateTSP",
+      "reason": "developer_template; not a trainable model"
+    },
+    {
+      "model": "STResNetCommon",
+      "reason": "Common consolidation deferred by plan section 8; migrate only with explicit CPT/window protocol"
+    },
+    {
+      "model": "ACFMCommon",
+      "reason": "Common consolidation deferred by plan section 8; migrate only with explicit CPT/window protocol"
+    },
+    {
+      "model": "ASTGCNCommon",
+      "reason": "Common consolidation deferred by plan section 8; migrate only with explicit CPT/window protocol"
+    },
+    {
+      "model": "MSTGCNCommon",
+      "reason": "Common consolidation deferred by plan section 8; migrate only with explicit CPT/window protocol"
+    },
+    {
+      "model": "CONVGCNCommon",
+      "reason": "Common consolidation deferred by plan section 8; migrate only with explicit CPT/window protocol"
+    },
+    {
+      "model": "MultiSTGCnetCommon",
+      "reason": "Common consolidation deferred by plan section 8; migrate only with explicit CPT/window protocol"
+    },
+    {
+      "model": "ASTGNNCommon",
+      "reason": "Common consolidation deferred by plan section 8; migrate only with explicit CPT/window protocol"
+    }
+  ],
+  "retired_execution_paths_absent": [
+    "libcity/config/config_parser.py",
+    "libcity/data/batch.py",
+    "libcity/registry.py",
+    "libcity/executor/traffic_state_executor.py",
+    "libcity/pipeline/tuning.py",
+    "libcity/pipeline/pipeline.py"
+  ],
+  "no_old_executor_subclasses": true,
+  "fixed_gru_baseline_present": true,
+  "standalone_model_factories": [
+    {
+      "name": "STGNCDE",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_stgncde:STGNCDE",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_stgncde.py"
+    },
+    {
+      "name": "PDFormer",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_pdformer:PDFormer",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_pdformer.py"
+    },
+    {
+      "name": "STWave",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_stwave:STWave",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_stwave.py"
+    },
+    {
+      "name": "MultiSPANS",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_multispans:MultiSPANS",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_multispans.py"
+    },
+    {
+      "name": "DSTAGNN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_dstagnn:DSTAGNN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_dstagnn.py"
+    },
+    {
+      "name": "FOGS",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_fogs:FOGS",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_fogs.py"
+    },
+    {
+      "name": "STTSNet",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_sttsnet:STTSNet",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_sttsnet.py"
+    },
+    {
+      "name": "STGODE",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_stgode:STGODE",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_stgode.py"
+    },
+    {
+      "name": "STAGGCN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_staggcn:STAGGCN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_staggcn.py"
+    },
+    {
+      "name": "DMVSTNet",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_demand_prediction.runtime_dmvstnet:DMVSTNet",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_demand_prediction\\runtime_dmvstnet.py"
+    },
+    {
+      "name": "GMAN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_gman:GMAN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_gman.py"
+    },
+    {
+      "name": "SSTBAN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_sstban:SSTBAN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_sstban.py"
+    },
+    {
+      "name": "D2STGNN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_d2stgnn:D2STGNN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_d2stgnn.py"
+    },
+    {
+      "name": "STMGAT",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_stmgat:STMGAT",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_stmgat.py"
+    },
+    {
+      "name": "HIEST",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_hiest:HIEST",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_hiest.py"
+    },
+    {
+      "name": "ESG",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_esg:ESG",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_esg.py"
+    },
+    {
+      "name": "STDN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_stdn:STDN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_stdn.py"
+    },
+    {
+      "name": "GSNet",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_accident_prediction.runtime_gsnet:GSNet",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_accident_prediction\\runtime_gsnet.py"
+    },
+    {
+      "name": "DSAN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_dsan:DSAN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_dsan.py"
+    },
+    {
+      "name": "CSTN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_od_prediction.runtime_cstn:CSTN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_od_prediction\\runtime_cstn.py"
+    },
+    {
+      "name": "GEML",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_od_prediction.runtime_geml:GEML",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_od_prediction\\runtime_geml.py"
+    },
+    {
+      "name": "DMSTGCN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_dmstgcn:DMSTGCN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_dmstgcn.py"
+    },
+    {
+      "name": "CCRNN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_demand_prediction.runtime_ccrnn:CCRNN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_demand_prediction\\runtime_ccrnn.py"
+    },
+    {
+      "name": "RGSL",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_rgsl:RGSL",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_rgsl.py"
+    },
+    {
+      "name": "GTS",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_gts:GTS",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_gts.py"
+    },
+    {
+      "name": "HGCN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_hgcn:HGCN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_hgcn.py"
+    },
+    {
+      "name": "DGCN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_dgcn:DGCN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_dgcn.py"
+    },
+    {
+      "name": "STPGCN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_stpgcn:STPGCN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_stpgcn.py"
+    },
+    {
+      "name": "STSGCN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_stsgcn:STSGCN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_stsgcn.py"
+    },
+    {
+      "name": "ResLSTM",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_reslstm:ResLSTM",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_reslstm.py"
+    },
+    {
+      "name": "DKFN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_dkfn:DKFN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_dkfn.py"
+    },
+    {
+      "name": "CONVGCN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_periodic:CONVGCN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_periodic.py"
+    },
+    {
+      "name": "MultiSTGCnet",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_periodic:MultiSTGCnet",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_periodic.py"
+    },
+    {
+      "name": "STResNet",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_grid:STResNet",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_grid.py"
+    },
+    {
+      "name": "ACFM",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_grid:ACFM",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_grid.py"
+    },
+    {
+      "name": "GeomGCN",
+      "task": "road_representation",
+      "kind": "neural",
+      "factory": "libcity.model.road_representation.runtime_geomgcn:GeomGCN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\road_representation\\runtime_geomgcn.py"
+    },
+    {
+      "name": "Node2Vec",
+      "task": "road_representation",
+      "kind": "external",
+      "factory": "libcity.model.road_representation.runtime_walk:create_node2vec",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\road_representation\\runtime_walk.py"
+    },
+    {
+      "name": "DeepWalk",
+      "task": "road_representation",
+      "kind": "external",
+      "factory": "libcity.model.road_representation.runtime_walk:create_deepwalk",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\road_representation\\runtime_walk.py"
+    },
+    {
+      "name": "TTPNet",
+      "task": "eta",
+      "kind": "neural",
+      "factory": "libcity.model.eta.runtime_ttpnet:TTPNet",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\eta\\runtime_ttpnet.py"
+    },
+    {
+      "name": "GeoSAN",
+      "task": "traj_loc_pred",
+      "kind": "neural",
+      "factory": "libcity.model.trajectory_loc_prediction.runtime_geosan:GeoSAN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\trajectory_loc_prediction\\runtime_geosan.py"
+    },
+    {
+      "name": "LSTPM",
+      "task": "traj_loc_pred",
+      "kind": "neural",
+      "factory": "libcity.model.trajectory_loc_prediction.runtime_lstpm:LSTPM",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\trajectory_loc_prediction\\runtime_lstpm.py"
+    },
+    {
+      "name": "CARA",
+      "task": "traj_loc_pred",
+      "kind": "neural",
+      "factory": "libcity.model.trajectory_loc_prediction.runtime_cara:CARA",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\trajectory_loc_prediction\\runtime_cara.py"
+    },
+    {
+      "name": "STAN",
+      "task": "traj_loc_pred",
+      "kind": "neural",
+      "factory": "libcity.model.trajectory_loc_prediction.runtime_stan:STAN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\trajectory_loc_prediction\\runtime_stan.py"
+    },
+    {
+      "name": "SERM",
+      "task": "traj_loc_pred",
+      "kind": "neural",
+      "factory": "libcity.model.trajectory_loc_prediction.runtime_serm:SERM",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\trajectory_loc_prediction\\runtime_serm.py"
+    },
+    {
+      "name": "ATSTLSTM",
+      "task": "traj_loc_pred",
+      "kind": "neural",
+      "factory": "libcity.model.trajectory_loc_prediction.runtime_atstlstm:ATSTLSTM",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\trajectory_loc_prediction\\runtime_atstlstm.py"
+    },
+    {
+      "name": "HSTLSTM",
+      "task": "traj_loc_pred",
+      "kind": "neural",
+      "factory": "libcity.model.trajectory_loc_prediction.runtime_hstlstm:HSTLSTM",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\trajectory_loc_prediction\\runtime_hstlstm.py"
+    },
+    {
+      "name": "STRNN",
+      "task": "traj_loc_pred",
+      "kind": "neural",
+      "factory": "libcity.model.trajectory_loc_prediction.runtime_strnn:STRNN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\trajectory_loc_prediction\\runtime_strnn.py"
+    },
+    {
+      "name": "DeepMove",
+      "task": "traj_loc_pred",
+      "kind": "neural",
+      "factory": "libcity.model.trajectory_loc_prediction.runtime_deepmove:DeepMove",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\trajectory_loc_prediction\\runtime_deepmove.py"
+    },
+    {
+      "name": "STG2Seq",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_demand_prediction.runtime_stg2seq:STG2Seq",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_demand_prediction\\runtime_stg2seq.py"
+    },
+    {
+      "name": "TimeMixer",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_timemixer:TimeMixer",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_timemixer.py"
+    },
+    {
+      "name": "STTN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_sttn:STTN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_sttn.py"
+    },
+    {
+      "name": "STNN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_stnn:STNN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_stnn.py"
+    },
+    {
+      "name": "TGCLSTM",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_tgclstm:TGCLSTM",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_tgclstm.py"
+    },
+    {
+      "name": "ToGCN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_togcn:ToGCN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_togcn.py"
+    },
+    {
+      "name": "SimST",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_simst:SimST",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_simst.py"
+    },
+    {
+      "name": "TESTAM",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_testam:TESTAM",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_testam.py"
+    },
+    {
+      "name": "MegaCRN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_megacrn:MegaCRN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_megacrn.py"
+    },
+    {
+      "name": "ASTGCN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_multiscale:ASTGCN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_multiscale.py"
+    },
+    {
+      "name": "MSTGCN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_multiscale:MSTGCN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_multiscale.py"
+    },
+    {
+      "name": "ChebConv",
+      "task": "road_representation",
+      "kind": "neural",
+      "factory": "libcity.model.road_representation.runtime_reconstruction:ChebConv",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\road_representation\\runtime_reconstruction.py"
+    },
+    {
+      "name": "GAT",
+      "task": "road_representation",
+      "kind": "neural",
+      "factory": "libcity.model.road_representation.runtime_reconstruction:GAT",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\road_representation\\runtime_reconstruction.py"
+    },
+    {
+      "name": "FPMC",
+      "task": "traj_loc_pred",
+      "kind": "neural",
+      "factory": "libcity.model.trajectory_loc_prediction.runtime_fpmc:FPMC",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\trajectory_loc_prediction\\runtime_fpmc.py"
+    },
+    {
+      "name": "STMatching",
+      "task": "map_matching",
+      "kind": "direct",
+      "factory": "libcity.model.map_matching.runtime_matching:create_stmatching",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\map_matching\\runtime_matching.py"
+    },
+    {
+      "name": "IVMM",
+      "task": "map_matching",
+      "kind": "direct",
+      "factory": "libcity.model.map_matching.runtime_matching:create_ivmm",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\map_matching\\runtime_matching.py"
+    },
+    {
+      "name": "STID",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_identity:STID",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_identity.py"
+    },
+    {
+      "name": "STAEformer",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_identity:STAEformer",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_identity.py"
+    },
+    {
+      "name": "FreTS",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_frets:FreTS",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_frets.py"
+    },
+    {
+      "name": "STNorm",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_stnorm:STNorm",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_stnorm.py"
+    },
+    {
+      "name": "ATDM",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_baselines:ATDM",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_baselines.py"
+    },
+    {
+      "name": "AutoEncoder",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_baselines:AutoEncoder",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_baselines.py"
+    },
+    {
+      "name": "AGCRN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_baselines:AGCRN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_baselines.py"
+    },
+    {
+      "name": "TGCN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_baselines:TGCN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_baselines.py"
+    },
+    {
+      "name": "TrafficRNN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_rnn:AutoregressiveRNN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_rnn.py"
+    },
+    {
+      "name": "TrafficLSTM",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_rnn:AutoregressiveRNN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_rnn.py"
+    },
+    {
+      "name": "Seq2Seq",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_seq2seq:Seq2Seq",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_seq2seq.py"
+    },
+    {
+      "name": "CRANN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_crann:CRANN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_crann.py"
+    },
+    {
+      "name": "FNN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_standard:FNN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_standard.py"
+    },
+    {
+      "name": "GWNET",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_standard:GWNET",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_standard.py"
+    },
+    {
+      "name": "STSSL",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_stssl:STSSL",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_stssl.py"
+    },
+    {
+      "name": "RNN",
+      "task": "traj_loc_pred",
+      "kind": "neural",
+      "factory": "libcity.model.trajectory_loc_prediction.runtime_rnn:RNN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\trajectory_loc_prediction\\runtime_rnn.py"
+    },
+    {
+      "name": "DeepTTE",
+      "task": "eta",
+      "kind": "neural",
+      "factory": "libcity.model.eta.runtime_deeptte:DeepTTE",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\eta\\runtime_deeptte.py"
+    },
+    {
+      "name": "LINE",
+      "task": "road_representation",
+      "kind": "neural",
+      "factory": "libcity.model.road_representation.runtime_line:LINE",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\road_representation\\runtime_line.py"
+    },
+    {
+      "name": "GRU",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_rnn:GRU",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_rnn.py"
+    },
+    {
+      "name": "STGCN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_stgcn:STGCN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_stgcn.py"
+    },
+    {
+      "name": "DCRNN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_dcrnn:DCRNN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_dcrnn.py"
+    },
+    {
+      "name": "Trafformer",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_trafformer:Trafformer",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_trafformer.py"
+    },
+    {
+      "name": "ASTGNN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_flow_prediction.runtime_astgnn:ASTGNN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_flow_prediction\\runtime_astgnn.py"
+    },
+    {
+      "name": "MTGNN",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "factory": "libcity.model.traffic_speed_prediction.runtime_mtgnn:MTGNN",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\traffic_speed_prediction\\runtime_mtgnn.py"
+    },
+    {
+      "name": "HMMM",
+      "task": "map_matching",
+      "kind": "direct",
+      "factory": "libcity.model.map_matching.runtime_hmmm:create_model",
+      "source_file": "D:\\LibCity 2.0\\LibCity-modernization\\libcity\\model\\map_matching\\runtime_hmmm.py"
+    }
+  ],
+  "full_tests": {
+    "tests": 2256,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "evidence": {
+    "clean": "final-clean-validation.json",
+    "cuda": "final-cuda-validation.json",
+    "examples": "final-examples-validation.json",
+    "metr-la": "final-metr-la-validation.json",
+    "readonly": "final-readonly-validation.json",
+    "search": "final-search-validation.json",
+    "minimal": "final-minimal-validation.json"
+  },
+  "scope": "Requirement-by-requirement final acceptance of plan sections1-7; section8 excluded. Actual factory/protocol/inventory checks, full2256 CPU and five-model GPU at commit82. Commit83 updates documentation/evidence only.",
+  "sections_accepted": [
+    "baseline_and_scoped_commits",
+    "layered_JSON_and_paths",
+    "training_components_and_custom_entries",
+    "explicit_label_free_models",
+    "atomic_data_and_target_time_semantics",
+    "five_tasks_and_all_nondeferred_models",
+    "unified_validation_only_search",
+    "safe_checkpoints_and_exact_resume",
+    "clean_CPU_and_minimal_optional_isolation",
+    "all_published_example_commands_and_artifacts",
+    "readonly_source_and_data_absolute_CLIs",
+    "available_CUDA_and_real_data",
+    "retired_old_execution_paths"
+  ],
+  "deferred_section8_text_unchanged": true,
+  "all_mainline_plan_checkboxes_checked": true,
+  "root_plan_copy_updated": true,
+  "current_markdown_local_links_checked": true,
+  "published_example_external_cwd_no_strays": true,
+  "both_root_readmes_aligned": true,
+  "checked_local_link_count": 288
+}
