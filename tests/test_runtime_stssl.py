@@ -1,8 +1,7 @@
 import numpy as np
 import torch
 from libcity.executor.stssl_train import train,dynamic_weights
-from libcity.pipeline.experiment import run_experiment
-from runtime_fixtures import atomic_fixture
+from libcity.testing.fixtures import atomic_fixture
 from runtime_helpers import make_context,tiny_config
 
 
@@ -39,3 +38,14 @@ def test_stssl_dynamic_task_state_next_updates_and_rng_resume(tmp_path):
     assert np.isclose(sum(weights),3.) and weights[0]>weights[1]>weights[2]
 
 
+def test_stssl_prediction_has_no_augmentation_or_labels(tmp_path,monkeypatch):
+    atomic_fixture(tmp_path/'raw',steps=80,nodes=6)
+    context=make_context(configuration(tmp_path,'inspect'))
+    context.model.eval()
+    batch=next(iter(context.bundle.test))
+    before=torch.get_rng_state().clone()
+    first=context.model({'X':batch['X']})
+    torch.testing.assert_close(first,context.model({'X':batch['X']}),rtol=0,atol=0)
+    torch.testing.assert_close(before,torch.get_rng_state(),rtol=0,atol=0)
+    assert 'graph' in context.model.state_dict()
+    context.tracker.close()

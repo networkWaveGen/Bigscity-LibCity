@@ -203,6 +203,12 @@ def test_checkpoint_errors_and_optional_import_isolation(data):
     assert command.returncode == 0, command.stderr
 
 
+def test_best_weights_are_not_resume_state(data):
+    context = make_context(tiny_config(data, epochs=1))
+    train_loop(context)
+    with pytest.raises(ValueError, match='complete last.pt'):
+        context.checkpoints.load_last(context.directory/'checkpoints/best.pt', context)
+    close(context)
 
 
 @pytest.mark.parametrize('direction,monitor,values', [
@@ -290,3 +296,19 @@ def test_clip_is_applied_after_objective_normalization(data):
     close(context)
 
 
+def test_resume_continues_after_source_and_training_settings_change(tmp_path):
+    import pandas as pd
+
+    folder = atomic_fixture(tmp_path/'raw')
+    trained = run_experiment('train', config=tiny_config(tmp_path, 'first', epochs=1))
+    source = folder/'Tiny.dyna'
+    frame = pd.read_csv(source)
+    frame['speed'] += 10
+    frame.to_csv(source, index=False)
+    cfg = tiny_config(tmp_path, 'resumed', epochs=2, batch_size=5, accumulation_steps=2)
+    cfg['data']['scaler'] = dict(name='standard')
+    resumed = run_experiment('train', config=cfg, resume=trained.artifacts['last'])
+    before = torch.load(trained.artifacts['last'])['train_state']
+    after = torch.load(resumed.artifacts['last'])['train_state']
+    assert after['epoch'] == 2
+    assert after['optimizer_steps'] > before['optimizer_steps']

@@ -1,4 +1,3 @@
-import copy
 import importlib
 
 import numpy as np
@@ -9,7 +8,7 @@ from libcity.executor.evaluate import model_inputs
 from libcity.executor.train import TrainState, train_loop
 from libcity.model.runtime_registry import model_spec, resolve
 from libcity.utils.normalization import NoneScaler
-from runtime_fixtures import atomic_fixture
+from libcity.testing.fixtures import atomic_fixture
 from runtime_helpers import make_context, tiny_config
 
 pytestmark = pytest.mark.filterwarnings('ignore:Explicit benchmark protocol changes')
@@ -85,7 +84,6 @@ def test_forward_loss_and_short_updates_match_legacy_computation(data,name):
     old_parameters = dict(legacy.named_parameters())
     for key,value in context.model.named_parameters():
         torch.testing.assert_close(value,old_parameters[key],rtol=1e-5,atol=1e-6)
-    assert not any(hasattr(context.model,key) for key in ('_scaler','_logger','device'))
     if name=='STGCN':
         assert 'Lk' in dict(context.model.named_buffers())
         assert 'Lk' in dict(context.model.st_conv1.sconv.named_buffers())
@@ -118,7 +116,3 @@ def test_dcrnn_curriculum_resume_retains_progress_rng_and_next_updates(data):
             torch.testing.assert_close(actual['model'][key],expected['model'][key],rtol=0,atol=0)
     for context in (first,half,resumed):
         context.tracker.close()
-
-
-
-

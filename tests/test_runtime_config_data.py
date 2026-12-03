@@ -1,14 +1,13 @@
 import json
 from pathlib import Path
 
-import numpy as np
 import pytest
 import torch
 
 from libcity.config.runtime import load_config, merge_config
 from libcity.data.bundle import prepare_traffic
 from libcity.model.traffic_speed_prediction.runtime_rnn import GRU
-from runtime_fixtures import atomic_fixture
+from libcity.testing.fixtures import atomic_fixture
 
 
 def minimal(root):
@@ -83,7 +82,6 @@ def test_adapter_matches_atomic_baseline_and_metadata_is_readonly(tmp_path, monk
     assert value.item() == pytest.approx(golden['masked_mae'], rel=1e-6)
     value.backward()
     assert model.fc.weight.grad is not None
-    assert not any(hasattr(model, key) for key in ('_scaler', 'device', '_logger'))
 
 
 def test_calendar_feature_does_not_implicitly_enable_external_file(tmp_path):

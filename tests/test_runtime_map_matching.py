@@ -8,7 +8,7 @@ import pytest
 from libcity.config.runtime import load_config
 from libcity.data.map_matching_bundle import prepare_map_matching
 from libcity.pipeline.experiment import run_experiment
-from runtime_fixtures import map_fixture
+from libcity.testing.fixtures import map_fixture
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -44,7 +44,7 @@ def test_map_bundle_and_direct_evaluation_without_training_objects(tmp_path,monk
     assert (run/'eval/metrics.csv').exists()
     info=json.loads(result.artifacts['runtime_info'].read_text())
     assert info['split']['test']==2
-    assert info['capabilities']=={'requires_checkpoint':False,'supports_resume':False}
+    assert info['capabilities']=={'requires_checkpoint':False,'supports_resume':False,'supports_validation':False}
 
 
 def test_map_single_metric_and_prediction_switch_remove_stale_export(tmp_path):
@@ -57,8 +57,6 @@ def test_map_single_metric_and_prediction_switch_remove_stale_export(tmp_path):
     assert path.exists()
     result=run_experiment('evaluate',config=config,overrides={'evaluation':{'save_predictions':False}})
     assert 'predictions' not in result.artifacts and not path.exists()
-
-
 
 
 def test_map_cli_matches_python_with_no_checkpoint(tmp_path):

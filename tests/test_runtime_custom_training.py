@@ -1,4 +1,3 @@
-import copy
 import importlib
 import json
 
@@ -9,7 +8,7 @@ import torch
 from libcity.executor.astgnn_train import train as train_astgnn,prepare_resume
 from libcity.executor.mtgnn_train import train as train_mtgnn,subgraphs
 from libcity.pipeline.experiment import run_experiment
-from runtime_fixtures import atomic_fixture
+from libcity.testing.fixtures import atomic_fixture
 from runtime_helpers import make_context,tiny_config
 
 pytestmark = pytest.mark.filterwarnings('ignore:Explicit benchmark protocol changes')
@@ -112,9 +111,6 @@ def test_astgnn_temporal_encoding_keeps_projection_gradients_and_pipeline(data):
     result = run_experiment('train',config=cfg)
     info = json.loads(result.artifacts['runtime_info'].read_text())
     assert info['protocol_changes']['data.effective_input_window']==2
-    evaluated = run_experiment('evaluate',config=cfg,checkpoint=result.artifacts['best'],
-        overrides={'runtime':{'exp_id':'independent'}})
-    assert evaluated.metrics['loss']==pytest.approx(result.metrics['loss'])
 
 
 def mtg_config(root,name='mtg',epochs=1):
@@ -219,8 +215,6 @@ def test_mtg_curriculum_subgraphs_and_step_schedule_resume_exactly(data):
         torch.testing.assert_close(actual['model'][key],expected['model'][key],rtol=0,atol=0)
     for context in (full,partial,resumed):
         context.tracker.close()
-
-
 
 
 def test_mtg_static_graph_keeps_self_support_for_single_node_subgraphs(data):

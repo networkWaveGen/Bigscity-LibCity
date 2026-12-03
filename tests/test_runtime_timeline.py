@@ -10,7 +10,7 @@ from libcity.data.bundle import prepare_traffic
 from libcity.executor.evaluate import ForecastLoss, model_inputs
 from libcity.model.traffic_speed_prediction.runtime_rnn import GRU
 from libcity.data.dataset.dataset_subclass.crann_dataset import CRANNDataset
-from runtime_fixtures import atomic_fixture
+from libcity.testing.fixtures import atomic_fixture
 
 
 def setup(tmp_path, **changes):
@@ -62,6 +62,14 @@ def test_future_inputs_are_explicit_and_never_read_targets_or_future_observation
     poisoned={**batch,'y':torch.full_like(batch['y'],float('nan')),'y_raw':torch.full_like(batch['y_raw'],1e9)}
     torch.testing.assert_close(prediction,model(model_inputs(poisoned,1)))
     assert set(without_labels)=={'X','future_features'}
+    original=prediction[:1].detach()
+    positions=frame.groupby('entity_id',sort=False).cumcount()
+    frame.loc[positions>=60,'congestion']=1e9
+    frame.to_csv(folder/'Tiny.dyna',index=False)
+    changed=next(iter(prepare(cfg).val))
+    # The first validation history is unchanged; unavailable future congestion
+    # cannot alter the prediction even when its actual future values change.
+    torch.testing.assert_close(original,model(model_inputs(changed,1))[:1])
 
 
 def test_known_external_columns_require_explicit_declaration(tmp_path):
