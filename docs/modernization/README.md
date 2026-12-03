@@ -7,6 +7,11 @@ Existing model names continue to work in experiment configuration. Python
 callers should import components from their implementation modules.
 AgentCity is outside this change.
 
+The source CLI now uses `run_model.py train/evaluate --config ...` and layered
+JSON configuration. See the [new runtime guide](runtime/README_zh.md) and
+[phase acceptance record](runtime/execution_zh.md). Historical executor audits
+below describe the retained migration baseline, not the new CLI contract.
+
 The follow-up [runtime fixes](runtime-fixes_zh.md) address evaluation sample
 accounting, checkpoint/mode controls and CPU placement. That work has its own
 70-case validation record; the earlier audit reports below remain archived.
@@ -92,6 +97,11 @@ Changes are committed by topic, without co-author trailers. Syntax and import
 checks run after a coherent batch; forward/backward and training checks are
 collected after the main changes. Model compatibility status distinguishes
 static registration, import, construction and actual execution.
+
+Test shared behavior once at its common entry point. Where a model, dataset, or
+executor overrides that behavior, exercise a representative override with the
+same assertions. The traffic split regression covers both the common dataset
+and CRANN's separate split for temporal, spatial, and external inputs.
 
 Deferred work includes TorchText replacement, tuning-backend replacement,
 AgentCity integration, a new result API, broad path/config redesign, memory

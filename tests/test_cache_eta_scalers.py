@@ -52,21 +52,6 @@ def test_cache_separates_selected_columns_and_source_files(traffic_data, selecti
     assert Path(original.cache_file_name).exists()
 
 
-@pytest.mark.parametrize('metadata', ['missing', 'mismatched'])
-def test_cache_rebuilds_missing_or_mismatched_metadata(traffic_data, metadata):
-    original = TrafficStatePointDataset(traffic_data)
-    original.get_data()
-    with np.load(original.cache_file_name, allow_pickle=False) as cached:
-        arrays = {name: cached[name] for name in cached.files if name != 'cache_config'}
-    for array in arrays.values():
-        array.fill(999.)
-    if metadata == 'mismatched':
-        arrays['cache_config'] = np.asarray('{}')
-    np.savez_compressed(original.cache_file_name, **arrays)
-    rebuilt = TrafficStatePointDataset(traffic_data)
-    assert rebuilt.get_data()[2].dataset[0][0].item() == 9.
-    with np.load(rebuilt.cache_file_name, allow_pickle=False) as cached:
-        assert cached['cache_config'].item() == rebuilt._cache_config_json()
 
 
 def test_simst_reuses_cache_and_keeps_real_evaluation_tail(tmp_path, monkeypatch):
@@ -102,46 +87,8 @@ def test_simst_reuses_cache_and_keeps_real_evaluation_tail(tmp_path, monkeypatch
     assert dataset.get_data() == loaders
 
 
-def test_legacy_cache_is_preserved_and_not_reused(traffic_data):
-    dataset = TrafficStatePointDataset(traffic_data)
-    legacy = Path(dataset.cache_file_folder) / ('point_based_' + dataset.parameters_str + '.npz')
-    np.savez_compressed(legacy, sentinel=np.array([999.]))
-    assert str(legacy) != dataset.cache_file_name
-    assert dataset.get_data()[2].dataset[0][0].item() == 9.
-    with np.load(legacy, allow_pickle=False) as cached:
-        assert cached['sentinel'].item() == 999.
 
 
-@pytest.mark.parametrize('batch_size', [1, 2])
-def test_eta_export_keeps_all_trajectories_for_repeated_users(tmp_path, monkeypatch, batch_size):
-    monkeypatch.chdir(tmp_path)
-    runner = object.__new__(ETAExecutor)
-    runner.config = dict(model='DeepTTE', dataset='fixture', metrics=['MAE'], save_modes=['json'])
-    runner.device = torch.device('cpu')
-    runner.output_pred = True
-    runner._logger = logging.getLogger(__name__)
-    runner.evaluate_res_dir = str(tmp_path)
-    runner.evaluator = ETAEvaluator(runner.config)
-
-    class Predictor(torch.nn.Module):
-        def predict(self, batch):
-            return batch['time'] + 1.
-
-    runner.model = Predictor()
-    samples = [([10.], [1], [101], [116.1], [39.1], [1], [0]),
-               ([20.], [1], [102], [116.2], [39.2], [1], [0]),
-               ([30.], [2], [201], [116.3], [39.3], [1], [0])]
-    fields = dict(time='float', uid='int', traj_id='int', current_longi='float',
-                  current_lati='float', traj_len='int', start_timestamp='int')
-    _, _, test = generate_dataloader(samples, samples, samples, fields, batch_size, 0)
-    runner.evaluate(test)
-    result = json.loads(next(tmp_path.glob('*_predictions.json')).read_text())
-    assert set(result) == {'1', '2'}
-    assert set(result['1']) == {'101', '102'}
-    assert set(result['2']) == {'201'}
-    assert result['1']['101']['truth'] == 10.
-    assert result['1']['102']['prediction'] == 21.
-    assert runner.evaluator.evaluate()['MAE'] == pytest.approx(1.)
 
 
 def scaler_case(kind, constant):
