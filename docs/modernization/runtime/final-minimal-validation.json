@@ -1,8 +1,8 @@
 {
   "passed": true,
   "source": "D:\\LibCity 2.0\\LibCity-modernization",
-  "source_commit": "f77518bcffad77dd20930f8e34076353361d7f98",
-  "directory": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k",
+  "source_commit": "f28a176d24f5afe3012e9ee2ff075bfbde21c42b",
+  "directory": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn",
   "python": "D:\\LibCity 2.0\\.runtime-envs\\runtime-minimal\\Scripts\\python.exe",
   "torch": "2.15.0+cpu",
   "numpy": "2.5.5",
@@ -35,11 +35,11 @@
             "--set",
             "runtime.exp_id=train",
             "--set",
-            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\GRU"
+            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\GRU"
           ],
           "exit_code": 0,
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k",
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\GRU-train.log"
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn",
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\GRU-train.log"
         },
         {
           "arguments": [
@@ -50,15 +50,15 @@
             "--config",
             "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\GRU\\gru.json",
             "--checkpoint",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\GRU\\train\\checkpoints\\best.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\GRU\\train\\checkpoints\\best.pt",
             "--set",
             "runtime.exp_id=evaluated",
             "--set",
-            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\GRU"
+            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\GRU"
           ],
           "exit_code": 0,
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k",
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\GRU-evaluate.log"
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn",
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\GRU-evaluate.log"
         }
       ],
       "passed": true,
@@ -85,11 +85,11 @@
             "--set",
             "runtime.exp_id=train",
             "--set",
-            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\RNN"
+            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\RNN"
           ],
           "exit_code": 0,
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k",
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\RNN-train.log"
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn",
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\RNN-train.log"
         },
         {
           "arguments": [
@@ -100,15 +100,15 @@
             "--config",
             "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\RNN\\rnn.json",
             "--checkpoint",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\RNN\\train\\checkpoints\\best.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\RNN\\train\\checkpoints\\best.pt",
             "--set",
             "runtime.exp_id=evaluated",
             "--set",
-            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\RNN"
+            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\RNN"
           ],
           "exit_code": 0,
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k",
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\RNN-evaluate.log"
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn",
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\RNN-evaluate.log"
         }
       ],
       "passed": true,
@@ -135,11 +135,11 @@
             "--set",
             "runtime.exp_id=train",
             "--set",
-            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\DeepTTE"
+            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\DeepTTE"
           ],
           "exit_code": 0,
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k",
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\DeepTTE-train.log"
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn",
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\DeepTTE-train.log"
         },
         {
           "arguments": [
@@ -150,15 +150,15 @@
             "--config",
             "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\DeepTTE\\deeptte.json",
             "--checkpoint",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\DeepTTE\\train\\checkpoints\\best.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\DeepTTE\\train\\checkpoints\\best.pt",
             "--set",
             "runtime.exp_id=evaluated",
             "--set",
-            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\DeepTTE"
+            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\DeepTTE"
           ],
           "exit_code": 0,
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k",
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\DeepTTE-evaluate.log"
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn",
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\DeepTTE-evaluate.log"
         }
       ],
       "passed": true,
@@ -184,11 +184,11 @@
             "--set",
             "runtime.exp_id=train",
             "--set",
-            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\LINE"
+            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\LINE"
           ],
           "exit_code": 0,
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k",
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\LINE-train.log"
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn",
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\LINE-train.log"
         },
         {
           "arguments": [
@@ -199,15 +199,15 @@
             "--config",
             "D:\\LibCity 2.0\\.runtime-tests\\final-readonly-f5jzbaqy\\examples\\LINE\\line.json",
             "--checkpoint",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\LINE\\train\\checkpoints\\best.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\LINE\\train\\checkpoints\\best.pt",
             "--set",
             "runtime.exp_id=evaluated",
             "--set",
-            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\LINE"
+            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\LINE"
           ],
           "exit_code": 0,
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k",
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\LINE-evaluate.log"
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn",
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\LINE-evaluate.log"
         }
       ],
       "passed": true,
@@ -231,11 +231,11 @@
             "--set",
             "runtime.exp_id=direct",
             "--set",
-            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\HMMM"
+            "runtime.output_dir=D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\HMMM"
           ],
           "exit_code": 0,
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k",
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-s7yo3n7k\\HMMM-evaluate.log"
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn",
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-minimal-g6owvuzn\\HMMM-evaluate.log"
         }
       ],
       "passed": true,

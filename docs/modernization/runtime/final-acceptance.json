@@ -1,8 +1,8 @@
 {
   "passed": true,
-  "source_commit": "f77518bcffad77dd20930f8e34076353361d7f98",
+  "source_commit": "e22500b25200ac578b39f4d14762f5ca230db1f0",
   "plan": "plan_zh.md",
-  "accepted_scope": "sections1-7 and reported code corrections through missing-history/MPS metric ordering; no real MPS hardware certification; section8 deferred",
+  "accepted_scope": "sections1-7 and reported corrections through missing teacher feedback and separate ASTGNN AMP mask;section8 deferred;no MPS hardware certification",
   "requirements": [
     "baseline_and_scoped_commits",
     "layered_JSON_and_paths",
@@ -28,7 +28,7 @@
     "direct": 3
   },
   "full_tests": {
-    "tests": 2327,
+    "tests": 2368,
     "failures": 0,
     "errors": 0,
     "skipped": 0
@@ -51,11 +51,12 @@
     "Section8 and AgentCity outside accepted scope"
   ],
   "no_required_implementation_work_remaining": true,
-  "documentation_commit_number": 94,
+  "documentation_commit_number": 97,
   "reported_issues": "reported-issues-validation.json",
   "follow_up_validations": [
     "reported-issues-validation.json",
     "split-log-metric-validation.json",
-    "history-mps-validation.json"
+    "history-mps-validation.json",
+    "teacher-missing-validation.json"
   ]
 }

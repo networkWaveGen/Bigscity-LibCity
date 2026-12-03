@@ -32,7 +32,7 @@ STMGAT 已用原生 PyTorch 有向边注意力接入统一生命周期，无需 
 
 HIEST 已接入重叠区域、逐样本三级图和显式重建/余弦辅助训练；用 `--model HIEST` 生成 hiest.json 后执行统一训练、独立评估和续训。自动双连通分区覆盖关节点、桥和孤立节点，也可通过 data.graph.region_groups 指定真实 ID 组。普通 forward 只返回预测，评估不执行最终辅助图或使用辅助损失，输出支持全部预测步和目标通道；配置、数学修订及验收见 [HIEST 说明](hiest_zh.md)。
 
-OD 原始数据和多空间轴指标已补齐公共组件，支持起点/终点身份、原始正值掩码、训练区间归一化、历史与已知未来协变量分离、缓存及来源版本校验，见 [OD 数据说明](od-data_zh.md)。GEML、CSTN 均已接入。
+GEML、CSTN 均已接入。
 
 STDN 已接入局部流量门控和周期偏移注意力，用 `--model STDN` 生成 stdn.json，使用相同的 train/evaluate/resume 生命周期。`.grid` volume 与两列 `.gridod` 流量按实际节点和时间对齐，局部块及历史向量按需切片，全部输入在预测起点之前；多步头从同一预测起点并行输出。两个 scaler 仅拟合原始训练区间，原始缓存分别复用。配置、时间错位修复及验收见 [STDN 说明](stdn_zh.md)。
 
@@ -104,9 +104,8 @@ print(result.artifacts['best'])
 
 基础安装不要求 TensorBoard。启用该后端时安装 `pip install -e '.[tensorboard]'`；dev 组为可选记录器的验收保留该依赖。Trafformer 单独需要 `pip install -e '.[transformer]'`。
 
-`best.pt` 是纯模型 state_dict。`last.pt` 保存最近完整轮次的模型、优化器、调度器、AMP、TrainState、早停、最佳权重、Python/NumPy/Torch 随机状态和训练 DataLoader 随机状态，全部使用 weights_only 安全加载。续训可以延长普通调度器的 epochs；按总更新数定义的 OneCycle/WarmupCosine 必须保持原定 horizon。数据选择、损失、优化器和累积设置不能在续训时悄悄改变。
+`best.pt` 保存模型 state_dict，`last.pt` 保存模型、优化器、调度器、AMP、训练进度、早停、最佳权重和随机状态。权重按 PyTorch 常规方式加载，不限制文件后缀。续训恢复训练状态，不比较配置、数据说明或源文件版本。修改源数据后，请清理对应缓存或设置 `data.cache=false`。
 
-last.pt 格式版本为 3，还校验只读数据元信息、采样布局、归一化状态与原子来源文件版本。来源在训练上下文建立时记录文件名、大小和纳秒修改时间，不哈希文件内容；数值或图文件发生版本变化时，续训在载入模型/优化器状态前拒绝，避免沿用另一份数据的最佳指标。数据目录内的名字使用相对路径，保留文件元信息后可移动目录；缓存和运行产物不作为原子来源。文件元信息检查是保守判定，单独改变修改时间也会拒绝，并非内容相等证明。旧格式缺少来源记录，需重新训练；best.pt 的独立评估不受此续训格式升级影响。ASTGNN 的两阶段计划同样必须保持一致。旧 `.m/.tar` 和本轮开发中较早的 runtime 格式不自动迁移。换成其他模型时，CLI 的 model.name 选择新预设并丢弃用户 JSON 中前一个模型的结构参数；其余显式实验参数仍按优先级保留。
 
 `training.optimizer.groups` 接受模块前缀、lr、weight_decay 和 freeze。调度器显式设置 interval=step/epoch/metric。梯度累积按真实有效目标数归一化，并在每轮最后一个不足累积组的尾批完成更新；只有实际优化器更新才步进 step 调度器。默认循环支持最小化或最大化指定监控指标、早停、CPU/CUDA/MPS 设备选择和 AMP。CPU AMP 使用 bfloat16，并实际探测 oneDNN 卷积反向能力；后端不支持时使用原生反向内核，退出后恢复设置，前向仍保留 AMP。硬件覆盖以各批次记录为准；阶段五已有代表模型 CUDA 记录，MPS 尚未认证。
 
@@ -118,11 +117,11 @@ RMSE 等非线性目标接入默认循环时，需要声明可加统计的汇总
 
 批次的 X 只包含历史；y 是归一化后的预测目标，y_raw 是原始目标。损失与评估用 y_raw 判定零值掩码，不经过归一化再还原。future_features 只含日历和明确声明的已知未来协变量。例如 `data.features={"load_external":true,"known_future_columns":["holiday"]}` 允许从 .ext 读取 holiday 的未来值，其余外部观测只保留历史。GRU 的不可提前获取的辅助观测沿用最后历史值，不读取真实未来；Teacher Forcing 只在显式训练步使用 y。
 
-旧展开滑窗缓存不再使用。`data.cache=true` 将未归一化的原始时序、已知未来特征与图缓存到独立 `cache_dir/traffic-raw-v1/`；命中后不再解析原子数据。特征/图配置隔离缓存；源文件路径、大小或修改时间变化时重建，不做源文件内容哈希。每次实验仍按当前配置重新切分、仅用训练区间拟合归一化并按需生成窗口，因此改变窗口、切分、归一化或 batch_size 可复用同一原始缓存。`runtime_info.json` 的 split.cache 记录 hit/miss/disabled 及文件位置；损坏缓存会重建，写入采用临时文件与原子替换。37 个特殊 Dataset 与重型变换缓存的深度整理仍延后。阶段一、二按旧切分生成的 last.pt 不自动续到新语义；数据/采样元信息检查会拒绝不一致状态。
+旧展开滑窗缓存不再使用。`data.cache=true` 将未归一化的原始时序、已知未来特征与图缓存到独立 `cache_dir/traffic-raw-v1/`；命中后不再解析原子数据。特征和图配置分别使用对应缓存。修改源数据后，清理对应缓存或设置 `data.cache=false`。每次实验仍按当前配置重新切分、仅用训练区间拟合归一化并按需生成窗口，因此改变窗口、切分、归一化或 batch_size 可复用同一原始缓存。`runtime_info.json` 的 split.cache 记录 hit/miss/disabled 及文件位置；损坏缓存会重建，写入采用临时文件与原子替换。37 个特殊 Dataset 与重型变换缓存的深度整理仍延后。阶段一、二按旧切分生成的 last.pt 不自动续到新语义；数据/采样元信息检查会拒绝不一致状态。
 
 ASTGNN 使用 data.sampling.name=cpt 及只读采样布局，实际历史长度与请求窗口的差异进入运行摘要。data.graph 控制二值/加权/距离图、对称化和自环，模型预设不会悄悄更改统一切分、窗口或指标协议。
 
-公共 CPT 的小时/日/周位移分别按 3600、86400、604800 秒与采样间隔精确换算，interval_period 和 interval_trend 分别乘在日、周周期上。只检查实际启用的类别：如 7 分钟采样可使用完整周周期，2 小时采样可使用日周期；无法精确表示的启用周期在准备数据时明确拒绝。output_window 不能超过最短启用位移，保证每段历史的末帧早于目标；关闭小时分支后不再受每小时点数的无关限制。整小时约数的既有配置保持原索引/元信息，旧检查点仍可续训；修正了错误周期的配置，其 max_position 改变会触发已有安全续训检查。原始缓存仍可复用。具体前后实测见 [CPT CLI](cpt-cli-validation.json)。
+公共 CPT 的小时/日/周位移分别按 3600、86400、604800 秒与采样间隔精确换算，interval_period 和 interval_trend 分别乘在日、周周期上。只检查实际启用的类别：如 7 分钟采样可使用完整周周期，2 小时采样可使用日周期；无法精确表示的启用周期在准备数据时明确拒绝。output_window 不能超过最短启用位移，保证每段历史的末帧早于目标；关闭小时分支后不再受每小时点数的无关限制。整小时约数的既有配置保持原索引/元信息，旧检查点仍可续训；原始缓存仍可复用。具体前后实测见 [CPT CLI](cpt-cli-validation.json)。
 
 ## 无训练权重的地图匹配
 
@@ -157,7 +156,7 @@ LINE 支持 first/second order。训练使用独立正边集合及负采样，�
 
 三个监督任务均使用相同 train/evaluate/resume 命令。完整基础环境 CLI 验证（五类任务、续训与调参，共 19 条命令）见 [记录](phases34-cli-validation.json)。
 
-SERM 可用 --model SERM 生成小型示例，并复用 train/evaluate/resume 命令。实际数据集的 config.json 需声明 word_vector_file（无表头 GloVe 文本，路径相对数据集目录或使用绝对路径），semantic_column 默认指向 .geo 的 venue_category_name。模型保留并训练预训练向量，按真实 POI ID 提取类别；空/OOV 类别用零语义，前向不构造独热矩阵。该外部文件纳入续训来源版本检查。具体行为与验收见 [模型迁移说明](models_zh.md)。
+SERM 可用 --model SERM 生成小型示例，并复用 train/evaluate/resume 命令。实际数据集的 config.json 需声明 word_vector_file（无表头 GloVe 文本，路径相对数据集目录或使用绝对路径），semantic_column 默认指向 .geo 的 venue_category_name。模型保留并训练预训练向量，按真实 POI ID 提取类别；空/OOV 类别用零语义，前向不构造独热矩阵。具体行为与验收见 [模型迁移说明](models_zh.md)。
 
 STAN 可用 --model STAN 生成两级时空注意力示例。stan_ranking 协议采用 training.loss.name=sampled_softmax，negative_samples 请求共享负样本；批内正类先去重，负样本数量按剩余词表截断。验证/测试仍计算完整词表 NLL/排名。查询默认最后观测时刻，可显式提供已知 query_offset_hours，禁止用真实下一事件时间补入；时间上界只取训练前缀。model.params.max_len 必须覆盖最长实际前缀，构建时检查，不静默裁剪。细节见 [模型迁移说明](models_zh.md)。
 
@@ -185,6 +184,6 @@ python run_hyper.py --config ../runtime-demo/gru.json --space space.json --algor
 
 完整结果见 [阶段五验收](phase5_acceptance_zh.md) 与 [执行/Commit 映射](phase5_execution_zh.md)。旧扁平配置保存在 reference/config 作为未安装的历史参考，不能传给新入口；旧 registry/Executor/Batch 和检查点迁移命令已删除。当前只接受 best.pt / last.pt，完整状态只能用于续训，纯权重用于独立评估。
 
-历史阶段五的只读测试为 148 项。当前独立新 CPU 环境完整回归为 **2327 项通过**；67 个公开模型配置完成 264 条实际命令。系统只读源码与七份数据副本上，五类任务加 PDFormer/STGNCDE 的训练/独立评估/续训已通过，权限已恢复。RTX 5060 上 GRU、STGCN、DCRNN、TGCN、STGNCDE 均完成 Float16 AMP 和完整精确续训；不据此认证全模型精度/性能或 MPS。
+历史阶段五的只读测试为 148 项。当前独立新 CPU 环境完整回归为 **2368 项通过**；67 个公开模型配置完成 264 条实际命令。系统只读源码与七份数据副本上，五类任务加 PDFormer/STGNCDE 的训练/独立评估/续训已通过，权限已恢复。RTX 5060 上 GRU、STGCN、DCRNN、TGCN、STGNCDE 均完成 Float16 AMP 和完整精确续训；不据此认证全模型精度/性能或 MPS。
 
-完整测试需要安装 `python -m pip install -e '.[dev,dtw,embeddings,ode,statistics,transformer,multispans,wavelet,pdformer]'`，再运行 `python -m pytest -q`；普通 GRU 不需要这些可选后端。只读测试可用 `python tools/validate_readonly_runtime.py --directory <新的仓库外临时目录> --report <报告路径>`，它执行完整测试和 GRU 生命周期，只修改生成副本的临时权限，写入探针必须实际被拒绝，原仓库/原数据权限不变。`tools/validate_cuda_runtime.py` 是早期代表 GPU 检查工具；本轮扩大到五个模型和完整 AMP 状态对照的实际命令、版本及范围保存在 [最终验收报告](final_acceptance_zh.md)，没有回退 CPU。
+测试统一使用 `python -m pytest -q`。模型测试按需安装对应可选依赖；公共训练、评估和恢复流程集中验证，模型测试保留独有计算和实际问题修复。

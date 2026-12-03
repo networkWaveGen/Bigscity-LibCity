@@ -1,5 +1,5 @@
 {
-  "scope": "Remaining-work commits1-94; code at commit93, commit94 evidence/docs; MPS device-ordering checked but no real MPS hardware execution",
+  "scope": "Remaining-work commits1-97; code at commit96, commit97 docs/evidence; teacher missing-label and independent ASTGNN AMP corrections complete",
   "environment": {
     "python": "3.12.13",
     "torch": "2.15.0+cpu",
@@ -18,7 +18,7 @@
     "statsmodels": "0.15.0"
   },
   "full_tests": {
-    "tests": 2327,
+    "tests": 2368,
     "failures": 0,
     "errors": 0,
     "skipped": 0
@@ -89,6 +89,10 @@
     "test_unmatched_and_single_point_trajectories[single_point-IVMM]",
     "test_matching_cli_and_capability_guards[STMatching]",
     "test_matching_cli_and_capability_guards[IVMM]",
+    "test_causal_mask_values_probabilities_and_gradients_across_attention_dtypes[dtype0]",
+    "test_causal_mask_values_probabilities_and_gradients_across_attention_dtypes[dtype1]",
+    "test_causal_mask_values_probabilities_and_gradients_across_attention_dtypes[dtype2]",
+    "test_causal_mask_values_probabilities_and_gradients_across_attention_dtypes[dtype3]",
     "test_wgs84_vectorized_distances_match_karney_including_antipodes_and_poles",
     "test_original_valid_candidate_scores_pairwise_loss_and_all_gradients",
     "test_sampled_training_full_ranking_and_exact_rng_resume",
@@ -2269,6 +2273,43 @@
     "test_trajectory_cell_variants_and_batch_one[GRU]",
     "test_line_first_order_matches_original_dot_product_and_objective",
     "test_task_metrics_use_global_counts_with_short_batches_and_seconds",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[partial-DCRNN]",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[partial-Seq2Seq]",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[partial-TrafficRNN]",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[partial-TrafficLSTM]",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[partial-ASTGNN]",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[partial-MegaCRN]",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[partial-GTS]",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[partial-CCRNN]",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[partial-STG2Seq]",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[partial-ToGCN]",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[whole_first_step-DCRNN]",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[whole_first_step-Seq2Seq]",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[whole_first_step-TrafficRNN]",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[whole_first_step-TrafficLSTM]",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[whole_first_step-ASTGNN]",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[whole_first_step-MegaCRN]",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[whole_first_step-GTS]",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[whole_first_step-CCRNN]",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[whole_first_step-STG2Seq]",
+    "test_all_teacher_paths_have_finite_predictions_and_gradients_without_changing_targets[whole_first_step-ToGCN]",
+    "test_recurrent_feedback_uses_valid_teacher_components_and_prediction_for_missing_only[DCRNN]",
+    "test_recurrent_feedback_uses_valid_teacher_components_and_prediction_for_missing_only[Seq2Seq]",
+    "test_recurrent_feedback_uses_valid_teacher_components_and_prediction_for_missing_only[TrafficRNN]",
+    "test_astgnn_teacher_prefix_is_causal_and_preserves_initial_and_finite_zero_values",
+    "test_feedback_selects_per_component_with_gradients_and_retains_finite_zero[dtype0]",
+    "test_feedback_selects_per_component_with_gradients_and_retains_finite_zero[dtype1]",
+    "test_fully_missing_labels_have_finite_predictions_but_zero_loss_weight[DCRNN]",
+    "test_fully_missing_labels_have_finite_predictions_but_zero_loss_weight[Seq2Seq]",
+    "test_fully_missing_labels_have_finite_predictions_but_zero_loss_weight[ASTGNN]",
+    "test_missing_pattern_does_not_change_random_draws[DCRNN]",
+    "test_missing_pattern_does_not_change_random_draws[Seq2Seq]",
+    "test_missing_pattern_does_not_change_random_draws[TrafficRNN]",
+    "test_missing_pattern_does_not_change_random_draws[ToGCN]",
+    "test_actual_missing_atomic_labels_train_evaluate_and_resume_exactly[DCRNN]",
+    "test_actual_missing_atomic_labels_train_evaluate_and_resume_exactly[ASTGNN]",
+    "test_actual_missing_atomic_labels_train_evaluate_and_resume_exactly[Seq2Seq]",
+    "test_disabling_dcrnn_curriculum_is_a_reproduction_control",
     "test_expert_reference_auxiliary_loss_and_gradients[False]",
     "test_expert_reference_auxiliary_loss_and_gradients[True]",
     "test_complete_training_independent_evaluation_and_exact_resume[True]",
@@ -3385,6 +3426,20 @@
       "scope": "commits1-91, before NaN/MPS corrections",
       "full_tests": {
         "tests": 2305,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "inventory": {
+        "total": 100,
+        "migrated": 91,
+        "pending": 9
+      }
+    },
+    {
+      "scope": "commits1-94, before teacher label corrections",
+      "full_tests": {
+        "tests": 2327,
         "failures": 0,
         "errors": 0,
         "skipped": 0
@@ -12277,7 +12332,7 @@
     "implicit_horizon_guards_epoch_extension": true,
     "scope": "Complete original three-branch network, six full output and all effective input/parameter gradient references including defaults, pre/post, stochastic depth/dropout, independent day/week switches. Independent scalar attention, empty neighborhoods, left-padded patterns and gradients, long and singleton histories, extra historical channels. Four independently invalidated caches, eight damaged structures/diagnostics, train-only multivariate DTW and actual nonempty KShape/SoftDTW, preserved fitting RNG and released raw observation view. Real ID/minute phase/ext features, raw zero/NaN labels, target-time disjointness and future fitting isolation; raw zero-distance links and road identity guard. Stateless microbatch curriculum, training-only explicit device sign draws, raw mask counts and zero unsupervised gradients. Exact full AdamW/scheduler/AMP/early stop/best/RNG/loader resume with two scalers; cold evaluation/cache-disabled resume and cached training block tslearn/Numba/FastDTW/eigh. Actual both clustering methods, exact DTW, CPU AMP true singleton tail and Windows spawn; 18 invalid config cases. Source scheduler classes directly matched at three warmups, two parameter groups and restart boundaries, implicit horizon guarded. Five external CLI commands, independent raw MAE/per-horizon metrics and exact three-epoch/twelve-update full state equality. Symmetric nontrivial spectrum/raw-distance/minute/curriculum corrections explicit; no accuracy or MPS certification."
   },
-  "full_tests_scope": "2327 complete tests at commit93, including22 new missing-history and restricted-device metric cases",
+  "full_tests_scope": "2368 complete tests at commit96;37 new missing-teacher cases plus4 attention dtype cases",
   "stgncde_spline_validation": {
     "report": "stgncde-spline-validation.json",
     "new_tests": 31,
@@ -12345,5 +12400,6 @@
   },
   "reported_issues_validation": "reported-issues-validation.json",
   "split_log_metric_validation": "split-log-metric-validation.json",
-  "history_mps_validation": "history-mps-validation.json"
+  "history_mps_validation": "history-mps-validation.json",
+  "teacher_missing_validation": "teacher-missing-validation.json"
 }

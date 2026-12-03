@@ -6,6 +6,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from libcity.model.traffic_flow_prediction.ToGCN import GCN
+from libcity.model.runtime_teacher import teacher_feedback
 
 
 class Encoder(nn.Module):
@@ -68,7 +69,7 @@ class ToGCN(nn.Module):
                 # Only the target and declared future channels may change.
                 # Unknown future observations persist from the last history.
                 teacher = source[:,-1].clone()
-                teacher[...,:self.outputs] = targets[:,position,:,:self.outputs]
+                teacher[...,:self.outputs] = teacher_feedback(targets[:,position,:,:self.outputs],prediction)
                 if self.future_indices:
                     if 'future_features' not in batch:
                         raise ValueError('ToGCN teacher forcing requires explicit known future features')

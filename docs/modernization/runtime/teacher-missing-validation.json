@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "source_commit": "e22500b25200ac578b39f4d14762f5ca230db1f0",
+  "baseline_commit": "25658df9474071f855be5bdd2844bde6295aff9e",
+  "new_tests": 41,
+  "teacher_feedback": {
+    "commit": "f28a176d24f5afe3012e9ee2ff075bfbde21c42b",
+    "new_tests": 37,
+    "models": [
+      "DCRNN",
+      "ASTGNN",
+      "Seq2Seq",
+      "TrafficRNN",
+      "TrafficLSTM",
+      "MegaCRN",
+      "GTS",
+      "CCRNN",
+      "STG2Seq",
+      "ToGCN"
+    ],
+    "raw_targets_and_loss_mask_unchanged": true,
+    "finite_zero_teacher_unchanged": true,
+    "causal_ASTGNN_prefix": true,
+    "missing_fallback": "current_prediction_for_recurrent;earlier_available_teacher_or_initial_history_for_ASTGNN",
+    "random_draws_unchanged": true
+  },
+  "independent_amp_fix": {
+    "commit": "e22500b25200ac578b39f4d14762f5ca230db1f0",
+    "new_tests": 4,
+    "error": "ASTGNN masked_fill -1e9 overflows Half",
+    "policy": "max(-1e9, finfo(logits.dtype).min)"
+  },
+  "before_fix": {
+    "counts": {
+      "tests": 37,
+      "failures": 32,
+      "errors": 0,
+      "skipped": 0
+    },
+    "results_file": "D:\\LibCity 2.0\\.runtime-tests\\teacher-missing-before-final.xml"
+  },
+  "targeted_teacher": {
+    "counts": {
+      "tests": 180,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "results_file": "D:\\LibCity 2.0\\.runtime-tests\\teacher-missing-targeted-3.xml"
+  },
+  "amp_before": {
+    "counts": {
+      "tests": 4,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "results_file": "D:\\LibCity 2.0\\.runtime-tests\\astgnn-amp-before.xml"
+  },
+  "targeted_amp": {
+    "counts": {
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "results_file": "D:\\LibCity 2.0\\.runtime-tests\\astgnn-amp-fixed.xml",
+    "overlaps_existing_teacher_targeted": true
+  },
+  "full_tests": {
+    "tests": 2368,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "results_file": "D:\\LibCity 2.0\\.runtime-tests\\teacher-missing-full-96.xml",
+  "prior_teacher_full": {
+    "source_commit": "f28a176d24f5afe3012e9ee2ff075bfbde21c42b",
+    "full_tests": {
+      "tests": 2364,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "results_file": "D:\\LibCity 2.0\\.runtime-tests\\teacher-missing-full-95.xml"
+  },
+  "cuda_report": "teacher-missing-cuda.json",
+  "examples_report": "teacher-missing-examples.json",
+  "minimal_report": "final-minimal-validation.json",
+  "actual_mps_executed": false,
+  "content_hashing": false
+}

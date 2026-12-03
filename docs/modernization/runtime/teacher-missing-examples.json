@@ -1,0 +1,468 @@
+{
+  "passed": true,
+  "source": "D:\\LibCity 2.0\\LibCity-modernization",
+  "source_commit": "f28a176d24f5afe3012e9ee2ff075bfbde21c42b",
+  "directory": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+  "python": "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+  "published_config_count": 5,
+  "results": [
+    {
+      "model": "CCRNN",
+      "published_config": "examples\\configs\\ccrnn.json",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "supports_resume": true,
+      "commands": [
+        {
+          "stage": "generate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+            "--directory",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\CCRNN\\example",
+            "--model",
+            "CCRNN"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\CCRNN\\generate.log"
+        },
+        {
+          "stage": "train",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\CCRNN\\example\\ccrnn.json",
+            "--set",
+            "runtime.exp_id=train"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\CCRNN\\train.log"
+        },
+        {
+          "stage": "evaluate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "evaluate",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\CCRNN\\example\\ccrnn.json",
+            "--checkpoint",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\CCRNN\\example\\runs\\train\\checkpoints\\best.pt",
+            "--set",
+            "runtime.exp_id=evaluated"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\CCRNN\\evaluate.log"
+        },
+        {
+          "stage": "resume",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\CCRNN\\example\\ccrnn.json",
+            "--resume",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\CCRNN\\example\\runs\\train\\checkpoints\\last.pt",
+            "--set",
+            "training.epochs=3",
+            "--set",
+            "runtime.exp_id=resumed"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\CCRNN\\resume.log"
+        }
+      ],
+      "passed": true,
+      "metrics": {
+        "MAE@1": 1.0872283158478913,
+        "RMSE@1": 1.3284035738300897,
+        "MAE@2": 1.075519950301559,
+        "RMSE@2": 1.3270483062303275,
+        "loss": 1.3277261272175618
+      },
+      "independent_evaluate_identical": true,
+      "evaluation_without_training_artifacts": true,
+      "resumed_epoch": 3,
+      "optimizer_steps": 9
+    },
+    {
+      "model": "GTS",
+      "published_config": "examples\\configs\\gts.json",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "supports_resume": true,
+      "commands": [
+        {
+          "stage": "generate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+            "--directory",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\GTS\\example",
+            "--model",
+            "GTS"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\GTS\\generate.log"
+        },
+        {
+          "stage": "train",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\GTS\\example\\gts.json",
+            "--set",
+            "runtime.exp_id=train"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\GTS\\train.log"
+        },
+        {
+          "stage": "evaluate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "evaluate",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\GTS\\example\\gts.json",
+            "--checkpoint",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\GTS\\example\\runs\\train\\checkpoints\\best.pt",
+            "--set",
+            "runtime.exp_id=evaluated"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\GTS\\evaluate.log"
+        },
+        {
+          "stage": "resume",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\GTS\\example\\gts.json",
+            "--resume",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\GTS\\example\\runs\\train\\checkpoints\\last.pt",
+            "--set",
+            "training.epochs=3",
+            "--set",
+            "runtime.exp_id=resumed"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\GTS\\resume.log"
+        }
+      ],
+      "passed": true,
+      "metrics": {
+        "MAE@1": 0.7615205976698134,
+        "RMSE@1": 1.00695209317024,
+        "MAE@2": 0.8110471301608615,
+        "RMSE@2": 1.046908052714443,
+        "loss": 0.7862839235199822
+      },
+      "independent_evaluate_identical": true,
+      "evaluation_without_training_artifacts": true,
+      "resumed_epoch": 3,
+      "optimizer_steps": 9
+    },
+    {
+      "model": "MegaCRN",
+      "published_config": "examples\\configs\\megacrn.json",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "supports_resume": true,
+      "commands": [
+        {
+          "stage": "generate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+            "--directory",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\MegaCRN\\example",
+            "--model",
+            "MegaCRN"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\MegaCRN\\generate.log"
+        },
+        {
+          "stage": "train",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\MegaCRN\\example\\megacrn.json",
+            "--set",
+            "runtime.exp_id=train"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\MegaCRN\\train.log"
+        },
+        {
+          "stage": "evaluate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "evaluate",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\MegaCRN\\example\\megacrn.json",
+            "--checkpoint",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\MegaCRN\\example\\runs\\train\\checkpoints\\best.pt",
+            "--set",
+            "runtime.exp_id=evaluated"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\MegaCRN\\evaluate.log"
+        },
+        {
+          "stage": "resume",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\MegaCRN\\example\\megacrn.json",
+            "--resume",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\MegaCRN\\example\\runs\\train\\checkpoints\\last.pt",
+            "--set",
+            "training.epochs=3",
+            "--set",
+            "runtime.exp_id=resumed"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\MegaCRN\\resume.log"
+        }
+      ],
+      "passed": true,
+      "metrics": {
+        "MAE@1": 0.7431403972484447,
+        "RMSE@1": 0.853914420882862,
+        "MAE@2": 0.7333259582519531,
+        "RMSE@2": 0.8443088103976936,
+        "loss": 0.7382331490516663
+      },
+      "independent_evaluate_identical": true,
+      "evaluation_without_training_artifacts": true,
+      "resumed_epoch": 3,
+      "optimizer_steps": 9
+    },
+    {
+      "model": "STG2Seq",
+      "published_config": "examples\\configs\\stg2seq.json",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "supports_resume": true,
+      "commands": [
+        {
+          "stage": "generate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+            "--directory",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\STG2Seq\\example",
+            "--model",
+            "STG2Seq"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\STG2Seq\\generate.log"
+        },
+        {
+          "stage": "train",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\STG2Seq\\example\\stg2seq.json",
+            "--set",
+            "runtime.exp_id=train"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\STG2Seq\\train.log"
+        },
+        {
+          "stage": "evaluate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "evaluate",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\STG2Seq\\example\\stg2seq.json",
+            "--checkpoint",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\STG2Seq\\example\\runs\\train\\checkpoints\\best.pt",
+            "--set",
+            "runtime.exp_id=evaluated"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\STG2Seq\\evaluate.log"
+        },
+        {
+          "stage": "resume",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\STG2Seq\\example\\stg2seq.json",
+            "--resume",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\STG2Seq\\example\\runs\\train\\checkpoints\\last.pt",
+            "--set",
+            "training.epochs=3",
+            "--set",
+            "runtime.exp_id=resumed"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\STG2Seq\\resume.log"
+        }
+      ],
+      "passed": true,
+      "metrics": {
+        "MAE@1": 9.88339587273421,
+        "RMSE@1": 9.920345357574078,
+        "MAE@2": 9.896079884635078,
+        "RMSE@2": 9.930499121607088,
+        "loss": 98.51403045654297
+      },
+      "independent_evaluate_identical": true,
+      "evaluation_without_training_artifacts": true,
+      "resumed_epoch": 3,
+      "optimizer_steps": 9
+    },
+    {
+      "model": "ToGCN",
+      "published_config": "examples\\configs\\togcn.json",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "supports_resume": true,
+      "commands": [
+        {
+          "stage": "generate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+            "--directory",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\ToGCN\\example",
+            "--model",
+            "ToGCN"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\ToGCN\\generate.log"
+        },
+        {
+          "stage": "train",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\ToGCN\\example\\togcn.json",
+            "--set",
+            "runtime.exp_id=train"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\ToGCN\\train.log"
+        },
+        {
+          "stage": "evaluate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "evaluate",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\ToGCN\\example\\togcn.json",
+            "--checkpoint",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\ToGCN\\example\\runs\\train\\checkpoints\\best.pt",
+            "--set",
+            "runtime.exp_id=evaluated"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\ToGCN\\evaluate.log"
+        },
+        {
+          "stage": "resume",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\ToGCN\\example\\togcn.json",
+            "--resume",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\ToGCN\\example\\runs\\train\\checkpoints\\last.pt",
+            "--set",
+            "training.epochs=3",
+            "--set",
+            "runtime.exp_id=resumed"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-hp4loeex\\ToGCN\\resume.log"
+        }
+      ],
+      "passed": true,
+      "metrics": {
+        "MAE@1": 0.8658862290558992,
+        "RMSE@1": 1.0523702310488519,
+        "MAE@2": 0.8867989999276621,
+        "RMSE@2": 1.0716732072234467,
+        "loss": 0.8763426542282104
+      },
+      "independent_evaluate_identical": true,
+      "evaluation_without_training_artifacts": true,
+      "resumed_epoch": 3,
+      "optimizer_steps": 9
+    }
+  ],
+  "content_hashing": false,
+  "successful_configs": 5,
+  "command_count": 20,
+  "tasks": [
+    "traffic_state_pred"
+  ],
+  "ordinary_configs_not_mutated": true,
+  "scope": "Published teacher-forced model configurations, ordinary JSON unchanged; no claim all67 rerun, exact presets, fresh generated atomic fixtures, outside-repo absolute source CLIs. Train/evaluate/resume according to registered capability; no performance/accuracy certification."
+}

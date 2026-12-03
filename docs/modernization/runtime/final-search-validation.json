@@ -107,6 +107,6 @@
     }
   },
   "content_hashing": false,
-  "final_delivery_code_commit": "f77518bcffad77dd20930f8e34076353361d7f98",
-  "later_change_coverage": "Original execution source_commit retained; this audit was not rerun. New history imputation acts on local in-memory windows, and MPS conversion on metric tensors, without new source/data writes. Historical numerical results are not relabelled as current-source reruns."
+  "final_delivery_code_commit": "e22500b25200ac578b39f4d14762f5ca230db1f0",
+  "later_change_coverage": "Original actual source_commit retained; this audit was not rerun. Teacher feedback and ASTGNN attention corrections add no source/data writes and do not change its ordinary GRU evaluation/search arithmetic. No historical run is relabelled as current-source execution."
 }

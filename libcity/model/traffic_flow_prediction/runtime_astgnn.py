@@ -4,6 +4,7 @@ import torch
 from torch import nn
 
 from libcity.model.traffic_flow_prediction import ASTGNN as layers
+from libcity.model.runtime_teacher import teacher_feedback
 
 
 class TemporalEncoding(layers.TemporalPositionalEncoding):
@@ -68,7 +69,12 @@ class ASTGNN(nn.Module):
     def forward_with_teacher(self,batch,targets):
         history = batch['X'].transpose(1,2)
         targets = targets[...,:self.output_dim].transpose(1,2)
-        decoder = torch.cat((history[:,:,-1:,:self.output_dim],targets[:,:,:-1]),dim=2)
+        # Parallel teacher inputs only carry earlier available labels forward;
+        # missing prefixes start from the final observed history, never a future label.
+        decoder = [history[:,:,-1,:self.output_dim]]
+        for teacher in targets[:,:,:-1].unbind(2):
+            decoder.append(teacher_feedback(teacher,decoder[-1]))
+        decoder = torch.stack(decoder,dim=2)
         return self.decode(decoder,self.encode(history)).transpose(1,2)
 
     def forward(self,batch):

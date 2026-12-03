@@ -1,5 +1,6 @@
 """Graph sequence forecasting keeps batch, time, node and channel axes explicit."""
 import torch
+from libcity.model.runtime_teacher import teacher_feedback
 from torch import nn
 from torch.nn import functional as F
 
@@ -99,7 +100,8 @@ class STG2Seq(nn.Module):
             representation = self.attention_t(query,torch.cat((short,long),dim=2))
             prediction = torch.cat([head(query,representation) for head in self.attention_c],dim=1)
             predictions.append(prediction)
-            following = prediction if targets is None else targets[:,position,:,:self.outputs].transpose(1,2).unsqueeze(2)
+            following = prediction if targets is None else teacher_feedback(
+                targets[:,position,:,:self.outputs].transpose(1,2).unsqueeze(2),prediction)
             history = torch.cat((history[:,:,1:],following),dim=2)
         return torch.cat(predictions,dim=2).permute(0,2,3,1)
 

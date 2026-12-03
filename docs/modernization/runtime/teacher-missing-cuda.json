@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "source_commit": "e22500b25200ac578b39f4d14762f5ca230db1f0",
+  "directory": "D:\\LibCity 2.0\\.runtime-tests\\teacher-missing-cuda-78gxge7s",
+  "python": "3.11.1",
+  "torch": "2.10.0+cu128",
+  "numpy": "2.4.5",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "models": {
+    "DCRNN": {
+      "passed": true,
+      "scaler": "standard",
+      "amp": "float16",
+      "missing_supervised_components": 6,
+      "teacher_epochs": 12,
+      "fine_tune_epochs": 0,
+      "partial_updates": 24,
+      "optimizer_steps": 59,
+      "full_resume_state_identical": true,
+      "state_fields": [
+        "model",
+        "optimizer",
+        "scheduler",
+        "amp_scaler",
+        "train_state",
+        "early_stopper",
+        "best_model",
+        "rng",
+        "loader_rng",
+        "data_state"
+      ],
+      "finite_cuda_decoder_calls": 513,
+      "metrics": {
+        "MAE@1": 8.681062272616796,
+        "RMSE@1": 8.88169157515953,
+        "MAE@2": 8.544283373015267,
+        "RMSE@2": 8.727584970858446,
+        "MAE@3": 8.488951444625854,
+        "RMSE@3": 8.666621221362602,
+        "loss": 8.571433067321777
+      }
+    },
+    "ASTGNN": {
+      "passed": true,
+      "scaler": "standard",
+      "amp": "float16",
+      "missing_supervised_components": 6,
+      "teacher_epochs": 12,
+      "fine_tune_epochs": 1,
+      "partial_updates": 25,
+      "optimizer_steps": 67,
+      "full_resume_state_identical": true,
+      "state_fields": [
+        "model",
+        "optimizer",
+        "scheduler",
+        "amp_scaler",
+        "train_state",
+        "early_stopper",
+        "best_model",
+        "rng",
+        "loader_rng",
+        "data_state"
+      ],
+      "finite_cuda_decoder_calls": 267,
+      "metrics": {
+        "MAE@1": 1.0273660932268416,
+        "RMSE@1": 1.2500001244186287,
+        "MAE@2": 1.1300023709024702,
+        "RMSE@2": 1.3700058568331341,
+        "MAE@3": 1.1164630481175013,
+        "RMSE@3": 1.350465629583375,
+        "loss": 1.0912772417068481
+      }
+    },
+    "Seq2Seq": {
+      "passed": true,
+      "scaler": "standard",
+      "amp": "float16",
+      "missing_supervised_components": 6,
+      "teacher_epochs": 12,
+      "fine_tune_epochs": 0,
+      "partial_updates": 27,
+      "optimizer_steps": 63,
+      "full_resume_state_identical": true,
+      "state_fields": [
+        "model",
+        "optimizer",
+        "scheduler",
+        "amp_scaler",
+        "train_state",
+        "early_stopper",
+        "best_model",
+        "rng",
+        "loader_rng",
+        "data_state"
+      ],
+      "finite_cuda_decoder_calls": 513,
+      "metrics": {
+        "MAE@1": 7.960167995521,
+        "RMSE@1": 8.243559213126227,
+        "MAE@2": 8.123877167701721,
+        "RMSE@2": 8.386973940923754,
+        "MAE@3": 8.205119618347712,
+        "RMSE@3": 8.451397712053819,
+        "loss": 8.096388816833496
+      }
+    }
+  },
+  "actual_mps_executed": false,
+  "content_hashing": false
+}

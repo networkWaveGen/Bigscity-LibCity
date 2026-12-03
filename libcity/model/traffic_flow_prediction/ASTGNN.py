@@ -249,7 +249,8 @@ def attention(query, key, value, mask=None, dropout=None):
     scores = torch.matmul(query, key.transpose(-2, -1)) / math.sqrt(d_k)  # scores: (batch, N, h, T1, T2)
 
     if mask is not None:
-        scores = scores.masked_fill_(mask == 0, -1e9)  # -1e9 means attention scores=0
+        # Keep the existing mask in full precision and a representable value in Half.
+        scores = scores.masked_fill_(mask == 0, max(-1e9, torch.finfo(scores.dtype).min))
     p_attn = F.softmax(scores, dim=-1)
     if dropout is not None:
         p_attn = dropout(p_attn)

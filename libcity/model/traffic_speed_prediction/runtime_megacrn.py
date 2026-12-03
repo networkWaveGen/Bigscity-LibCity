@@ -3,6 +3,7 @@ import math
 
 import numpy as np
 import torch
+from libcity.model.runtime_teacher import teacher_feedback
 from torch import nn
 from torch.nn import functional as F
 
@@ -70,7 +71,7 @@ class MegaCRN(nn.Module):
             predictions.append(following)
             if self.training and self.use_curriculum_learning and targets is not None:
                 if np.random.uniform(0,1)<self.compute_sampling_threshold(batches_seen):
-                    following = targets[:,index,...,:self.output_dim]
+                    following = teacher_feedback(targets[:,index,...,:self.output_dim],following)
         return torch.stack(predictions,dim=1),value,query,positive,negative
 
     def forward(self,batch):

@@ -1,6 +1,7 @@
 """Encoder-decoder inference is deterministic; teacher forcing is training-only."""
 import torch
 from torch import nn
+from libcity.model.runtime_teacher import teacher_feedback
 
 
 class Encoder(nn.Module):
@@ -45,7 +46,7 @@ class Seq2Seq(nn.Module):
             following, state = self.decoder(following, state)
             predictions.append(following.reshape(count, self.num_nodes, self.output_dim))
             if targets is not None and torch.rand((), device=source.device) < self.teacher_forcing_ratio:
-                following = targets[:, index, :, :self.output_dim].reshape(count, -1)
+                following = teacher_feedback(targets[:, index, :, :self.output_dim].reshape(count, -1),following)
         return torch.stack(predictions, dim=1)
 
     def forward(self, batch):

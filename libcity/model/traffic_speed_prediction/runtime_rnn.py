@@ -1,6 +1,7 @@
 """GRU example: model parameters and static metadata, with no training machinery."""
 import torch
 from torch import nn
+from libcity.model.runtime_teacher import teacher_feedback
 
 
 class AutoregressiveRNN(nn.Module):
@@ -37,7 +38,7 @@ class AutoregressiveRNN(nn.Module):
             following = source[-1].reshape(count,self.num_nodes,self.feature_dim).clone()
             following[...,:self.output_dim] = prediction
             if targets is not None and torch.rand((), device=source.device) < self.teacher_forcing_ratio:
-                following[...,:self.output_dim] = targets[:, step, :, :self.output_dim]
+                following[...,:self.output_dim] = teacher_feedback(targets[:,step,:,:self.output_dim],prediction)
             if self.future_indices:
                 if 'future_features' not in batch:
                     raise ValueError('Autoregressive extra channels require explicit future_features')

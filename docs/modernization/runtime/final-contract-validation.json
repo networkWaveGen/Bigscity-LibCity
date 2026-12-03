@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "source_commit": "f77518bcffad77dd20930f8e34076353361d7f98",
+  "source_commit": "e22500b25200ac578b39f4d14762f5ca230db1f0",
   "registered_factories": 89,
   "factory_types": {
     "STGNCDE": "type",
@@ -785,7 +785,7 @@
     }
   ],
   "full_tests": {
-    "tests": 2327,
+    "tests": 2368,
     "failures": 0,
     "errors": 0,
     "skipped": 0
@@ -799,9 +799,10 @@
     "search": "final-search-validation.json",
     "minimal": "final-minimal-validation.json",
     "split_log_metric": "split-log-metric-validation.json",
-    "history_mps": "history-mps-validation.json"
+    "history_mps": "history-mps-validation.json",
+    "teacher_missing": "teacher-missing-validation.json"
   },
-  "scope": "All89 factories/protocols rechecked at commit93; full2327 CPU, actual CUDA three NaN-history models, seven representative CPU CLI configs and core-only five tasks. MPS restricted-device tests only; no actual MPS hardware. Commit94 docs/evidence.",
+  "scope": "All89 factories/protocols rechecked at commit96;full2368 CPU and actual missing-label CUDA three models; five public teacher configs and core-only five tasks executed at95, unaffected by the ASTGNN-only mask patch. No actual MPS certification. Commit97 documentation/evidence.",
   "sections_accepted": [
     "baseline_and_scoped_commits",
     "layered_JSON_and_paths",
@@ -823,5 +824,5 @@
   "current_markdown_local_links_checked": true,
   "published_example_external_cwd_no_strays": true,
   "both_root_readmes_aligned": true,
-  "checked_local_link_count": 307
+  "checked_local_link_count": 311
 }

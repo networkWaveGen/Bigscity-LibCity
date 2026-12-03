@@ -5,6 +5,7 @@ import torch
 from torch import nn
 
 from libcity.model.traffic_speed_prediction.DCRNN import calculate_random_walk_matrix, calculate_scaled_laplacian
+from libcity.model.runtime_teacher import teacher_feedback
 
 
 def supports(adjacency, filter_type):
@@ -113,7 +114,6 @@ class DCRNN(nn.Module):
         self.encoder_model = DiffusionStack(self.num_nodes,max_diffusion_step,graphs,metadata.feature_dim,rnn_units,num_rnn_layers)
         self.decoder_model = DiffusionStack(self.num_nodes,max_diffusion_step,graphs,self.output_dim,rnn_units,num_rnn_layers,self.output_dim)
 
-
     def sampling_threshold(self, batches_seen):
         exponent = batches_seen/self.cl_decay_steps
         return self.cl_decay_steps/(self.cl_decay_steps+math.exp(exponent)) if exponent<700 else 0.
@@ -131,7 +131,7 @@ class DCRNN(nn.Module):
             outputs.append(inputs.reshape(count,self.num_nodes,self.output_dim))
             if targets is not None and self.use_curriculum_learning:
                 if np.random.uniform(0,1)<self.sampling_threshold(batches_seen):
-                    inputs = targets[:,index,:,:self.output_dim].reshape(count,-1)
+                    inputs = teacher_feedback(targets[:,index,:,:self.output_dim].reshape(count,-1),inputs)
         return torch.stack(outputs,dim=1)
 
     def forward(self, batch):

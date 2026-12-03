@@ -3,6 +3,7 @@ import math
 
 import numpy as np
 import torch
+from libcity.model.runtime_teacher import teacher_feedback
 from torch import nn
 from torch.nn import functional as F
 
@@ -135,7 +136,7 @@ class GTS(nn.Module):
             inputs,hidden = self.decoder_model(inputs,support,hidden)
             predictions.append(inputs)
             if targets is not None and teacher_mask is not None and index+1<self.output_window and teacher_mask[index]:
-                inputs = targets[:,index]
+                inputs = teacher_feedback(targets[:,index],inputs)
         return torch.stack(predictions,1)
 
     def inference_graph(self):

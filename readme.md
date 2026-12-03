@@ -114,7 +114,7 @@ training writer. The complete regression suite exercises optional backends; inst
 `python -m pip install -e '.[dev,dtw,embeddings,ode,statistics,transformer,multispans,wavelet,pdformer]'`
 and run `python -m pytest -q`. Ordinary model runs need only their own components.
 See the [final delivery acceptance](docs/modernization/runtime/final_acceptance_zh.md)
-for 2327 clean CPU checks, five-model CUDA AMP/exact resume, readonly and published-example evidence.
+for 2368 clean CPU checks, five-model CUDA AMP/exact resume, readonly and published-example evidence.
 
 ## Reproduced Model List
 

@@ -1,6 +1,7 @@
 """Coupled evolving graph convolution with label-free sequence forecasting."""
 import numpy as np
 import torch
+from libcity.model.runtime_teacher import teacher_feedback
 from torch import nn
 from torch.nn import functional as F
 
@@ -89,7 +90,7 @@ class Decoder(nn.ModuleList):
             values = self.out(values)
             predictions.append(values)
             if targets is not None and teacher_mask is not None and step+1<horizon and teacher_mask[step]:
-                values = targets[:,step]
+                values = teacher_feedback(targets[:,step],values)
         return torch.stack(predictions,1)
 
 
