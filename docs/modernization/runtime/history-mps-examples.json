@@ -1,0 +1,656 @@
+{
+  "passed": true,
+  "source": "D:\\LibCity 2.0\\LibCity-modernization",
+  "source_commit": "f77518bcffad77dd20930f8e34076353361d7f98",
+  "directory": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+  "python": "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+  "published_config_count": 7,
+  "results": [
+    {
+      "model": "GRU",
+      "published_config": "examples\\configs\\gru.json",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "supports_resume": true,
+      "commands": [
+        {
+          "stage": "generate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+            "--directory",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\example",
+            "--model",
+            "GRU"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\generate.log"
+        },
+        {
+          "stage": "train",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\example\\gru.json",
+            "--set",
+            "runtime.exp_id=train"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\train.log"
+        },
+        {
+          "stage": "evaluate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "evaluate",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\example\\gru.json",
+            "--checkpoint",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\example\\runs\\train\\checkpoints\\best.pt",
+            "--set",
+            "runtime.exp_id=evaluated"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\evaluate.log"
+        },
+        {
+          "stage": "resume",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\example\\gru.json",
+            "--resume",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\example\\runs\\train\\checkpoints\\last.pt",
+            "--set",
+            "training.epochs=3",
+            "--set",
+            "runtime.exp_id=resumed"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\resume.log"
+        }
+      ],
+      "passed": true,
+      "metrics": {
+        "MAE@1": 0.814822550173159,
+        "RMSE@1": 1.0454472579851217,
+        "MAE@2": 0.8494176158198604,
+        "RMSE@2": 1.0860088273508313,
+        "loss": 0.8321201205253601
+      },
+      "independent_evaluate_identical": true,
+      "evaluation_without_training_artifacts": true,
+      "resumed_epoch": 3,
+      "optimizer_steps": 9
+    },
+    {
+      "model": "STGNCDE",
+      "published_config": "examples\\configs\\stgncde.json",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "supports_resume": true,
+      "commands": [
+        {
+          "stage": "generate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+            "--directory",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\example",
+            "--model",
+            "STGNCDE"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\generate.log"
+        },
+        {
+          "stage": "train",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\example\\stgncde.json",
+            "--set",
+            "runtime.exp_id=train"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\train.log"
+        },
+        {
+          "stage": "evaluate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "evaluate",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\example\\stgncde.json",
+            "--checkpoint",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\example\\runs\\train\\checkpoints\\best.pt",
+            "--set",
+            "runtime.exp_id=evaluated"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\evaluate.log"
+        },
+        {
+          "stage": "resume",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\example\\stgncde.json",
+            "--resume",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\example\\runs\\train\\checkpoints\\last.pt",
+            "--set",
+            "training.epochs=3",
+            "--set",
+            "runtime.exp_id=resumed"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\resume.log"
+        }
+      ],
+      "passed": true,
+      "metrics": {
+        "MAE@1": 65.29644709825516,
+        "RMSE@1": 87.0141479478435,
+        "MAE@2": 120.65247129852122,
+        "RMSE@2": 132.4548989047273,
+        "MAE@3": 77.4358024597168,
+        "RMSE@3": 83.3383569825873,
+        "loss": 87.79490939053622
+      },
+      "independent_evaluate_identical": true,
+      "evaluation_without_training_artifacts": true,
+      "resumed_epoch": 3,
+      "optimizer_steps": 15
+    },
+    {
+      "model": "STWave",
+      "published_config": "examples\\configs\\stwave.json",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "supports_resume": true,
+      "commands": [
+        {
+          "stage": "generate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+            "--directory",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\example",
+            "--model",
+            "STWave"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\generate.log"
+        },
+        {
+          "stage": "train",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\example\\stwave.json",
+            "--set",
+            "runtime.exp_id=train"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\train.log"
+        },
+        {
+          "stage": "evaluate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "evaluate",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\example\\stwave.json",
+            "--checkpoint",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\example\\runs\\train\\checkpoints\\best.pt",
+            "--set",
+            "runtime.exp_id=evaluated"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\evaluate.log"
+        },
+        {
+          "stage": "resume",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\example\\stwave.json",
+            "--resume",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\example\\runs\\train\\checkpoints\\last.pt",
+            "--set",
+            "training.epochs=3",
+            "--set",
+            "runtime.exp_id=resumed"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\resume.log"
+        }
+      ],
+      "passed": true,
+      "metrics": {
+        "MAE@1": 8.747319503263993,
+        "RMSE@1": 9.291993858281693,
+        "MAE@2": 9.01959309794686,
+        "RMSE@2": 9.32043303253094,
+        "MAE@3": 8.881383830850774,
+        "RMSE@3": 9.434776051580801,
+        "loss": 17.912991437045008,
+        "main_loss": 8.882765220873283,
+        "low_frequency_loss": 9.030226216171727
+      },
+      "independent_evaluate_identical": true,
+      "evaluation_without_training_artifacts": true,
+      "resumed_epoch": 3,
+      "optimizer_steps": 12
+    },
+    {
+      "model": "GAT",
+      "published_config": "examples\\configs\\gat.json",
+      "task": "road_representation",
+      "kind": "neural",
+      "supports_resume": true,
+      "commands": [
+        {
+          "stage": "generate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+            "--directory",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\example",
+            "--model",
+            "GAT"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\generate.log"
+        },
+        {
+          "stage": "train",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\example\\gat.json",
+            "--set",
+            "runtime.exp_id=train"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\train.log"
+        },
+        {
+          "stage": "evaluate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "evaluate",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\example\\gat.json",
+            "--checkpoint",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\example\\runs\\train\\checkpoints\\best.pt",
+            "--set",
+            "runtime.exp_id=evaluated"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\evaluate.log"
+        },
+        {
+          "stage": "resume",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\example\\gat.json",
+            "--resume",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\example\\runs\\train\\checkpoints\\last.pt",
+            "--set",
+            "training.epochs=3",
+            "--set",
+            "runtime.exp_id=resumed"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\resume.log"
+        }
+      ],
+      "passed": true,
+      "metrics": {
+        "MAE": 2.553761910824549,
+        "RMSE": 6.015311609656587,
+        "loss": 36.1839714050293
+      },
+      "independent_evaluate_identical": true,
+      "evaluation_without_training_artifacts": true,
+      "resumed_epoch": 3,
+      "optimizer_steps": 3
+    },
+    {
+      "model": "RNN",
+      "published_config": "examples\\configs\\rnn.json",
+      "task": "traj_loc_pred",
+      "kind": "neural",
+      "supports_resume": true,
+      "commands": [
+        {
+          "stage": "generate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+            "--directory",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\example",
+            "--task",
+            "traj_loc_pred"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\generate.log"
+        },
+        {
+          "stage": "train",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\example\\rnn.json",
+            "--set",
+            "runtime.exp_id=train"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\train.log"
+        },
+        {
+          "stage": "evaluate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "evaluate",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\example\\rnn.json",
+            "--checkpoint",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\example\\runs\\train\\checkpoints\\best.pt",
+            "--set",
+            "runtime.exp_id=evaluated"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\evaluate.log"
+        },
+        {
+          "stage": "resume",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\example\\rnn.json",
+            "--resume",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\example\\runs\\train\\checkpoints\\last.pt",
+            "--set",
+            "training.epochs=3",
+            "--set",
+            "runtime.exp_id=resumed"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\resume.log"
+        }
+      ],
+      "passed": true,
+      "metrics": {
+        "Recall@1": 0.9285714285714286,
+        "Recall@5": 1.0,
+        "Recall@10": 1.0,
+        "MRR@10": 0.9428571292332241,
+        "loss": 1.6446988582611084
+      },
+      "independent_evaluate_identical": true,
+      "evaluation_without_training_artifacts": true,
+      "resumed_epoch": 3,
+      "optimizer_steps": 42
+    },
+    {
+      "model": "DeepTTE",
+      "published_config": "examples\\configs\\deeptte.json",
+      "task": "eta",
+      "kind": "neural",
+      "supports_resume": true,
+      "commands": [
+        {
+          "stage": "generate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+            "--directory",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\example",
+            "--task",
+            "eta"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\generate.log"
+        },
+        {
+          "stage": "train",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\example\\deeptte.json",
+            "--set",
+            "runtime.exp_id=train"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\train.log"
+        },
+        {
+          "stage": "evaluate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "evaluate",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\example\\deeptte.json",
+            "--checkpoint",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\example\\runs\\train\\checkpoints\\best.pt",
+            "--set",
+            "runtime.exp_id=evaluated"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\evaluate.log"
+        },
+        {
+          "stage": "resume",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\example\\deeptte.json",
+            "--resume",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\example\\runs\\train\\checkpoints\\last.pt",
+            "--set",
+            "training.epochs=3",
+            "--set",
+            "runtime.exp_id=resumed"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\resume.log"
+        }
+      ],
+      "passed": true,
+      "metrics": {
+        "MAE": 81.78399658203125,
+        "RMSE": 99.43593352413839,
+        "MAPE": 0.29447158636593207,
+        "loss": 81.78399658203125
+      },
+      "independent_evaluate_identical": true,
+      "evaluation_without_training_artifacts": true,
+      "resumed_epoch": 3,
+      "optimizer_steps": 12
+    },
+    {
+      "model": "GSNet",
+      "published_config": "examples\\configs\\gsnet.json",
+      "task": "traffic_state_pred",
+      "kind": "neural",
+      "supports_resume": true,
+      "commands": [
+        {
+          "stage": "generate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
+            "--directory",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\example",
+            "--model",
+            "GSNet"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\generate.log"
+        },
+        {
+          "stage": "train",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\example\\gsnet.json",
+            "--set",
+            "runtime.exp_id=train"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\train.log"
+        },
+        {
+          "stage": "evaluate",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "evaluate",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\example\\gsnet.json",
+            "--checkpoint",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\example\\runs\\train\\checkpoints\\best.pt",
+            "--set",
+            "runtime.exp_id=evaluated"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\evaluate.log"
+        },
+        {
+          "stage": "resume",
+          "arguments": [
+            "D:\\LibCity 2.0\\.runtime-envs\\final-clean\\Scripts\\python.exe",
+            "-B",
+            "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
+            "train",
+            "--config",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\example\\gsnet.json",
+            "--resume",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\example\\runs\\train\\checkpoints\\last.pt",
+            "--set",
+            "training.epochs=3",
+            "--set",
+            "runtime.exp_id=resumed"
+          ],
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
+          "exit_code": 0,
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\resume.log"
+        }
+      ],
+      "passed": true,
+      "metrics": {
+        "RMSE@1": 17.73303624453857,
+        "RMSE@2": 28.841288117565462,
+        "Recall@1": 1.0,
+        "MAP@1": 0.9780701754385964,
+        "Recall@2": 1.0,
+        "MAP@2": 0.9912280701754386,
+        "loss": 320.25211374383224
+      },
+      "independent_evaluate_identical": true,
+      "evaluation_without_training_artifacts": true,
+      "resumed_epoch": 3,
+      "optimizer_steps": 12
+    }
+  ],
+  "content_hashing": false,
+  "successful_configs": 7,
+  "command_count": 28,
+  "tasks": [
+    "eta",
+    "road_representation",
+    "traffic_state_pred",
+    "traj_loc_pred"
+  ],
+  "ordinary_configs_not_mutated": true,
+  "scope": "Representative shared-data/control/forecast/risk/road/ETA/trajectory configurations; these are CPU CLI checks, not real MPS validation, exact presets, fresh generated atomic fixtures, outside-repo absolute source CLIs. Train/evaluate/resume according to registered capability; no performance/accuracy certification."
+}

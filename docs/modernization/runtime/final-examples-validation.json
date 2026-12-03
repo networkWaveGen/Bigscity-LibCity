@@ -1004,13 +1004,13 @@
             "-B",
             "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
             "--directory",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\DeepTTE\\example",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\example",
             "--task",
             "eta"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\DeepTTE\\generate.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\generate.log"
         },
         {
           "stage": "train",
@@ -1020,13 +1020,13 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "train",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\DeepTTE\\example\\deeptte.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\example\\deeptte.json",
             "--set",
             "runtime.exp_id=train"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\DeepTTE\\train.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\train.log"
         },
         {
           "stage": "evaluate",
@@ -1036,15 +1036,15 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "evaluate",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\DeepTTE\\example\\deeptte.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\example\\deeptte.json",
             "--checkpoint",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\DeepTTE\\example\\runs\\train\\checkpoints\\best.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\example\\runs\\train\\checkpoints\\best.pt",
             "--set",
             "runtime.exp_id=evaluated"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\DeepTTE\\evaluate.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\evaluate.log"
         },
         {
           "stage": "resume",
@@ -1054,17 +1054,17 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "train",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\DeepTTE\\example\\deeptte.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\example\\deeptte.json",
             "--resume",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\DeepTTE\\example\\runs\\train\\checkpoints\\last.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\example\\runs\\train\\checkpoints\\last.pt",
             "--set",
             "training.epochs=3",
             "--set",
             "runtime.exp_id=resumed"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\DeepTTE\\resume.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\DeepTTE\\resume.log"
         }
       ],
       "passed": true,
@@ -1886,13 +1886,13 @@
             "-B",
             "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
             "--directory",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-lxpm_0_j\\GAT\\example",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\example",
             "--model",
             "GAT"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-lxpm_0_j",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-lxpm_0_j\\GAT\\generate.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\generate.log"
         },
         {
           "stage": "train",
@@ -1902,13 +1902,13 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "train",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-lxpm_0_j\\GAT\\example\\gat.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\example\\gat.json",
             "--set",
             "runtime.exp_id=train"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-lxpm_0_j",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-lxpm_0_j\\GAT\\train.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\train.log"
         },
         {
           "stage": "evaluate",
@@ -1918,15 +1918,15 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "evaluate",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-lxpm_0_j\\GAT\\example\\gat.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\example\\gat.json",
             "--checkpoint",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-lxpm_0_j\\GAT\\example\\runs\\train\\checkpoints\\best.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\example\\runs\\train\\checkpoints\\best.pt",
             "--set",
             "runtime.exp_id=evaluated"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-lxpm_0_j",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-lxpm_0_j\\GAT\\evaluate.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\evaluate.log"
         },
         {
           "stage": "resume",
@@ -1936,17 +1936,17 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "train",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-lxpm_0_j\\GAT\\example\\gat.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\example\\gat.json",
             "--resume",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-lxpm_0_j\\GAT\\example\\runs\\train\\checkpoints\\last.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\example\\runs\\train\\checkpoints\\last.pt",
             "--set",
             "training.epochs=3",
             "--set",
             "runtime.exp_id=resumed"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-lxpm_0_j",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-lxpm_0_j\\GAT\\resume.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GAT\\resume.log"
         }
       ],
       "passed": true,
@@ -2334,13 +2334,13 @@
             "-B",
             "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
             "--directory",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GRU\\example",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\example",
             "--model",
             "GRU"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GRU\\generate.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\generate.log"
         },
         {
           "stage": "train",
@@ -2350,13 +2350,13 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "train",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GRU\\example\\gru.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\example\\gru.json",
             "--set",
             "runtime.exp_id=train"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GRU\\train.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\train.log"
         },
         {
           "stage": "evaluate",
@@ -2366,15 +2366,15 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "evaluate",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GRU\\example\\gru.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\example\\gru.json",
             "--checkpoint",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GRU\\example\\runs\\train\\checkpoints\\best.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\example\\runs\\train\\checkpoints\\best.pt",
             "--set",
             "runtime.exp_id=evaluated"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GRU\\evaluate.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\evaluate.log"
         },
         {
           "stage": "resume",
@@ -2384,17 +2384,17 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "train",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GRU\\example\\gru.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\example\\gru.json",
             "--resume",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GRU\\example\\runs\\train\\checkpoints\\last.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\example\\runs\\train\\checkpoints\\last.pt",
             "--set",
             "training.epochs=3",
             "--set",
             "runtime.exp_id=resumed"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GRU\\resume.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GRU\\resume.log"
         }
       ],
       "passed": true,
@@ -2424,13 +2424,13 @@
             "-B",
             "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
             "--directory",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GSNet\\example",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\example",
             "--model",
             "GSNet"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GSNet\\generate.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\generate.log"
         },
         {
           "stage": "train",
@@ -2440,13 +2440,13 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "train",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GSNet\\example\\gsnet.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\example\\gsnet.json",
             "--set",
             "runtime.exp_id=train"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GSNet\\train.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\train.log"
         },
         {
           "stage": "evaluate",
@@ -2456,15 +2456,15 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "evaluate",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GSNet\\example\\gsnet.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\example\\gsnet.json",
             "--checkpoint",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GSNet\\example\\runs\\train\\checkpoints\\best.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\example\\runs\\train\\checkpoints\\best.pt",
             "--set",
             "runtime.exp_id=evaluated"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GSNet\\evaluate.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\evaluate.log"
         },
         {
           "stage": "resume",
@@ -2474,17 +2474,17 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "train",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GSNet\\example\\gsnet.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\example\\gsnet.json",
             "--resume",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GSNet\\example\\runs\\train\\checkpoints\\last.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\example\\runs\\train\\checkpoints\\last.pt",
             "--set",
             "training.epochs=3",
             "--set",
             "runtime.exp_id=resumed"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\GSNet\\resume.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\GSNet\\resume.log"
         }
       ],
       "passed": true,
@@ -3797,13 +3797,13 @@
             "-B",
             "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
             "--directory",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\RNN\\example",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\example",
             "--task",
             "traj_loc_pred"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\RNN\\generate.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\generate.log"
         },
         {
           "stage": "train",
@@ -3813,13 +3813,13 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "train",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\RNN\\example\\rnn.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\example\\rnn.json",
             "--set",
             "runtime.exp_id=train"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\RNN\\train.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\train.log"
         },
         {
           "stage": "evaluate",
@@ -3829,15 +3829,15 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "evaluate",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\RNN\\example\\rnn.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\example\\rnn.json",
             "--checkpoint",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\RNN\\example\\runs\\train\\checkpoints\\best.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\example\\runs\\train\\checkpoints\\best.pt",
             "--set",
             "runtime.exp_id=evaluated"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\RNN\\evaluate.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\evaluate.log"
         },
         {
           "stage": "resume",
@@ -3847,17 +3847,17 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "train",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\RNN\\example\\rnn.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\example\\rnn.json",
             "--resume",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\RNN\\example\\runs\\train\\checkpoints\\last.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\example\\runs\\train\\checkpoints\\last.pt",
             "--set",
             "training.epochs=3",
             "--set",
             "runtime.exp_id=resumed"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\RNN\\resume.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\RNN\\resume.log"
         }
       ],
       "passed": true,
@@ -4521,13 +4521,13 @@
             "-B",
             "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
             "--directory",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STGNCDE\\example",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\example",
             "--model",
             "STGNCDE"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STGNCDE\\generate.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\generate.log"
         },
         {
           "stage": "train",
@@ -4537,13 +4537,13 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "train",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STGNCDE\\example\\stgncde.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\example\\stgncde.json",
             "--set",
             "runtime.exp_id=train"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STGNCDE\\train.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\train.log"
         },
         {
           "stage": "evaluate",
@@ -4553,15 +4553,15 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "evaluate",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STGNCDE\\example\\stgncde.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\example\\stgncde.json",
             "--checkpoint",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STGNCDE\\example\\runs\\train\\checkpoints\\best.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\example\\runs\\train\\checkpoints\\best.pt",
             "--set",
             "runtime.exp_id=evaluated"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STGNCDE\\evaluate.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\evaluate.log"
         },
         {
           "stage": "resume",
@@ -4571,17 +4571,17 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "train",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STGNCDE\\example\\stgncde.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\example\\stgncde.json",
             "--resume",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STGNCDE\\example\\runs\\train\\checkpoints\\last.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\example\\runs\\train\\checkpoints\\last.pt",
             "--set",
             "training.epochs=3",
             "--set",
             "runtime.exp_id=resumed"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STGNCDE\\resume.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STGNCDE\\resume.log"
         }
       ],
       "passed": true,
@@ -5423,13 +5423,13 @@
             "-B",
             "D:\\LibCity 2.0\\LibCity-modernization\\tools\\make_runtime_fixture.py",
             "--directory",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STWave\\example",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\example",
             "--model",
             "STWave"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STWave\\generate.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\generate.log"
         },
         {
           "stage": "train",
@@ -5439,13 +5439,13 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "train",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STWave\\example\\stwave.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\example\\stwave.json",
             "--set",
             "runtime.exp_id=train"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STWave\\train.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\train.log"
         },
         {
           "stage": "evaluate",
@@ -5455,15 +5455,15 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "evaluate",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STWave\\example\\stwave.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\example\\stwave.json",
             "--checkpoint",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STWave\\example\\runs\\train\\checkpoints\\best.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\example\\runs\\train\\checkpoints\\best.pt",
             "--set",
             "runtime.exp_id=evaluated"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STWave\\evaluate.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\evaluate.log"
         },
         {
           "stage": "resume",
@@ -5473,17 +5473,17 @@
             "D:\\LibCity 2.0\\LibCity-modernization\\run_model.py",
             "train",
             "--config",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STWave\\example\\stwave.json",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\example\\stwave.json",
             "--resume",
-            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STWave\\example\\runs\\train\\checkpoints\\last.pt",
+            "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\example\\runs\\train\\checkpoints\\last.pt",
             "--set",
             "training.epochs=3",
             "--set",
             "runtime.exp_id=resumed"
           ],
-          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na",
+          "cwd": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc",
           "exit_code": 0,
-          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-zc1ma3na\\STWave\\resume.log"
+          "log": "D:\\LibCity 2.0\\.runtime-tests\\final-examples-ijwj2hyc\\STWave\\resume.log"
         }
       ],
       "passed": true,
@@ -5968,25 +5968,23 @@
   "all_reported_artifact_paths_exist": true,
   "verified_artifact_paths": 1472,
   "verified_experiment_runs": 197,
-  "final_delivery_code_commit": "ad20d7a7d53d0071a0b1581b7c13daed0af81ee1",
+  "final_delivery_code_commit": "f77518bcffad77dd20930f8e34076353361d7f98",
   "later_runtime_code_changes": [
     "libcity/config/runtime.py",
     "libcity/data/road_reconstruction.py",
     "libcity/data/task_bundles.py",
+    "libcity/data/traffic_bundle.py",
+    "libcity/evaluator/runtime_metrics.py",
+    "libcity/evaluator/runtime_risk.py",
     "libcity/executor/road_reconstruction.py",
     "libcity/executor/task_evaluation.py",
+    "libcity/model/runtime_registry.py",
     "libcity/model/traffic_speed_prediction/runtime_baselines.py",
     "libcity/model/traffic_speed_prediction/runtime_dcrnn.py",
     "libcity/model/traffic_speed_prediction/runtime_stgcn.py",
     "libcity/utils/normalization.py"
   ],
-  "affected_published_example_models": [
-    "ChebConv",
-    "GAT",
-    "GeomGCN",
-    "LINE"
-  ],
-  "later_change_validation": "GAT/ChebConv/GeomGCN published configs refreshed at commit90, LINE at commit86. Remaining63 retain historical functional revisions; none uses log normalization or unsupported masked aliases. Full2305 CPU and current log-GRU/unscaled-GAT CUDA cover new behavior.",
+  "later_change_validation": "Seven representative CPU published configs refreshed at commit93, including STGNCDE native missing controls and forecast/risk/road/ETA metrics. Other records retain explicit revisions. This is not an all-config rerun or real MPS validation.",
   "mixed_revision_validation": true,
   "per_model_code_revisions": {
     "ACFM": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
@@ -6000,7 +5998,7 @@
     "CSTN": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "D2STGNN": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "DeepMove": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
-    "DeepTTE": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
+    "DeepTTE": "f77518bcffad77dd20930f8e34076353361d7f98",
     "DeepWalk": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "DGCN": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "DKFN": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
@@ -6010,13 +6008,13 @@
     "DSTAGNN": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "ESG": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "FOGS": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
-    "GAT": "ad20d7a7d53d0071a0b1581b7c13daed0af81ee1",
+    "GAT": "f77518bcffad77dd20930f8e34076353361d7f98",
     "GEML": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "GeomGCN": "ad20d7a7d53d0071a0b1581b7c13daed0af81ee1",
     "GeoSAN": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "GMAN": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
-    "GRU": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
-    "GSNet": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
+    "GRU": "f77518bcffad77dd20930f8e34076353361d7f98",
+    "GSNet": "f77518bcffad77dd20930f8e34076353361d7f98",
     "GTS": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "HGCN": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "HIEST": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
@@ -6032,7 +6030,7 @@
     "PDFormer": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "ResLSTM": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "RGSL": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
-    "RNN": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
+    "RNN": "f77518bcffad77dd20930f8e34076353361d7f98",
     "SERM": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "SimST": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "SSTBAN": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
@@ -6040,7 +6038,7 @@
     "STAN": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "STDN": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "STG2Seq": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
-    "STGNCDE": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
+    "STGNCDE": "f77518bcffad77dd20930f8e34076353361d7f98",
     "STGODE": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "STMGAT": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "STNN": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
@@ -6050,7 +6048,7 @@
     "STSGCN": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "STTN": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "STTSNet": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
-    "STWave": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
+    "STWave": "f77518bcffad77dd20930f8e34076353361d7f98",
     "TESTAM": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "TGCLSTM": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
     "TimeMixer": "ede25619fdb7f5d625447d29796ba4e92a983f7b",
@@ -6058,10 +6056,24 @@
     "TTPNet": "ede25619fdb7f5d625447d29796ba4e92a983f7b"
   },
   "refreshed_example_report": "reported-issues-line-example.json",
-  "additional_refresh_commands": 16,
-  "cumulative_commands_including_refresh": 280,
+  "additional_refresh_commands": 44,
+  "cumulative_commands_including_refresh": 308,
   "refreshed_example_reports": [
     "reported-issues-line-example.json",
-    "split-log-metric-examples.json"
-  ]
+    "split-log-metric-examples.json",
+    "history-mps-examples.json"
+  ],
+  "refreshed_published_example_models": [
+    "ChebConv",
+    "DeepTTE",
+    "GAT",
+    "GRU",
+    "GSNet",
+    "GeomGCN",
+    "LINE",
+    "RNN",
+    "STGNCDE",
+    "STWave"
+  ],
+  "shared_path_change_scope": "Common point-data and metric paths affect multiple models; the seven current CLI combinations are representative. Per-model revisions record actual executions, without claiming a fresh all-config run."
 }

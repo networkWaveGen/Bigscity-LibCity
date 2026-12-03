@@ -29,7 +29,8 @@ class ModelSpec:
 
 
 MODELS = {
-    'STGNCDE': ModelSpec('libcity.model.traffic_flow_prediction.runtime_stgncde:STGNCDE'),
+    'STGNCDE': ModelSpec('libcity.model.traffic_flow_prediction.runtime_stgncde:STGNCDE',
+        prepare_data='libcity.data.traffic_bundle:prepare_control_traffic'),
     'PDFormer': ModelSpec('libcity.model.traffic_flow_prediction.runtime_pdformer:PDFormer',
         prepare_data='libcity.data.pdformer_bundle:prepare_pdformer', train='libcity.executor.pdformer_train:train'),
     'STWave': ModelSpec('libcity.model.traffic_flow_prediction.runtime_stwave:STWave',

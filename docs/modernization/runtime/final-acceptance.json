@@ -1,8 +1,8 @@
 {
   "passed": true,
-  "source_commit": "ad20d7a7d53d0071a0b1581b7c13daed0af81ee1",
+  "source_commit": "f77518bcffad77dd20930f8e34076353361d7f98",
   "plan": "plan_zh.md",
-  "accepted_scope": "sections1-7 plus reported follow-ups through node-split/log-scaler/metric corrections; section8 deferred",
+  "accepted_scope": "sections1-7 and reported code corrections through missing-history/MPS metric ordering; no real MPS hardware certification; section8 deferred",
   "requirements": [
     "baseline_and_scoped_commits",
     "layered_JSON_and_paths",
@@ -28,7 +28,7 @@
     "direct": 3
   },
   "full_tests": {
-    "tests": 2305,
+    "tests": 2327,
     "failures": 0,
     "errors": 0,
     "skipped": 0
@@ -51,10 +51,11 @@
     "Section8 and AgentCity outside accepted scope"
   ],
   "no_required_implementation_work_remaining": true,
-  "documentation_commit_number": 91,
+  "documentation_commit_number": 94,
   "reported_issues": "reported-issues-validation.json",
   "follow_up_validations": [
     "reported-issues-validation.json",
-    "split-log-metric-validation.json"
+    "split-log-metric-validation.json",
+    "history-mps-validation.json"
   ]
 }

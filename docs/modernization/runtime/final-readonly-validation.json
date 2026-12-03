@@ -591,6 +591,6 @@
   "permissions_restored": true,
   "enforcement": "Native Windows current-user inherited deny Write/Delete on temporary copies only",
   "restored_existing_file_write_probes_passed": true,
-  "final_delivery_code_commit": "ad20d7a7d53d0071a0b1581b7c13daed0af81ee1",
-  "later_change_coverage": "Actual execution source_commit retained. Current fixes add road partition metadata, differentiable Torch paths only for log normalization, and reject unsupported metric aliases. No filesystem path/writer changes; the historical non-log GRU data/search case uses unchanged arithmetic. Current full CPU and targeted CUDA/road CLIs separately cover changed behavior; this audit was not rerun."
+  "final_delivery_code_commit": "f77518bcffad77dd20930f8e34076353361d7f98",
+  "later_change_coverage": "Original execution source_commit retained; this audit was not rerun. New history imputation acts on local in-memory windows, and MPS conversion on metric tensors, without new source/data writes. Historical numerical results are not relabelled as current-source reruns."
 }

@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "source_commit": "f77518bcffad77dd20930f8e34076353361d7f98",
+  "baseline_commit": "d5999b64a368aab7bb5e399b367d47b46bf40e73",
+  "new_tests": 22,
+  "missing_history": {
+    "commit": "00052c1cc7fbf97ddb4189bec57d0b5921b43cec",
+    "tests": 12,
+    "policy": "raw_zero_before_scaling_on_window_copy",
+    "raw_targets_cache_and_training_statistics_preserved": true,
+    "native_STGNCDE_controls_preserved": true
+  },
+  "mps_metrics": {
+    "commit": "f77518bcffad77dd20930f8e34076353361d7f98",
+    "tests": 10,
+    "paths": [
+      "forecast",
+      "risk",
+      "eta",
+      "road_reconstruction"
+    ],
+    "policy": "detach_then_MPS_to_CPU_then_Float64",
+    "hardware_available": false,
+    "actual_mps_executed": false,
+    "test_type": "CPU-backed restricted-device Tensor checks transfer/conversion ordering; not Metal kernel or hardware validation",
+    "official_constraint": "https://docs.pytorch.org/docs/2.15/notes/mps.html#double-precision-types"
+  },
+  "before_fix": {
+    "counts": {
+      "tests": 22,
+      "failures": 19,
+      "errors": 0,
+      "skipped": 0
+    },
+    "results_file": "D:\\LibCity 2.0\\.runtime-tests\\history-mps-before-corrected.xml",
+    "source": "D:\\LibCity 2.0\\.runtime-tests\\history-mps-baseline-1bnccsc0\\source"
+  },
+  "actual_training_reproduction": "D:\\LibCity 2.0\\.runtime-tests\\history-training-before-wimnhlte\\reproduction.json",
+  "targeted": {
+    "counts": {
+      "tests": 136,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "results_file": "D:\\LibCity 2.0\\.runtime-tests\\history-mps-targeted-2.xml"
+  },
+  "full_tests": {
+    "tests": 2327,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "results_file": "D:\\LibCity 2.0\\.runtime-tests\\history-mps-full-93.xml",
+  "cuda_report": "history-mps-cuda.json",
+  "examples_report": "history-mps-examples.json",
+  "minimal_report": "final-minimal-validation.json",
+  "content_hashing": false
+}

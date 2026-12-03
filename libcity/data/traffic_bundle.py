@@ -27,11 +27,13 @@ def fit_scaler(name, values):
 
 
 class TrafficWindows(Dataset):
-    def __init__(self, history, targets, known, starts, offsets, horizon, output_dim, scaler, clock=None):
+    def __init__(self, history, targets, known, starts, offsets, horizon, output_dim, scaler, clock=None,
+                 preserve_missing_history=False):
         self.history, self.targets, self.known = history, targets, known
         self.clock = clock
         self.target_starts = np.asarray(starts, dtype=np.int64)
         self.offsets, self.horizon, self.output_dim, self.scaler = offsets, horizon, output_dim, scaler
+        self.preserve_missing_history = preserve_missing_history
 
     def __len__(self):
         return len(self.target_starts)
@@ -39,6 +41,10 @@ class TrafficWindows(Dataset):
     def __getitem__(self, index):
         start = self.target_starts[index]
         source = self.history[start + self.offsets].copy()
+        if not self.preserve_missing_history:
+            if np.isinf(source).any():
+                raise ValueError('Historical observations must not contain infinities')
+            np.nan_to_num(source,copy=False,nan=0.)
         source[..., :self.output_dim] = self.scaler.transform(source[..., :self.output_dim])
         raw = self.targets[start:start+self.horizon].copy()
         result = dict(X=torch.tensor(source, dtype=torch.float32),
@@ -130,13 +136,19 @@ def prepare_finite_traffic(data,training,evaluation,seed,logger=None):
     return impute_history(prepare_traffic(data,training,evaluation,seed,logger))
 
 
-def prepare_traffic(data, training, evaluation, seed, logger=None):
+def prepare_control_traffic(data,training,evaluation,seed,logger=None):
+    """Preserve native missing controls for natural-spline models such as STGNCDE."""
+    return prepare_traffic(data,training,evaluation,seed,logger,preserve_missing_history=True)
+
+
+def prepare_traffic(data, training, evaluation, seed, logger=None, *, preserve_missing_history=False):
     from libcity.data.traffic_cache import prepare_arrays
     folder = Path(data['data_dir']) / data['dataset']
     raw = json.loads((folder/'config.json').read_text(encoding='utf-8'))
     raw = {**raw, **raw.get('info', {})}
     metadata = {key: value for key, value in raw.items() if key in METADATA_FIELDS}
-    arrays, cache_info = prepare_arrays(data, lambda: _read_atomic(data, metadata, logger), logger, namespace='point-time-entity-v2')
+    arrays, cache_info = prepare_arrays(data, lambda: _read_atomic(data, metadata, logger), logger,
+        namespace='point-time-entity-v2')
     node_ids=pd.read_csv(folder/(metadata.get('geo_file',data['dataset'])+'.geo'))['geo_id'].tolist()
     history, target, known, clock, intervals, graph, known_indices = (arrays[name] for name in
         ('history', 'target', 'known', 'clock', 'intervals', 'graph', 'known_indices'))
@@ -166,6 +178,8 @@ def prepare_traffic(data, training, evaluation, seed, logger=None):
                     if data['features']['day_in_week'] else []),
                   observed_feature_indices=[i for i in range(history.shape[-1]) if i not in known_indices],
                   target_semantics='raw_and_scaled', split_semantics='target_time_v1',point_alignment='timestamp_entity_id_v2')
+    if not preserve_missing_history and np.isnan(history).any():
+        layout['input_missing_observations'] = 'raw_zero_before_scaling'
     starts = np.concatenate([np.arange(left-offsets.min(), right-horizon+1) for left,right in intervals])
     # A gap in a file is a boundary too: no window may span unobserved timestamps.
     interval = np.timedelta64(metadata.get('time_intervals',300), 's')
@@ -197,7 +211,8 @@ def prepare_traffic(data, training, evaluation, seed, logger=None):
         if index==0 and data['pad_training']:
             padding = (-len(chosen)) % training['batch_size']
             chosen = np.pad(chosen, (0,padding), mode='edge')
-        dataset = TrafficWindows(history,target,known,chosen,offsets,horizon,output_dim,scaler,clock)
+        dataset = TrafficWindows(history,target,known,chosen,offsets,horizon,output_dim,scaler,clock,
+            preserve_missing_history=preserve_missing_history)
         cfg = training if index==0 else evaluation
         loaders.append(DataLoader(dataset,batch_size=cfg['batch_size'],num_workers=cfg['num_workers'],
             shuffle=training['shuffle'] if index==0 else False, generator=generator if index==0 else None))
@@ -208,6 +223,8 @@ def prepare_traffic(data, training, evaluation, seed, logger=None):
         discarded_boundary_windows=len(starts)-sum(map(len,selections)),
         history_span_points=int(-offsets.min()),cache=cache_info,
         sampling_gap_policy='seasonal_segments_and_recent_target_contiguous' if sampling['name']=='seasonal_windows' else 'full_input_span_contiguous')
+    if 'input_missing_observations' in layout:
+        summary['input_missing_observations'] = layout['input_missing_observations']
     if logger:
         logger.info('Target-time split: %s', summary)
     return DataBundle(*loaders,meta,scaler,generator,summary)

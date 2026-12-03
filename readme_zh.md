@@ -96,7 +96,7 @@ python run_hyper.py --config ../libcity-demo/gru.json --space hyper_example.json
 
 默认不依赖 TensorBoard。安装 `python -m pip install -e '.[tensorboard]'`，训练时追加 `--set runtime.tensorboard=true`，之后运行 `tensorboard --logdir ../libcity-demo/runs/train/tensorboard`。独立评估不创建训练 writer。
 
-完整回归会验证可选后端，安装 `python -m pip install -e '.[dev,dtw,embeddings,ode,statistics,transformer,multispans,wavelet,pdformer]'` 后运行 `python -m pytest -q`；普通模型只需自身组件。独立新CPU环境2305项通过，RTX5060五个代表模型的Float16 AMP与完整精确续训通过，系统只读/实数据/有限搜索均有实际记录；没有声称不可用的MPS或全模型精度认证。详见 [最终验收](docs/modernization/runtime/final_acceptance_zh.md)。
+完整回归会验证可选后端，安装 `python -m pip install -e '.[dev,dtw,embeddings,ode,statistics,transformer,multispans,wavelet,pdformer]'` 后运行 `python -m pytest -q`；普通模型只需自身组件。独立新CPU环境2327项通过，RTX5060五个代表模型的Float16 AMP与完整精确续训通过，系统只读/实数据/有限搜索均有实际记录；没有声称不可用的MPS或全模型精度认证。详见 [最终验收](docs/modernization/runtime/final_acceptance_zh.md)。
 
 ## Reproduced Model List
 

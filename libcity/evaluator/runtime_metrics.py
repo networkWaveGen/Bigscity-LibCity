@@ -3,6 +3,14 @@ import math
 import torch
 
 
+def metric_tensor(value):
+    """Accumulate in Float64, transferring MPS tensors before conversion."""
+    value = value.detach()
+    if value.device.type == 'mps':
+        value = value.cpu()
+    return value.double()
+
+
 class ForecastMetrics:
     def __init__(self, names, mask_value=0., mode='single'):
         self.names, self.mask_value, self.mode = names, mask_value, mode
@@ -11,7 +19,7 @@ class ForecastMetrics:
     def update(self, prediction, target):
         if prediction.shape != target.shape or target.ndim < 4:
             raise ValueError('Forecast predictions and targets must share shape (B,T,...,D), including node or OD axes')
-        prediction, target = prediction.detach().double(), target.detach().double()
+        prediction, target = metric_tensor(prediction), metric_tensor(target)
         valid = torch.isfinite(target)
         if self.mask_value is not None:
             valid &= target != self.mask_value

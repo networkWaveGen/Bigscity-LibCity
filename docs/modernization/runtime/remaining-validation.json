@@ -1,5 +1,5 @@
 {
-  "scope": "Remaining-work commits1-91; code at commit90, commit91 docs/evidence only; nondeferred sections1-7 and reported follow-ups accepted",
+  "scope": "Remaining-work commits1-94; code at commit93, commit94 evidence/docs; MPS device-ordering checked but no real MPS hardware execution",
   "environment": {
     "python": "3.12.13",
     "torch": "2.15.0+cpu",
@@ -18,7 +18,7 @@
     "statsmodels": "0.15.0"
   },
   "full_tests": {
-    "tests": 2305,
+    "tests": 2327,
     "failures": 0,
     "errors": 0,
     "skipped": 0
@@ -1124,6 +1124,28 @@
     "test_curriculum_training_evaluation_and_exact_next_updates_resume",
     "test_training_mode_forward_ignores_labels_and_rng_and_teacher_is_explicit",
     "test_no_covariate_batch_one_float64_and_cpu_amp",
+    "test_cpu_metric_tensor_preserves_values_and_detaches_gradients[dtype0]",
+    "test_cpu_metric_tensor_preserves_values_and_detaches_gradients[dtype1]",
+    "test_forecast_metrics_move_restricted_inputs_to_cpu_before_double[None-single]",
+    "test_forecast_metrics_move_restricted_inputs_to_cpu_before_double[None-average]",
+    "test_forecast_metrics_move_restricted_inputs_to_cpu_before_double[0.0-single]",
+    "test_forecast_metrics_move_restricted_inputs_to_cpu_before_double[0.0-average]",
+    "test_risk_regression_and_rankings_use_same_safe_transfer[single]",
+    "test_risk_regression_and_rankings_use_same_safe_transfer[average]",
+    "test_eta_and_road_evaluators_use_safe_metric_transfer[eta]",
+    "test_eta_and_road_evaluators_use_safe_metric_transfer[road]",
+    "test_first_missing_observation_with_finite_targets_trains_evaluates_and_resumes[GRU-none]",
+    "test_first_missing_observation_with_finite_targets_trains_evaluates_and_resumes[GRU-standard]",
+    "test_first_missing_observation_with_finite_targets_trains_evaluates_and_resumes[STGCN-none]",
+    "test_first_missing_observation_with_finite_targets_trains_evaluates_and_resumes[STGCN-standard]",
+    "test_first_missing_observation_with_finite_targets_trains_evaluates_and_resumes[DCRNN-none]",
+    "test_first_missing_observation_with_finite_targets_trains_evaluates_and_resumes[DCRNN-standard]",
+    "test_first_missing_observation_with_finite_targets_trains_evaluates_and_resumes[GRU-log]",
+    "test_targets_extra_observations_and_train_only_statistics_are_not_imputed",
+    "test_warm_raw_cache_keeps_nan_and_reuses_identical_finite_window",
+    "test_infinite_history_is_rejected_instead_of_becoming_a_large_number[inf]",
+    "test_infinite_history_is_rejected_instead_of_becoming_a_large_number[-inf]",
+    "test_stgncde_native_missing_controls_are_preserved_by_registered_adapter",
     "test_reference_forward_and_gradients[STID]",
     "test_reference_forward_and_gradients[STAEformer]",
     "test_reference_forward_and_gradients[FreTS]",
@@ -3349,6 +3371,20 @@
       "scope": "commits1-87, before split/log/metric corrections",
       "full_tests": {
         "tests": 2271,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "inventory": {
+        "total": 100,
+        "migrated": 91,
+        "pending": 9
+      }
+    },
+    {
+      "scope": "commits1-91, before NaN/MPS corrections",
+      "full_tests": {
+        "tests": 2305,
         "failures": 0,
         "errors": 0,
         "skipped": 0
@@ -12241,7 +12277,7 @@
     "implicit_horizon_guards_epoch_extension": true,
     "scope": "Complete original three-branch network, six full output and all effective input/parameter gradient references including defaults, pre/post, stochastic depth/dropout, independent day/week switches. Independent scalar attention, empty neighborhoods, left-padded patterns and gradients, long and singleton histories, extra historical channels. Four independently invalidated caches, eight damaged structures/diagnostics, train-only multivariate DTW and actual nonempty KShape/SoftDTW, preserved fitting RNG and released raw observation view. Real ID/minute phase/ext features, raw zero/NaN labels, target-time disjointness and future fitting isolation; raw zero-distance links and road identity guard. Stateless microbatch curriculum, training-only explicit device sign draws, raw mask counts and zero unsupervised gradients. Exact full AdamW/scheduler/AMP/early stop/best/RNG/loader resume with two scalers; cold evaluation/cache-disabled resume and cached training block tslearn/Numba/FastDTW/eigh. Actual both clustering methods, exact DTW, CPU AMP true singleton tail and Windows spawn; 18 invalid config cases. Source scheduler classes directly matched at three warmups, two parameter groups and restart boundaries, implicit horizon guarded. Five external CLI commands, independent raw MAE/per-horizon metrics and exact three-epoch/twelve-update full state equality. Symmetric nontrivial spectrum/raw-distance/minute/curriculum corrections explicit; no accuracy or MPS certification."
   },
-  "full_tests_scope": "2305 complete tests on commit90, including34 new node-split/log-scaler/task-metric regression cases",
+  "full_tests_scope": "2327 complete tests at commit93, including22 new missing-history and restricted-device metric cases",
   "stgncde_spline_validation": {
     "report": "stgncde-spline-validation.json",
     "new_tests": 31,
@@ -12308,5 +12344,6 @@
     "actual_cuda_exact_resume": true
   },
   "reported_issues_validation": "reported-issues-validation.json",
-  "split_log_metric_validation": "split-log-metric-validation.json"
+  "split_log_metric_validation": "split-log-metric-validation.json",
+  "history_mps_validation": "history-mps-validation.json"
 }

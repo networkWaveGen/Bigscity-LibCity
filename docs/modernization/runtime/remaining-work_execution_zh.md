@@ -4,17 +4,17 @@
 
 已发布提交不改写；补充工作按可独立审查的功能提交。提交不添加 co-author，不做源文件内容哈希校验。
 
-## 当前方案核对结论（截至 commit91）
+## 当前方案核对结论（截至 commit94）
 
-**方案第 1～7 节及追加发现的 DCRNN/TGCN AMP 问题均已完成验收，第 8 节事项保持延期。** 分层配置、公共训练/评估、目标时间互斥切分、训练区间拟合、安全检查点与恢复、五类任务、全部未延期实际模型、统一调参及旧运行时清理均已完成。逐项证据见 [最终交付验收](final_acceptance_zh.md)，TGCN 新增检查见 [修复说明](tgcn-amp_zh.md)；commit90代码已通过2305项完整回归；最新道路切分/log/指标问题见 [补充说明](split-log-metric_zh.md)，前轮三项见 [历史说明](reported-issues_zh.md)，commit91只刷新文档和证据。
+**方案第 1～7 节及追加发现的 DCRNN/TGCN AMP 问题均已完成验收，第 8 节事项保持延期。** 分层配置、公共训练/评估、目标时间互斥切分、训练区间拟合、安全检查点与恢复、五类任务、全部未延期实际模型、统一调参及旧运行时清理均已完成。逐项证据见 [最终交付验收](final_acceptance_zh.md)，TGCN 新增检查见 [修复说明](tgcn-amp_zh.md)；commit93代码已通过2327项完整回归；NaN历史与MPS指标冲突见 [最新说明](history-mps_zh.md)，前轮说明保留。MPS只完成受限设备路径检查，无本机实测；commit94只刷新文档和证据。
 
 100 条任务—模型记录中，91 条已迁移，9 条 pending 仅为 7 个第 8 节延期 Common 变体和 2 个开发模板；**全部未延期实际模型已完成接入和相应生命周期验收**。89 个运行入口全部解析成功，84 个神经入口均为标准 Module，清单与实际生成器逐项一致；最终交付审计已在 commit80 补齐。
 
 | 本期交付状态 | 说明 |
 | --- | --- |
-| 本期必需事项已完成 | 完整CPU2305项、实际GPU与本轮log-GRU/GAT专项和最终逐项审计均通过。第8节及开发模板不计本期模型待完成项。 |
+| 本期必需事项已完成 | 完整CPU2327项、实际GPU与本轮NaN历史三模型专项和最终逐项审计均通过。第8节及开发模板不计本期模型待完成项。 |
 
-修复三项补充问题后，独立CPU环境最终完整回归 **2305 passed，0 failed，0 errors，0 skipped**。67 个公开模型配置完成 264 条命令/197 次实验，1472 个产物路径验证存在；原生系统只读 16 个拒写探针和七个场景通过且权限恢复，十二个可选模块实际缺失的最小环境仍跑通五类任务。RTX5060 的五个模型 Float16 AMP/精确续训、METR-LA 207节点短跑和四候选仅验证调参均通过。未声称论文精度、全模型 GPU 性能或不可用的 MPS 硬件认证。
+修复三项补充问题后，独立CPU环境最终完整回归 **2327 passed，0 failed，0 errors，0 skipped**。67 个公开模型配置完成 264 条命令/197 次实验，1472 个产物路径验证存在；原生系统只读 16 个拒写探针和七个场景通过且权限恢复，十二个可选模块实际缺失的最小环境仍跑通五类任务。RTX5060 的五个模型 Float16 AMP/精确续训、METR-LA 207节点短跑和四候选仅验证调参均通过。未声称论文精度、全模型 GPU 性能或不可用的 MPS 硬件认证。
 
 | 编号 | Commit | 提交标题 |
 | --- | --- | --- |
@@ -108,7 +108,10 @@
 | commit88 | cff1c57 | fix: bind road checkpoints to supervised node partitions |
 | commit89 | 2e64885 | fix: keep log normalization differentiable for tensors |
 | commit90 | ad20d7a | fix: reject unsupported masked metrics outside traffic tasks |
-| commit91 | 本次验收提交 | docs: record split identity log scaler and metric contract fixes |
+| commit91 | d5999b6 | docs: record split identity log scaler and metric contract fixes |
+| commit92 | 00052c1 | fix: impute missing point history while preserving native CDE controls |
+| commit93 | f77518b | fix: transfer MPS metric tensors before Float64 accumulation |
+| commit94 | 本次验收提交 | docs: record missing history and MPS metric fixes |
 
 ## commit1：修复基础交通缓存（670b325）
 
@@ -1026,10 +1029,16 @@ commit84纠正DCRNN加权COO坐标/权重错配，并在加载前拒绝检查点
 
 新增34项、相关122项与完整2305项均通过；GAT/ChebConv/GeomGCN发布示例12条CLI、核心依赖五类任务9条CLI重验。CUDA的log-GRU13轮/GAT25轮分别21/12次实际更新，初始训练也有实际更新，完整续训状态相同。commit91同步 [说明](split-log-metric_zh.md)、[证据](split-log-metric-validation.json) 和当前文档；旧道路文件缺少分组身份时须重训，第8节不变。
 
+## commit92～94：基础历史NaN与MPS指标
+
+commit92在局部历史窗口中先按原尺度补NaN为零再归一化，不改标签、原始缓存和训练区间统计；STGNCDE显式使用保留缺失控制的适配器。commit93为通用/风险/ETA/道路指标统一detach→MPS迁CPU→Float64，CPU/CUDA精度路径保持。
+
+原commit91隔离源码22项检查19失败/3通过，且三基础模型standard训练实际复现错误；新增22项与相关136项、完整2327项均通过。CUDA上NaN历史的GRU/STGCN/DCRNN至13轮分别21/8/20次实际更新，完整续训状态相同；七个代表公开配置28条CPU CLI及最小环境五类任务9条CLI重验。MPS为受限设备顺序测试，没有实机认证，见 [说明](history-mps_zh.md) 与 [机器记录](history-mps-validation.json)。commit94只更新文档和证据。
+
 ## 最终完成清单
 
 - [x] 基础交通缓存保存、读取、失效和独立目录。
 - [x] CRANN 的统一输入、原始目标、完整训练/评估/续训与无标签推理。
 - [x] 公共 CPT 按激活类别的物理周期计算位移与历史窗口合法性，修正非小时整除频率和仅日/周长预测的检查（commit40）。
 - [x] 全部未延期模型迁移、实际验证与迁移 CSV 更新（commit78；91/100，余下七个延期 Common 和两个开发模板明确排除）。
-- [x] 扩大后的完整回归、发布示例、系统只读/实硬件/实数据与最终逐项验收（commit80/83/87/91，当前2305项完整回归、67个公开配置覆盖及五模型实际CUDA）。
+- [x] 扩大后的完整回归、发布示例、系统只读/实硬件/实数据与最终逐项验收（commit80/83/87/91/94，当前2327项完整回归、67个公开配置覆盖及五模型实际CUDA）。

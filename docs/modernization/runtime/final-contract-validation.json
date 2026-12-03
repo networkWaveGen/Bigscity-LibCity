@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "source_commit": "ad20d7a7d53d0071a0b1581b7c13daed0af81ee1",
+  "source_commit": "f77518bcffad77dd20930f8e34076353361d7f98",
   "registered_factories": 89,
   "factory_types": {
     "STGNCDE": "type",
@@ -785,7 +785,7 @@
     }
   ],
   "full_tests": {
-    "tests": 2305,
+    "tests": 2327,
     "failures": 0,
     "errors": 0,
     "skipped": 0
@@ -798,9 +798,10 @@
     "readonly": "final-readonly-validation.json",
     "search": "final-search-validation.json",
     "minimal": "final-minimal-validation.json",
-    "split_log_metric": "split-log-metric-validation.json"
+    "split_log_metric": "split-log-metric-validation.json",
+    "history_mps": "history-mps-validation.json"
   },
-  "scope": "All89 factories and protocols rechecked at commit90; full2305 CPU, current log-GRU/unscaled-GAT CUDA,3 affected published road examples and core-only five tasks. Earlier five-model GPU/readonly/real-data/search reports retain actual execution versions. Commit91 docs/evidence only.",
+  "scope": "All89 factories/protocols rechecked at commit93; full2327 CPU, actual CUDA three NaN-history models, seven representative CPU CLI configs and core-only five tasks. MPS restricted-device tests only; no actual MPS hardware. Commit94 docs/evidence.",
   "sections_accepted": [
     "baseline_and_scoped_commits",
     "layered_JSON_and_paths",
@@ -822,5 +823,5 @@
   "current_markdown_local_links_checked": true,
   "published_example_external_cwd_no_strays": true,
   "both_root_readmes_aligned": true,
-  "checked_local_link_count": 304
+  "checked_local_link_count": 307
 }

@@ -4,6 +4,7 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 from libcity.executor.evaluate import ExperimentResult, StepResult, move_batch, write_metrics
+from libcity.evaluator.runtime_metrics import metric_tensor
 
 
 class TaskLoss:
@@ -100,10 +101,11 @@ def evaluate_task(model,loader,*,device,loss_fn,evaluation,directory=None,prefix
                             prediction=[ids[int(i)] for i in order[:max(evaluation['topk'])]]))
             elif task=='planned_route':
                 raw,truth=loss_fn.raw(prediction,batch['y'],batch['y_raw'])
-                difference=raw.double()-truth.double()
+                metric_raw,metric_truth=metric_tensor(raw),metric_tensor(truth)
+                difference=metric_raw-metric_truth
                 absolute+=difference.abs().sum().item()
                 squared+=difference.square().sum().item()
-                percentage+=(difference.abs()/truth.abs().clamp_min(1e-8)).sum().item()
+                percentage+=(difference.abs()/metric_truth.abs().clamp_min(1e-8)).sum().item()
                 if export:
                     for identity,trajectory,value,target in zip(batch['sample_id'],batch['traj_id'],raw,truth):
                         records.append(dict(sample_id=int(identity),traj_id=int(trajectory),prediction_seconds=float(value.item()),truth_seconds=float(target.item())))

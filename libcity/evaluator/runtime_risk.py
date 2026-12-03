@@ -1,7 +1,7 @@
 """Per-frame risk rankings and global regression statistics over eligible cells."""
 import torch
 
-from libcity.evaluator.runtime_metrics import ForecastMetrics
+from libcity.evaluator.runtime_metrics import ForecastMetrics,metric_tensor
 
 
 RANK_METRICS = ('Precision','Recall','F1-Score','MAP','PCC')
@@ -19,7 +19,7 @@ class RiskMetrics:
     def update(self,prediction,target):
         if prediction.shape!=target.shape or target.ndim!=4 or target.shape[-2:]!=(len(self.regions),1):
             raise ValueError('Risk metrics require matching [B,H,N,1]')
-        prediction,target = prediction.detach().double(),target.detach().double()
+        prediction,target = metric_tensor(prediction),metric_tensor(target)
         eligible = self.regions.to(target.device)[None,None,:,None]&torch.isfinite(target)
         if not torch.isfinite(prediction[eligible]).all():
             raise ValueError('Risk predictions must be finite on eligible known cells')

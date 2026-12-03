@@ -1,0 +1,151 @@
+{
+  "passed": true,
+  "source": "D:\\LibCity 2.0\\LibCity-modernization",
+  "source_commit": "f77518bcffad77dd20930f8e34076353361d7f98",
+  "directory": "D:\\LibCity 2.0\\.runtime-tests\\final-cuda-837xxa37",
+  "python": "3.11.1",
+  "torch": "2.10.0+cu128",
+  "numpy": "2.4.5",
+  "cuda_runtime": "12.8",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "models": {
+    "GRU": {
+      "passed": true,
+      "metrics": {
+        "MAE@1": 0.8233675780119719,
+        "RMSE@1": 1.0585759683274738,
+        "MAE@2": 0.8605235770896629,
+        "RMSE@2": 1.0991368688548513,
+        "loss": 0.8419455885887146
+      },
+      "amp": "float16",
+      "resumed_epoch": 13,
+      "optimizer_steps": 21,
+      "initial_optimizer_steps": 19,
+      "scaler": "standard",
+      "missing_history": "raw_zero_before_scaling",
+      "grad_scaler": {
+        "scale": 2048.0,
+        "growth_factor": 2.0,
+        "backoff_factor": 0.5,
+        "growth_interval": 2000,
+        "_growth_tracker": 21
+      },
+      "full_resume_state_identical": true,
+      "state_fields": [
+        "model",
+        "optimizer",
+        "scheduler",
+        "amp_scaler",
+        "train_state",
+        "early_stopper",
+        "best_model",
+        "rng",
+        "loader_rng",
+        "data_state"
+      ],
+      "observed_devices": {
+        "inputs": "cuda",
+        "parameters": "cuda",
+        "buffers": {}
+      }
+    },
+    "STGCN": {
+      "passed": true,
+      "metrics": {
+        "MAE@1": 0.7268436926382559,
+        "RMSE@1": 0.838903743124068,
+        "MAE@2": 0.6706852736296477,
+        "RMSE@2": 0.7797380651944502,
+        "loss": 0.6558754444122314
+      },
+      "amp": "float16",
+      "resumed_epoch": 13,
+      "optimizer_steps": 8,
+      "initial_optimizer_steps": 7,
+      "scaler": "standard",
+      "missing_history": "raw_zero_before_scaling",
+      "grad_scaler": {
+        "scale": 2048.0,
+        "growth_factor": 2.0,
+        "backoff_factor": 0.5,
+        "growth_interval": 2000,
+        "_growth_tracker": 8
+      },
+      "full_resume_state_identical": true,
+      "state_fields": [
+        "model",
+        "optimizer",
+        "scheduler",
+        "amp_scaler",
+        "train_state",
+        "early_stopper",
+        "best_model",
+        "rng",
+        "loader_rng",
+        "data_state"
+      ],
+      "observed_devices": {
+        "inputs": "cuda",
+        "parameters": "cuda",
+        "buffers": {
+          "Lk": "cuda:0",
+          "st_conv1.sconv.Lk": "cuda:0",
+          "st_conv2.sconv.Lk": "cuda:0"
+        }
+      }
+    },
+    "DCRNN": {
+      "passed": true,
+      "metrics": {
+        "MAE@1": 1.338224799544723,
+        "RMSE@1": 1.555523816217225,
+        "MAE@2": 1.3218567106458876,
+        "RMSE@2": 1.5327965358649593,
+        "loss": 1.330040693283081
+      },
+      "amp": "float16",
+      "resumed_epoch": 13,
+      "optimizer_steps": 20,
+      "initial_optimizer_steps": 18,
+      "scaler": "standard",
+      "missing_history": "raw_zero_before_scaling",
+      "grad_scaler": {
+        "scale": 1024.0,
+        "growth_factor": 2.0,
+        "backoff_factor": 0.5,
+        "growth_interval": 2000,
+        "_growth_tracker": 19
+      },
+      "full_resume_state_identical": true,
+      "state_fields": [
+        "model",
+        "optimizer",
+        "scheduler",
+        "amp_scaler",
+        "train_state",
+        "early_stopper",
+        "best_model",
+        "rng",
+        "loader_rng",
+        "data_state"
+      ],
+      "observed_devices": {
+        "inputs": "cuda",
+        "parameters": "cuda",
+        "buffers": {
+          "encoder_model.dcgru_layers.0._fn.support_0": "cuda:0",
+          "encoder_model.dcgru_layers.0._fn.support_1": "cuda:0",
+          "encoder_model.dcgru_layers.0._gconv.support_0": "cuda:0",
+          "encoder_model.dcgru_layers.0._gconv.support_1": "cuda:0",
+          "decoder_model.dcgru_layers.0._fn.support_0": "cuda:0",
+          "decoder_model.dcgru_layers.0._fn.support_1": "cuda:0",
+          "decoder_model.dcgru_layers.0._gconv.support_0": "cuda:0",
+          "decoder_model.dcgru_layers.0._gconv.support_1": "cuda:0"
+        }
+      }
+    }
+  },
+  "content_hashing": false,
+  "scope": "Current-source representative CUDA Float16 AMP training/evaluation/resume; not all-model GPU accuracy/performance or MPS certification."
+}

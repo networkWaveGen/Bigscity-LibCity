@@ -5,6 +5,7 @@ import numpy as np
 import torch
 
 from libcity.executor.evaluate import ExperimentResult, StepResult, move_batch, write_metrics
+from libcity.evaluator.runtime_metrics import metric_tensor
 
 
 class ReconstructionLoss:
@@ -49,8 +50,9 @@ def evaluate_reconstruction(model,loader,*,device,loss_fn,evaluation,directory=N
             prediction = model(loss_fn.inputs(batch))
             result = loss_fn(prediction,batch['y'],batch['y_raw'])
             raw,target = loss_fn.raw(prediction,batch['y'],batch['y_raw'])
-            valid = torch.isfinite(target)
-            difference = (raw.double()-target.double())[valid]
+            metric_raw,metric_target = metric_tensor(raw),metric_tensor(target)
+            valid = torch.isfinite(metric_target)
+            difference = (metric_raw-metric_target)[valid]
             absolute += difference.abs().sum().item()
             squared += difference.square().sum().item()
             count += result.weight
